@@ -1,7 +1,7 @@
 import Foundation
 import MCNotesCore
 
-// Usage: mcnotes <audio file> [--bpm 120] [--out <folder>]
+// Usage: mcnotes <audio file> [--bpm 120] [--out <folder>] [--no-filter]
 var arguments = Array(CommandLine.arguments.dropFirst())
 var bpm = 120.0
 var outFolder: String?
@@ -21,9 +21,11 @@ if let value = takeOption("--bpm") {
     bpm = parsed
 }
 outFolder = takeOption("--out")
+let filter = !arguments.contains("--no-filter")
+arguments.removeAll { $0 == "--no-filter" }
 
 guard arguments.count == 1 else {
-    FileHandle.standardError.write(Data("Usage: mcnotes <audio file> [--bpm 120] [--out <folder>]\n".utf8))
+    FileHandle.standardError.write(Data("Usage: mcnotes <audio file> [--bpm 120] [--out <folder>] [--no-filter]\n".utf8))
     exit(2)
 }
 
@@ -37,7 +39,7 @@ do {
     let base = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent)
 
     let samples = try AudioLoader.load(input)
-    let notes = NoteDecoder.decode(try BasicPitch.run(samples: samples))
+    let notes = try Transcriber.notes(samples: samples, filter: filter)
     let quantized = Quantizer.quantize(notes, bpm: bpm)
 
     let midi = base.appendingPathExtension("mid")
@@ -45,7 +47,7 @@ do {
     try MIDIWriter.data(notes: notes, bpm: bpm).write(to: midi)
     try MusicXML.string(notes: quantized, bpm: bpm).write(to: score, atomically: true, encoding: .utf8)
 
-    print(String(format: "%.1f s of audio, %d notes, tempo %g", Double(samples.count) / BasicPitch.sampleRate, notes.count, bpm))
+    print(String(format: "%.1f s of audio, %d notes, tempo %g, noise filter %@", Double(samples.count) / BasicPitch.sampleRate, notes.count, bpm, filter ? "on" : "off"))
     print("MIDI (played timing):  \(midi.path)")
     print("Score (quantized):     \(score.path)")
 } catch {

@@ -15,6 +15,8 @@ Accepts wav, m4a, mp3, aiff, caf. Writes two files:
 
 `--bpm` is the tempo you played at (default 120). The score assumes 4/4 and that the first note is beat 1 of bar 1.
 
+A noise filter is on by default. It removes steady background sound (mains hum, fans, hiss) and drops high notes that swell instead of being struck (whistles, bird calls). Add `--no-filter` to compare without it.
+
 ## Tests
 
 ```bash
