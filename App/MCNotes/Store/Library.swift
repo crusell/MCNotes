@@ -31,8 +31,8 @@ final class Library {
     private(set) var entries: [LibraryEntry] = []
     /// Set when a file could not be read or written. The root view shows it and sets it back to nil.
     var errorMessage: String?
-    /// The entries a transcription is running for. It can outlive its screen, and must not be started twice.
-    @ObservationIgnored var transcribing: Set<UUID> = []
+    /// The transcriptions that are running. One outlives its screen, and is not started twice.
+    @ObservationIgnored var runs: [UUID: TranscriptionRun] = [:]
 
     @ObservationIgnored private let root: URL
     @ObservationIgnored private let files = FileManager.default
@@ -65,6 +65,16 @@ final class Library {
         root = folder
         importLooseRecordings()
         entries = folders().compactMap(readEntry).sorted { $0.created > $1.created }
+    }
+
+    /// The run that writes an entry down: the one that is going, or a new one.
+    /// `settings`: nil = the entry's own. They do not change a run that is going.
+    func transcription(of id: UUID, settings: TranscriptionSettings?, animated: Bool) -> TranscriptionRun? {
+        if let run = runs[id] { return run }
+        guard let entry = entry(id) else { return nil }
+        let run = TranscriptionRun(entry: entry, settings: settings ?? entry.settings, library: self, animated: animated)
+        runs[id] = run
+        return run
     }
 
     func entry(_ id: UUID) -> LibraryEntry? {

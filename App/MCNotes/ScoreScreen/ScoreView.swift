@@ -165,7 +165,7 @@ private struct ScorePage: View {
             Eyebrow(
                 verbatim: regular
                     ? String(localized: "Recorded \(entry.created.formatted(.dateTime.day().month(.wide).year()))")
-                    : "\(KeyName.major(piece.fifths)) · \(piece.time.name) · \(String(localized: "\(piece.barCount) bars"))"
+                    : "\(KeyName.major(piece.fifths)) · \(piece.time.name) · \(NoteWords.bars(piece.barCount))"
             )
             .monospacedDigit()
         }

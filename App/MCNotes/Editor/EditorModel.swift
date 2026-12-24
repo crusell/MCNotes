@@ -305,15 +305,21 @@ final class EditorModel {
         let rule = drag.chromatic ? String(localized: "chromatic") : String(localized: "snaps to \(KeyName.major(piece.fifths))")
         let distance = selected.pitch - drag.pitch
         guard distance != 0 else { return rule.prefix(1).uppercased() + rule.dropFirst() }
-        let names = [
-            String(localized: "a minor second"), String(localized: "a major second"),
-            String(localized: "a minor third"), String(localized: "a major third"),
-            String(localized: "a fourth"), String(localized: "a tritone"),
-            String(localized: "a fifth"), String(localized: "a minor sixth"),
-            String(localized: "a major sixth"), String(localized: "a minor seventh"),
-            String(localized: "a major seventh"), String(localized: "an octave"),
-        ]
-        let interval = abs(distance) <= 12 ? names[abs(distance) - 1] : String(localized: "\(abs(distance)) semitones")
+        let interval = switch abs(distance) {
+        case 1: String(localized: "a minor second")
+        case 2: String(localized: "a major second")
+        case 3: String(localized: "a minor third")
+        case 4: String(localized: "a major third")
+        case 5: String(localized: "a fourth")
+        case 6: String(localized: "a tritone")
+        case 7: String(localized: "a fifth")
+        case 8: String(localized: "a minor sixth")
+        case 9: String(localized: "a major sixth")
+        case 10: String(localized: "a minor seventh")
+        case 11: String(localized: "a major seventh")
+        case 12: String(localized: "an octave")
+        default: String(localized: "\(abs(distance)) semitones")
+        }
         return "\(distance > 0 ? String(localized: "Up \(interval)") : String(localized: "Down \(interval)")) · \(rule)"
     }
 }

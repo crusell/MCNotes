@@ -38,7 +38,7 @@ struct IncipitCard: View {
                 if entry.piece != nil {
                     Text(entry.duration.clockText).textStyle(.footnote).monospacedDigit().foregroundStyle(.stone)
                 } else if !isSidebar {
-                    Pill(String(localized: "Transcribe"))
+                    Pill("Transcribe")
                 }
             }
         }
@@ -80,7 +80,7 @@ struct IncipitCard: View {
     private var details: String {
         guard let piece = entry.piece else { return String(localized: "\(entry.duration.clockText) · Not written down yet") }
         var parts = [KeyName.major(piece.fifths), piece.time.name, "♩ \(Int(piece.bpm.rounded()))"]
-        if !isSidebar { parts.append(String(localized: "\(piece.barCount) bars")) }
+        if !isSidebar { parts.append(NoteWords.bars(piece.barCount)) }
         return parts.joined(separator: " · ")
     }
 
@@ -90,7 +90,7 @@ struct IncipitCard: View {
         guard let piece = entry.piece else { return String(localized: "\(entry.title), \(length), not written down yet") }
         return [
             entry.title, NoteWords.spoken(KeyName.major(piece.fifths)), NoteWords.spoken(piece.time),
-            String(localized: "\(Int(piece.bpm.rounded())) beats per minute"), String(localized: "\(piece.barCount) bars"), length,
+            String(localized: "\(Int(piece.bpm.rounded())) beats per minute"), NoteWords.bars(piece.barCount), length,
         ].joined(separator: ", ")
     }
 }

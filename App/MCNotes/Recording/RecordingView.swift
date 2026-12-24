@@ -254,7 +254,7 @@ private struct RecordingLayout: View {
     private var input: some View {
         let level = CGFloat(levels.last ?? 0)
         let peak = CGFloat(levels.suffix(20).max() ?? 0)
-        let verdict: (text: String, color: Color) = peak < 0.3 ? (String(localized: "Quiet"), .stone) : peak > 0.9 ? (String(localized: "Loud"), .ink) : (String(localized: "Good"), .fjord)
+        let verdict: (text: LocalizedStringKey, color: Color) = peak < 0.3 ? ("Quiet", .stone) : peak > 0.9 ? ("Loud", .ink) : ("Good", .fjord)
         return HStack(spacing: Spacing.s8) {
             Eyebrow("Input")
             Capsule().fill(.mist).frame(height: 4)
@@ -266,7 +266,7 @@ private struct RecordingLayout: View {
                             .offset(x: geometry.size.width * peak, y: -3)
                     }
                 }
-            Eyebrow(verbatim: verdict.text, color: verdict.color)
+            Eyebrow(verdict.text, color: verdict.color)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Input level")
@@ -306,13 +306,13 @@ private struct MetronomeCard: View, Equatable {
                     .padding(.top, 14)
                     .padding(.bottom, Spacing.s12)
                 HStack(spacing: Spacing.s8) {
-                    PillButton(pill: Pill(String(localized: "Tap tempo"), foreground: .ink, background: .fog), action: onTap)
+                    PillButton(pill: Pill("Tap tempo", foreground: .ink, background: .fog), action: onTap)
                     Menu {
                         Picker("Time", selection: $time) {
                             ForEach(TimeSignature.choices, id: \.self) { Text($0.name) }
                         }
                     } label: {
-                        Pill(time.name, foreground: .ink, background: .fog)
+                        Pill(verbatim: time.name, foreground: .ink, background: .fog)
                             .frame(minWidth: Size.touchTarget, minHeight: Size.touchTarget)
                             .contentShape(.rect)
                     }

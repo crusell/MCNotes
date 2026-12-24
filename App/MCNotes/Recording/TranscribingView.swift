@@ -1,15 +1,9 @@
 import MCNotesCore
 import SwiftUI
 
-/// Writes a recording down and shows it happening (design section 03): the waveform fills as the
-/// recording is listened to, then the bars appear. Push it onto the stack for the entry.
-/// The work stops when the view goes away.
-///
-/// What was heard is cached in the library; when the cache fits the noise filter setting,
-/// the listening is skipped and only the writing is shown.
-///
-/// Nothing is saved before the last bar has appeared: until then Cancel leaves the entry, its score
-/// and its settings as they were.
+/// Shows a recording being written down (design section 03): the waveform fills as the recording is
+/// listened to, then the bars appear. Push it onto the stack for the entry. The work is the library's
+/// `TranscriptionRun`: Cancel stops it; after Back it finishes on its own and the score is in the library.
 struct TranscribingView: View {
     let entryID: UUID
     /// The settings to write the score with; they are saved together with it. Nil = the entry's own.
@@ -20,19 +14,13 @@ struct TranscribingView: View {
 
     @Environment(Library.self) private var library
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var stage = TranscriptionStage.loading
-    /// How much of the recording has been listened to.
-    @State private var fraction = 0.0
-    @State private var noteCount: Int?
-    @State private var piece: Piece?
-    /// How much of the piece is shown.
-    @State private var reveal = 0.0
+    @State private var run: TranscriptionRun?
     @State private var levels: [Float] = []
-    @State private var failure: String?
-    @State private var work: Task<Void, Never>?
 
     private var entry: LibraryEntry? { library.entry(entryID) }
-    private var chosen: TranscriptionSettings { settings ?? entry?.settings ?? TranscriptionSettings() }
+    private var chosen: TranscriptionSettings { run?.settings ?? settings ?? entry?.settings ?? TranscriptionSettings() }
+    private var stage: TranscriptionStage { run?.stage ?? .loading }
+    private var reveal: Double { run?.reveal ?? 0 }
 
     var body: some View {
         ScrollView {
@@ -46,7 +34,7 @@ struct TranscribingView: View {
                     // Room for two lines, as in the mockup.
                     .frame(minHeight: 86, alignment: .top)
                     .accessibilityAddTraits(.isHeader)
-                WaveformView(levels: levels, progress: stage == .writing ? 1 : fraction)
+                WaveformView(levels: levels, progress: stage == .writing ? 1 : run?.fraction ?? 0)
                     .frame(height: 72)
                     .padding(.top, 22)
                 HStack {
@@ -58,7 +46,7 @@ struct TranscribingView: View {
                 .monospacedDigit()
                 .foregroundStyle(.stone)
                 .padding(.top, Spacing.s8)
-                WritingScore(piece: piece, time: chosen.time, reveal: reveal)
+                WritingScore(piece: run?.piece, time: chosen.time, reveal: reveal)
                     .padding(.top, 30)
                 checklist.padding(.top, 30)
             }
@@ -75,7 +63,7 @@ struct TranscribingView: View {
                     .foregroundStyle(.stone)
                     .multilineTextAlignment(.center)
                 Button(role: .cancel) {
-                    work?.cancel()
+                    run?.cancel()
                     onCancel()
                 } label: {
                     Text("Cancel")
@@ -100,15 +88,15 @@ struct TranscribingView: View {
             if let recording = entry?.recording { levels = await RecordingLevels.load(recording) }
         }
         // Not `.task`: opened while a sheet or a swipe is still closing, the screen is told that it
-        // disappeared, never that it came back, and the work would stay cancelled. So only Cancel
-        // stops it: after Back it finishes on its own and the score is in the library.
+        // disappeared, never that it came back.
         .onAppear {
-            if work == nil { work = Task { await transcribe() } }
+            if run == nil { run = library.transcription(of: entryID, settings: settings, animated: !reduceMotion) }
         }
-        .alert("The recording could not be written down", isPresented: .constant(failure != nil)) {
+        .onChange(of: run?.isSaved) { if $1 == true { onDone() } }
+        .alert("The recording could not be written down", isPresented: .constant(run?.failure != nil)) {
             Button("OK", action: onCancel)
         } message: {
-            Text(failure ?? "")
+            Text(run?.failure ?? "")
         }
     }
 
@@ -133,12 +121,12 @@ struct TranscribingView: View {
     }
 
     private var heard: String {
-        guard let noteCount else { return String(localized: "Listening for notes") }
+        guard let noteCount = run?.noteCount else { return String(localized: "Listening for notes") }
         return String(localized: "Found \(noteCount) notes")
     }
 
     private var writing: String {
-        guard let piece else { return String(localized: "Writing the bars") }
+        guard let piece = run?.piece else { return String(localized: "Writing the bars") }
         let bars = piece.barCount
         return String(localized: "Writing bar \(min(Int(reveal * Double(bars)) + 1, bars)) of \(bars)")
     }
@@ -164,75 +152,6 @@ struct TranscribingView: View {
                 .foregroundStyle(progress == .pending ? .slate : .ink)
         }
         .frame(minHeight: 40)
-    }
-
-    // MARK: Work
-
-    private func transcribe() async {
-        // A run that was left with Back is still going: it saves, and the score takes this screen's place.
-        guard let entry, library.transcribing.insert(entryID).inserted else { return }
-        defer { library.transcribing.remove(entryID) }
-        var settings = chosen
-        do {
-            let heard = try await listen(to: entry, filter: settings.filter)
-            noteCount = heard.count
-            stage = .writing
-            // Measured once for a recording, and kept with its settings.
-            if settings.beatTrack == nil { settings.beatTrack = await BeatFinder.beats(in: entry.recording) }
-            try Task.checkCancellation()
-            let piece = Transcriber.piece(from: heard, settings: settings, title: entry.title)
-            self.piece = piece
-            try await showBars(piece.barCount)
-            // Deleted while it was written: nothing to save to.
-            guard library.entry(entryID) != nil else { return }
-            // Only now: Cancel was possible until here.
-            library.save(piece, settings: settings, for: entry.id)
-            onDone()
-        } catch is CancellationError {
-            // Cancel was pressed.
-        } catch {
-            failure = error.localizedDescription
-        }
-    }
-
-    /// The notes the model hears in the recording: from the cache, or by listening off the main actor.
-    private func listen(to entry: LibraryEntry, filter: Bool) async throws -> [Note] {
-        if let cached = await library.heardNotes(for: entry.id), cached.filter == filter {
-            try Task.checkCancellation()
-            return cached.notes
-        }
-        let recording = entry.recording
-        let (updates, feed) = AsyncStream.makeStream(of: (Double, TranscriptionStage).self, bufferingPolicy: .bufferingNewest(1))
-        let work = Task.detached(priority: .userInitiated) {
-            defer { feed.finish() }
-            return try Transcriber.transcribe(file: recording, filter: filter) { feed.yield(($0, $1)) }
-        }
-        let heard = try await withTaskCancellationHandler {
-            for await (done, now) in updates {
-                fraction = done
-                stage = now
-            }
-            return try await work.value
-        } onCancel: {
-            work.cancel()
-        }
-        if library.entry(entry.id) != nil { await library.saveTranscription(heard, filter: filter, for: entry.id) }
-        try Task.checkCancellation()
-        return heard.notes
-    }
-
-    /// The bars appear one after the other: a third of a second each, three seconds at most.
-    private func showBars(_ count: Int) async throws {
-        if !reduceMotion {
-            let length = min(Double(count) / 3, 3)
-            let start = Date()
-            while reveal < 1 {
-                try await Task.sleep(for: .milliseconds(16))
-                reveal = min(Date().timeIntervalSince(start) / length, 1)
-            }
-        }
-        reveal = 1
-        try await Task.sleep(for: .milliseconds(400))
     }
 }
 

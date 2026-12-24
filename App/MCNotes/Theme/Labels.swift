@@ -37,12 +37,21 @@ struct Card<Content: View>: View {
 
 /// 30 pt tinted capsule label. Fjord on Fjord wash by default; pass Fog and Ink for the quiet variant.
 struct Pill: View {
-    let title: String
+    let title: Text
     var systemImage: String?
     var foreground: Color = .fjord
     var background: Color = .fjordWash
 
-    init(_ title: String, systemImage: String? = nil, foreground: Color = .fjord, background: Color = .fjordWash) {
+    init(_ title: LocalizedStringKey, systemImage: String? = nil, foreground: Color = .fjord, background: Color = .fjordWash) {
+        self.init(title: Text(title), systemImage: systemImage, foreground: foreground, background: background)
+    }
+
+    /// Text that is not translated: a time signature.
+    init(verbatim title: String, systemImage: String? = nil, foreground: Color = .fjord, background: Color = .fjordWash) {
+        self.init(title: Text(verbatim: title), systemImage: systemImage, foreground: foreground, background: background)
+    }
+
+    private init(title: Text, systemImage: String?, foreground: Color, background: Color) {
         self.title = title
         self.systemImage = systemImage
         self.foreground = foreground
@@ -54,7 +63,7 @@ struct Pill: View {
             if let systemImage {
                 Image(systemName: systemImage)
             }
-            Text(title).lineLimit(1)
+            title.lineLimit(1)
         }
         .textStyle(.footnote)
         .fontWeight(.semibold)
@@ -107,7 +116,7 @@ struct AssuranceRow: View {
         HStack(spacing: Spacing.s8) {
             Pill("Transcribe", systemImage: "wand.and.sparkles")
             Pill("Tap tempo", foreground: .ink, background: .fog)
-            PillButton(pill: Pill("4/4", foreground: .ink, background: .fog)) {}
+            PillButton(pill: Pill(verbatim: "4/4", foreground: .ink, background: .fog)) {}
         }
         AssuranceRow(systemImage: "lock", text: "Offline. Nothing leaves your \(Device.name).")
         Card {

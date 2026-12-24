@@ -97,6 +97,7 @@
 		A4CEF8DDB50C36DFB1EADE1D /* piano-F7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6244274AB1E112F07615C582 /* piano-F7.m4a */; };
 		A61266F4691169A1801027C9 /* piano-A1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D5ECAF8A54A373BECB400977 /* piano-A1.m4a */; };
 		A658971E9DF522AB712EF508 /* piano-D#5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A953774836757AAA924E6E10 /* piano-D#5.m4a */; };
+		AA52E73794A64E4E5B70E07D /* TranscriptionRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6158EDEA5F52BD8DE439FF /* TranscriptionRun.swift */; };
 		AB85441144FCBDFF8462B9DD /* piano-B3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 261F97E4609F10AC4346B141 /* piano-B3.m4a */; };
 		AD643C6BCBC14ACBEF78321E /* piano-D2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CE3084F1B24EBF0A2F805754 /* piano-D2.m4a */; };
 		AF5363C6B61DC476BB5DD436 /* EditorKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7158390BB93CF89B56FD90E /* EditorKeyboard.swift */; };
@@ -263,6 +264,7 @@
 		DBBB6C6DA55280D9033DD01B /* piano-A#1.m4a */ = {isa = PBXFileReference; path = "piano-A#1.m4a"; sourceTree = "<group>"; };
 		DCED4E15D76EC7DBDCC822EB /* piano-C6.m4a */ = {isa = PBXFileReference; path = "piano-C6.m4a"; sourceTree = "<group>"; };
 		DDC94C77ABCC0EF0AD3335D0 /* CompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareView.swift; sourceTree = "<group>"; };
+		DE6158EDEA5F52BD8DE439FF /* TranscriptionRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionRun.swift; sourceTree = "<group>"; };
 		DEA29399F530E721E1FFA47B /* piano-B7.m4a */ = {isa = PBXFileReference; path = "piano-B7.m4a"; sourceTree = "<group>"; };
 		DEC82FCA7DF22AC34551DCEC /* piano-F3.m4a */ = {isa = PBXFileReference; path = "piano-F3.m4a"; sourceTree = "<group>"; };
 		DF66309E76C3A00EFF100505 /* Buttons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buttons.swift; sourceTree = "<group>"; };
@@ -549,6 +551,7 @@
 				CF2B43B19569E37180703EBA /* Library.swift */,
 				9C76C6EC0DCAA59B6E0645F3 /* PlaybackEngine.swift */,
 				88D615BD166A5BFB512EED67 /* Recorder.swift */,
+				DE6158EDEA5F52BD8DE439FF /* TranscriptionRun.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -762,6 +765,7 @@
 				E02ACA1217C2AC470CDE8094 /* SettingsControls.swift in Sources */,
 				170BCC2BCCB57D94F84ACE25 /* ShareView.swift in Sources */,
 				13C381297D0B5084A5022649 /* TranscribingView.swift in Sources */,
+				AA52E73794A64E4E5B70E07D /* TranscriptionRun.swift in Sources */,
 				608898FE33B844D2911779CA /* TranscriptionSettingsView.swift in Sources */,
 				17469C0FB7638094187D3E6D /* TransportPanel.swift in Sources */,
 				C31886FC3E02AE6339B1EB64 /* Typography.swift in Sources */,

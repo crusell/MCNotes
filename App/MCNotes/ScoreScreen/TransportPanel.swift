@@ -74,7 +74,7 @@ struct TransportPanel: View {
                 .foregroundStyle(.ink)
             Scrubber(
                 fraction: engine.lengthUnits > 0 ? engine.positionUnits / engine.lengthUnits : 0,
-                value: String(localized: "Bar \(Int(engine.positionUnits / bar) + 1) of \(piece.barCount)"),
+                bar: Int(engine.positionUnits / bar) + 1, barCount: piece.barCount,
                 onSeek: { fraction in
                     // Silent while the thumb moves: seeking a playing engine starts every source again.
                     if engine.isPlaying {
@@ -172,8 +172,9 @@ struct BarStepButton: View {
 private struct Scrubber: View {
     /// 0...1
     let fraction: Double
-    /// What VoiceOver reads as the value.
-    let value: String
+    /// Where the thumb is, for VoiceOver.
+    let bar: Int
+    let barCount: Int
     let onSeek: (Double) -> Void
     /// The drag ended, or was cancelled.
     let onRelease: () -> Void
@@ -212,7 +213,7 @@ private struct Scrubber: View {
         .padding(.vertical, -12)
         .accessibilityElement()
         .accessibilityLabel("Position")
-        .accessibilityValue(value)
+        .accessibilityValue("Bar \(bar) of \(barCount)")
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: onStep(1)

@@ -110,14 +110,24 @@ enum NoteWords {
         (Double(note.start % time.unitsPerBar) / (16 / Double(time.beatUnit)) + 1).formatted()
     }
 
+    /// The tones with a sign, in words. Another language has a word of its own for each.
+    private static let tones = [
+        "C♯": String(localized: "C sharp"), "D♯": String(localized: "D sharp"), "E♯": String(localized: "E sharp"),
+        "F♯": String(localized: "F sharp"), "G♯": String(localized: "G sharp"), "A♯": String(localized: "A sharp"),
+        "B♯": String(localized: "B sharp"), "C♭": String(localized: "C flat"), "D♭": String(localized: "D flat"),
+        "E♭": String(localized: "E flat"), "F♭": String(localized: "F flat"), "G♭": String(localized: "G flat"),
+        "A♭": String(localized: "A flat"), "B♭": String(localized: "B flat"),
+    ]
+
     /// A pitch or key name with its sign in words: "F sharp 4", "B flat major".
-    /// The tone has a key of its own in the string catalog ("F sharp"): another language has a word for it.
     static func spoken(_ name: String) -> String {
-        guard let sign = name.firstIndex(where: { $0 == "♯" || $0 == "♭" }) else { return name }
-        let tone = Bundle.main.localizedString(forKey: name[..<sign] + (name[sign] == "♯" ? " sharp" : " flat"), value: nil, table: nil)
+        guard let sign = name.firstIndex(where: { $0 == "♯" || $0 == "♭" }), let tone = tones[String(name[...sign])] else { return name }
         let rest = name[name.index(after: sign)...].trimmingCharacters(in: .whitespaces)
         return rest.isEmpty || rest.hasPrefix("-") ? tone + rest : tone + " " + rest
     }
+
+    /// "8 bars"
+    static func bars(_ count: Int) -> String { String(localized: "\(count) bars") }
 
     /// "3 4 time"
     static func spoken(_ time: TimeSignature) -> String { String(localized: "\(time.beats) \(time.beatUnit) time") }

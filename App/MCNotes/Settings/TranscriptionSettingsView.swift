@@ -134,6 +134,8 @@ private struct SettingsSheet: View {
             let heard = await library.heardNotes(for: entry.id)
             cached = heard
             edits = await Task.detached { [entry] in Self.editCount(entry, heard: heard?.notes) }.value
+            // A take from before the beats were measured: measured now, so that the choices are there.
+            if settings.beatTrack == nil { settings.beatTrack = await BeatFinder.beats(in: entry.recording) }
         }
     }
 
@@ -207,14 +209,13 @@ private struct SettingsSheet: View {
     /// until the editor can say which those are, they are lost and the text says so.)
     private var consequence: String {
         guard entry.piece != nil else { return "" }
-        switch edits {
-        case 0: return String(localized: "Replaces the score.")
-        default: return String(localized: "Replaces the score. Your \(edits) edits will be lost.")
-        }
+        return edits == 0
+            ? String(localized: "Replaces the score.") : String(localized: "Replaces the score. Your \(edits) edits will be lost.")
     }
 
     private func transcribe() {
-        if let heard {
+        // Beats that are still being measured: the run measures them, and writes from the notes that are kept.
+        if let heard, settings.beatTrack != nil || !BeatFinder.isAvailable {
             library.save(Transcriber.piece(from: heard, settings: settings, title: entry.title), settings: settings, for: entry.id)
             dismiss()
         } else {
