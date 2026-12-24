@@ -45,7 +45,11 @@ public enum Transcriber {
     /// Quantizes notes at the settings' tempo and grid, assigns hands by the split pitch, lets notes last
     /// until the next one in their hand, and detects the key when the settings do not name one.
     public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece {
-        var pieceNotes = Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote).map {
+        let beats = settings.beatsToFollow
+        let quantized = beats.map {
+            Quantizer.quantize(notes, track: $0.track, unitsPerBeat: $0.unitsPerBeat, grid: settings.shortestNote)
+        } ?? Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote)
+        var pieceNotes = quantized.map {
             PieceNote(pitch: $0.pitch, start: $0.start, duration: $0.duration, hand: $0.pitch >= settings.splitPitch ? .right : .left)
         }
         // A key is usually released a little before the next one goes down. Write that as a note that
@@ -61,7 +65,8 @@ public enum Transcriber {
             }
         }
         return Piece(
-            title: title, bpm: settings.bpm, time: settings.time,
+            title: title, bpm: beats.map { $0.track.quarterBPM(unitsPerBeat: $0.unitsPerBeat).rounded() } ?? settings.bpm,
+            time: settings.time,
             fifths: settings.fifths ?? Piece.detectKey(pieceNotes), notes: pieceNotes)
     }
 

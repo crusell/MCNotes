@@ -4,7 +4,7 @@ import SwiftUI
 /// One half of the tempo stepper: a 44 x 36 Fog capsule with a minus or a plus. Repeats while held.
 struct StepButton: View {
     let systemImage: String
-    let label: String
+    let label: LocalizedStringKey
     let action: () -> Void
     @ScaledMetric(relativeTo: .body) private var glyphSize: CGFloat = 22
 
@@ -82,7 +82,7 @@ struct SegmentedControl<Value: Hashable>: View {
         var name: String?
     }
 
-    let label: String
+    let label: LocalizedStringKey
     @Binding var selection: Value
     let segments: [Segment]
     @ScaledMetric(relativeTo: .subheadline) private var textSize: CGFloat = 14
@@ -124,8 +124,8 @@ struct SegmentedControl<Value: Hashable>: View {
 
 /// A row of a settings group: title, an optional line under it, and a control at the trailing edge.
 struct SettingsRow<Control: View>: View {
-    let title: String
-    var detail: String?
+    let title: LocalizedStringKey
+    var detail: LocalizedStringKey?
     var minHeight: CGFloat = 56
     @ViewBuilder let control: Control
 
@@ -154,12 +154,6 @@ struct RowSeparator: View {
 }
 
 extension TimeSignature {
-    /// The metres the transcription can write.
-    static let choices = [
-        TimeSignature(beats: 2, beatUnit: 4), TimeSignature(beats: 3, beatUnit: 4),
-        TimeSignature(beats: 4, beatUnit: 4), TimeSignature(beats: 6, beatUnit: 8),
-    ]
-
     /// "4/4"
     var name: String { "\(beats)/\(beatUnit)" }
 }
@@ -171,7 +165,7 @@ enum KeyName {
     /// "G major" for one sharp.
     static func major(_ fifths: Int) -> String {
         let tonics = ["C♭", "G♭", "D♭", "A♭", "E♭", "B♭", "F", "C", "G", "D", "A", "E", "B", "F♯", "C♯"]
-        return tonics[min(max(fifths, -7), 7) + 7] + " major"
+        return String(localized: "\(tonics[min(max(fifths, -7), 7) + 7]) major")
     }
 }
 
@@ -255,10 +249,9 @@ struct SplitKeyboard: View {
                 SettingsRow(title: "Tempo") { TempoStepper(bpm: $tempo) }
                 RowSeparator()
                 SettingsRow(title: "Time") {
-                    SegmentedControl(
-                        label: "Time", selection: $time, segments: TimeSignature.choices.map { .init(value: $0, title: $0.name) }
-                    )
-                    .frame(width: 196)
+                    Picker("Time", selection: $time) {
+                        ForEach(TimeSignature.choices, id: \.self) { Text($0.name) }
+                    }
                 }
                 RowSeparator()
                 SettingsRow(title: "Key", detail: "Detected") {

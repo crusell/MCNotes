@@ -26,7 +26,31 @@ public enum Quantizer {
             let duration = max(1, Int(((note.end - note.start) / step).rounded())) * grid
             longest[[start, note.pitch]] = max(longest[[start, note.pitch]] ?? 0, duration)
         }
-        return longest
+        return written(longest)
+    }
+
+    /// Snaps notes to every `grid` sixteenths between the measured beats, so that the writing follows playing
+    /// that speeds up and slows down. One beat is `unitsPerBeat` sixteenths. The piece starts at the bar line
+    /// before the first note when the bars are known, otherwise at the beat the first note belongs to.
+    /// `track` needs two beats.
+    public static func quantize(_ notes: [Note], track: BeatTrack, unitsPerBeat: Int, grid: Int = 1) -> [QuantizedNote] {
+        guard let first = notes.map(\.start).min() else { return [] }
+        // A note played a little before its beat still belongs to that beat.
+        let firstBeat = track.position(of: first) + 0.25
+        let bar = track.bars.last { track.position(of: $0) <= firstBeat }
+        let origin = bar.map { track.position(of: $0).rounded() } ?? firstBeat.rounded(.down)
+        func units(_ time: Double) -> Double { (track.position(of: time) - origin) * Double(unitsPerBeat) / Double(grid) }
+        var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
+        for note in notes {
+            let start = max(0, Int(units(note.start).rounded())) * grid
+            let duration = max(1, Int((units(note.end) - units(note.start)).rounded())) * grid
+            longest[[start, note.pitch]] = max(longest[[start, note.pitch]] ?? 0, duration)
+        }
+        return written(longest)
+    }
+
+    private static func written(_ longest: [[Int]: Int]) -> [QuantizedNote] {
+        longest
             .map { QuantizedNote(start: $0.key[0], duration: $0.value, pitch: $0.key[1]) }
             .sorted { ($0.start, $0.pitch) < ($1.start, $1.pitch) }
     }

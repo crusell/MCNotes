@@ -31,6 +31,8 @@ final class Library {
     private(set) var entries: [LibraryEntry] = []
     /// Set when a file could not be read or written. The root view shows it and sets it back to nil.
     var errorMessage: String?
+    /// The entries a transcription is running for. It can outlive its screen, and must not be started twice.
+    @ObservationIgnored var transcribing: Set<UUID> = []
 
     @ObservationIgnored private let root: URL
     @ObservationIgnored private let files = FileManager.default
@@ -187,7 +189,7 @@ final class Library {
             meta = Meta(
                 title: Self.defaultTitle(created), created: created, duration: Self.duration(of: recording),
                 settings: TranscriptionSettings())
-            errorMessage = "The details of a recording could not be read. It is listed with a new title."
+            errorMessage = String(localized: "The details of a recording could not be read. It is listed with a new title.")
         }
         var piece: Piece?
         switch Self.load(Piece.self, from: folder.appending(path: FileName.piece)) {
@@ -197,7 +199,7 @@ final class Library {
             break
         case .damaged:
             unreadableScores.insert(id)
-            errorMessage = "The score of \u{201C}\(meta.title)\u{201D} could not be read."
+            errorMessage = String(localized: "The score of \u{201C}\(meta.title)\u{201D} could not be read.")
         }
         return LibraryEntry(
             id: id, title: meta.title, created: meta.created, duration: meta.duration,

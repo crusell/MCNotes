@@ -155,7 +155,7 @@ private struct CandidateButtons: View {
                 ForEach(items, id: \.candidate.id) { item in
                     let candidate = item.candidate
                     let pitch = NoteWords.spoken(Piece.pitchName(candidate.pitch, fifths: content.fifths, spelling: nil))
-                    let name = "\(pitch), bar \(candidate.start / unitsPerBar + 1)"
+                    let name = String(localized: "\(pitch), bar \(candidate.start / unitsPerBar + 1)")
                     if let pill = item.pill {
                         Button {
                             onAdd(candidate)
@@ -275,9 +275,9 @@ private struct CompareBar: View, Equatable {
 
     /// "Bar 2, 9 notes written, 1 heard and not written"
     private static func spoken(bar: Int, _ inBar: CompareContent.Bar) -> String {
-        let written = inBar.written == 1 ? "1 note written" : "\(inBar.written) notes written"
-        let heard = inBar.candidates.isEmpty ? "" : ", \(inBar.candidates.count) heard and not written"
-        return "Bar \(bar + 1), \(written)\(heard)"
+        let written = String(localized: "\(inBar.written) notes written")
+        let heard = inBar.candidates.isEmpty ? "" : String(localized: ", \(inBar.candidates.count) heard and not written")
+        return "\(String(localized: "Bar \(bar + 1)")), \(written)\(heard)"
     }
 
     /// Where a grid unit is, across this bar.

@@ -21,7 +21,7 @@ struct ShareView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     page
-                    Text("A4 · \(pageCount == 1 ? "1 page" : "\(pageCount) pages")")
+                    Text(verbatim: "A4 · \(String(localized: "\(pageCount) pages"))")
                         .textStyle(.footnote)
                         .monospacedDigit()
                         .foregroundStyle(.stone)

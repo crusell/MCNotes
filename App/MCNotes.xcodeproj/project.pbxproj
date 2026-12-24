@@ -59,6 +59,7 @@
 		6CD5AF4CC5EEAB56C15D3D6A /* piano-F6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 71674397DD14628B38E09E27 /* piano-F6.m4a */; };
 		6DEE3BC51113F723E33BD07C /* piano-F2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7EA39A7B547F8620E9DA1619 /* piano-F2.m4a */; };
 		6E480B9FE21C73E77AF63FDF /* piano-A0.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D391E81A6A7D8DB5E62BEA99 /* piano-A0.m4a */; };
+		6EC58AEA452ED42BD4861CD9 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3919BE4F32D766675BB48F0D /* InfoPlist.xcstrings */; };
 		72AFD304E847B4236228EBB2 /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D615BD166A5BFB512EED67 /* Recorder.swift */; };
 		74904F66DC87811FB58EFE01 /* piano-C7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2A59478636D30F8BA374A333 /* piano-C7.m4a */; };
 		74B874050291CB2D8A6C245D /* piano-F#7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E35A2A78689D34878ACF1BDD /* piano-F#7.m4a */; };
@@ -71,6 +72,7 @@
 		8685D978FB56D1630991E1E4 /* AudioSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8668402C556DB0D429931A7 /* AudioSetup.swift */; };
 		888EF6787197F13AC276FE4A /* IncipitCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585298D2088B2B828BAA5299 /* IncipitCard.swift */; };
 		888F9BD77A359253870ACA6D /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 3160CF91B953A14F0EB0CD02 /* OFL.txt */; };
+		8ACB3A739F7E5F6FE5A4E701 /* BeatFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137D59BA45846560C9F74159 /* BeatFinder.swift */; };
 		8AE7D05A7E14843CFC715DC8 /* piano-D#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4C4A550BC090DE0BE89CCB9D /* piano-D#6.m4a */; };
 		8C637C77BE32DB3E6FF4FF66 /* piano-C#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AD3FEC87B864B1AF97972AF6 /* piano-C#6.m4a */; };
 		8CE0EFC769933C6809A68EAB /* piano-D#7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 92F60665C6EE304C17B0FE8B /* piano-D#7.m4a */; };
@@ -129,6 +131,7 @@
 		EE23754291FE81EE08DA9D15 /* piano-C1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2B82A7E14998D27F4ACC123A /* piano-C1.m4a */; };
 		F1345746FE8DD2DA67EEE120 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917334C5876975D7FAA89145 /* EditorModel.swift */; };
 		F144FB3976C3CC78663C258D /* piano-D7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9B17A833A3021460BFFA11C /* piano-D7.m4a */; };
+		F3DB4E173C8D3B95E6B2A8D8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0E276407695D06588A09E4F2 /* Localizable.xcstrings */; };
 		F4DCCB887FF98D21597B47D1 /* piano-B2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA266C5094AEBD213CFEC1F5 /* piano-B2.m4a */; };
 		F55713F752A2469643CB05B1 /* Bravura.otf in Resources */ = {isa = PBXBuildFile; fileRef = 77375B7C1A3651F9BDB4FDD0 /* Bravura.otf */; };
 		F55D65EB48BB7FD8E6DF3DA9 /* piano-A#3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 414F62643A795E41925AE857 /* piano-A#3.m4a */; };
@@ -149,10 +152,12 @@
 		0964D8B3990BADFB5C99DD8E /* piano-F#6.m4a */ = {isa = PBXFileReference; path = "piano-F#6.m4a"; sourceTree = "<group>"; };
 		0B7D8DAA5983BBF067BFF649 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		0CBD20378D5D2387E86D95AF /* piano-G#4.m4a */ = {isa = PBXFileReference; path = "piano-G#4.m4a"; sourceTree = "<group>"; };
+		0E276407695D06588A09E4F2 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		0EA04FCF2F76C8B40FD09403 /* piano-G#3.m4a */ = {isa = PBXFileReference; path = "piano-G#3.m4a"; sourceTree = "<group>"; };
 		101320CE5185F272B13A5252 /* EditorScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScore.swift; sourceTree = "<group>"; };
 		1033E7048DDA58509A09BDFC /* piano-G#2.m4a */ = {isa = PBXFileReference; path = "piano-G#2.m4a"; sourceTree = "<group>"; };
 		132A80F6EBF2691F9FE4AC63 /* CREDITS.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CREDITS.txt; sourceTree = "<group>"; };
+		137D59BA45846560C9F74159 /* BeatFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeatFinder.swift; sourceTree = "<group>"; };
 		1461D097874233D19F8BE164 /* piano-G2.m4a */ = {isa = PBXFileReference; path = "piano-G2.m4a"; sourceTree = "<group>"; };
 		15E952F7084EA1B2444ECD1E /* piano-F4.m4a */ = {isa = PBXFileReference; path = "piano-F4.m4a"; sourceTree = "<group>"; };
 		16DA178A46DEBF75C72CF675 /* piano-F#2.m4a */ = {isa = PBXFileReference; path = "piano-F#2.m4a"; sourceTree = "<group>"; };
@@ -173,6 +178,7 @@
 		31F9A4FED4F17B15C76756BF /* piano-G#1.m4a */ = {isa = PBXFileReference; path = "piano-G#1.m4a"; sourceTree = "<group>"; };
 		32BEB991B347F266108A2AD4 /* piano-A4.m4a */ = {isa = PBXFileReference; path = "piano-A4.m4a"; sourceTree = "<group>"; };
 		36EEE9CA8AAA816506841058 /* piano-E3.m4a */ = {isa = PBXFileReference; path = "piano-E3.m4a"; sourceTree = "<group>"; };
+		3919BE4F32D766675BB48F0D /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		3B065E825C958863F7DB66B6 /* ScoreEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreEditorView.swift; sourceTree = "<group>"; };
 		3B8C148EA54CDC6815CAE00C /* piano-E1.m4a */ = {isa = PBXFileReference; path = "piano-E1.m4a"; sourceTree = "<group>"; };
 		414F62643A795E41925AE857 /* piano-A#3.m4a */ = {isa = PBXFileReference; path = "piano-A#3.m4a"; sourceTree = "<group>"; };
@@ -449,6 +455,8 @@
 		76DDA17F1751BD677EEF312C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				3919BE4F32D766675BB48F0D /* InfoPlist.xcstrings */,
+				0E276407695D06588A09E4F2 /* Localizable.xcstrings */,
 				B4BFF6C801837B9997377C86 /* Fonts */,
 				019FC3F52791F09DB9DD1B63 /* Piano */,
 			);
@@ -537,6 +545,7 @@
 			isa = PBXGroup;
 			children = (
 				A8668402C556DB0D429931A7 /* AudioSetup.swift */,
+				137D59BA45846560C9F74159 /* BeatFinder.swift */,
 				CF2B43B19569E37180703EBA /* Library.swift */,
 				9C76C6EC0DCAA59B6E0645F3 /* PlaybackEngine.swift */,
 				88D615BD166A5BFB512EED67 /* Recorder.swift */,
@@ -593,6 +602,7 @@
 			knownRegions = (
 				Base,
 				en,
+				sv,
 			);
 			mainGroup = E681D71781BE451BF1AD6BDD;
 			minimizedProjectReferenceProxies = 1;
@@ -617,6 +627,8 @@
 				A11C9A6603E329D3C26C2E00 /* Assets.xcassets in Resources */,
 				F55713F752A2469643CB05B1 /* Bravura.otf in Resources */,
 				2A59F7B1F764535B0C8E38DF /* CREDITS.txt in Resources */,
+				6EC58AEA452ED42BD4861CD9 /* InfoPlist.xcstrings in Resources */,
+				F3DB4E173C8D3B95E6B2A8D8 /* Localizable.xcstrings in Resources */,
 				888F9BD77A359253870ACA6D /* OFL.txt in Resources */,
 				8DB22B52B49708EDA9542480 /* bravura_metadata.json in Resources */,
 				4101D66BFDBF4D6641013019 /* piano-A#0.m4a in Resources */,
@@ -718,6 +730,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8685D978FB56D1630991E1E4 /* AudioSetup.swift in Sources */,
+				8ACB3A739F7E5F6FE5A4E701 /* BeatFinder.swift in Sources */,
 				30958D9E08F72810180C7286 /* Buttons.swift in Sources */,
 				9DE1BF22A17A1CA0ED407A81 /* Colors.swift in Sources */,
 				F9C76BCAA55B1C9CDF048CCF /* CompareControls.swift in Sources */,
@@ -777,9 +790,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -865,9 +880,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

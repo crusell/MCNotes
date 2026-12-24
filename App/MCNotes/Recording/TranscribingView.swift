@@ -121,7 +121,7 @@ struct TranscribingView: View {
         return VStack(alignment: .leading, spacing: 0) {
             if chosen.filter {
                 let cleaning: Progress = stage == .loading || stage == .cleaning ? .current : .done
-                row(cleaning, cleaning == .done ? "Cleaned up hum and hiss" : "Cleaning up hum and hiss")
+                row(cleaning, cleaning == .done ? String(localized: "Cleaned up hum and hiss") : String(localized: "Cleaning up hum and hiss"))
                 row(listening, heard)
             } else {
                 // Without the filter, listening is the first thing that happens.
@@ -133,14 +133,14 @@ struct TranscribingView: View {
     }
 
     private var heard: String {
-        guard let noteCount else { return "Listening for notes" }
-        return noteCount == 1 ? "Found 1 note" : "Found \(noteCount) notes"
+        guard let noteCount else { return String(localized: "Listening for notes") }
+        return String(localized: "Found \(noteCount) notes")
     }
 
     private var writing: String {
-        guard let piece else { return "Writing the bars" }
+        guard let piece else { return String(localized: "Writing the bars") }
         let bars = piece.barCount
-        return "Writing bar \(min(Int(reveal * Double(bars)) + 1, bars)) of \(bars)"
+        return String(localized: "Writing bar \(min(Int(reveal * Double(bars)) + 1, bars)) of \(bars)")
     }
 
     private func row(_ progress: Progress, _ text: String) -> some View {
@@ -169,15 +169,22 @@ struct TranscribingView: View {
     // MARK: Work
 
     private func transcribe() async {
-        guard let entry else { return }
-        let settings = chosen
+        // A run that was left with Back is still going: it saves, and the score takes this screen's place.
+        guard let entry, library.transcribing.insert(entryID).inserted else { return }
+        defer { library.transcribing.remove(entryID) }
+        var settings = chosen
         do {
             let heard = try await listen(to: entry, filter: settings.filter)
             noteCount = heard.count
             stage = .writing
+            // Measured once for a recording, and kept with its settings.
+            if settings.beatTrack == nil { settings.beatTrack = await BeatFinder.beats(in: entry.recording) }
+            try Task.checkCancellation()
             let piece = Transcriber.piece(from: heard, settings: settings, title: entry.title)
             self.piece = piece
             try await showBars(piece.barCount)
+            // Deleted while it was written: nothing to save to.
+            guard library.entry(entryID) != nil else { return }
             // Only now: Cancel was possible until here.
             library.save(piece, settings: settings, for: entry.id)
             onDone()
@@ -209,7 +216,7 @@ struct TranscribingView: View {
         } onCancel: {
             work.cancel()
         }
-        await library.saveTranscription(heard, filter: filter, for: entry.id)
+        if library.entry(entry.id) != nil { await library.saveTranscription(heard, filter: filter, for: entry.id) }
         try Task.checkCancellation()
         return heard.notes
     }

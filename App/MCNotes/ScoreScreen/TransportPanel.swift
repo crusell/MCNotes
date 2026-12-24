@@ -74,7 +74,7 @@ struct TransportPanel: View {
                 .foregroundStyle(.ink)
             Scrubber(
                 fraction: engine.lengthUnits > 0 ? engine.positionUnits / engine.lengthUnits : 0,
-                value: "Bar \(Int(engine.positionUnits / bar) + 1) of \(piece.barCount)",
+                value: String(localized: "Bar \(Int(engine.positionUnits / bar) + 1) of \(piece.barCount)"),
                 onSeek: { fraction in
                     // Silent while the thumb moves: seeking a playing engine starts every source again.
                     if engine.isPlaying {

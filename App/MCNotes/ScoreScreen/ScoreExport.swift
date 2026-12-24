@@ -11,20 +11,20 @@ enum ExportFormat: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .pdf: "Sheet music"
-        case .musicXML: "Editable score"
+        case .pdf: String(localized: "Sheet music")
+        case .musicXML: String(localized: "Editable score")
         case .midi: "MIDI"
-        case .recording: "Recording"
+        case .recording: String(localized: "Recording")
         }
     }
 
     /// What the format is for. The recording states its length.
     func purpose(duration: Double) -> String {
         switch self {
-        case .pdf: "PDF, ready to print"
-        case .musicXML: "MusicXML for MuseScore or Dorico"
-        case .midi: "For GarageBand, Logic and keyboards"
-        case .recording: "The original audio, M4A · \(duration.clockText)"
+        case .pdf: String(localized: "PDF, ready to print")
+        case .musicXML: String(localized: "MusicXML for MuseScore or Dorico")
+        case .midi: String(localized: "For GarageBand, Logic and keyboards")
+        case .recording: String(localized: "The original audio, M4A · \(duration.clockText)")
         }
     }
 
@@ -40,10 +40,10 @@ enum ExportFormat: CaseIterable, Identifiable {
     /// The title of the share button.
     var shareTitle: String {
         switch self {
-        case .pdf: "Share PDF"
-        case .musicXML: "Share MusicXML"
-        case .midi: "Share MIDI"
-        case .recording: "Share recording"
+        case .pdf: String(localized: "Share PDF")
+        case .musicXML: String(localized: "Share MusicXML")
+        case .midi: String(localized: "Share MIDI")
+        case .recording: String(localized: "Share recording")
         }
     }
 

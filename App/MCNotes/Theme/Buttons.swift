@@ -3,14 +3,14 @@ import SwiftUI
 /// 44 pt glass control: a circle with an icon, or a capsule with a title.
 /// Toolbar actions, Done, Cancel.
 struct GlassButton: View {
-    private let title: String
+    private let title: LocalizedStringKey
     private let systemImage: String?
     private let weight: Font.Weight
     private var diameter = Size.touchTarget
     private let action: () -> Void
 
     /// Circular icon button. `label` is read by VoiceOver. A `diameter` under 44 pt keeps the 44 pt touch area.
-    init(systemImage: String, label: String, diameter: CGFloat = Size.touchTarget, action: @escaping () -> Void) {
+    init(systemImage: String, label: LocalizedStringKey, diameter: CGFloat = Size.touchTarget, action: @escaping () -> Void) {
         self.title = label
         self.systemImage = systemImage
         self.weight = .medium
@@ -19,7 +19,7 @@ struct GlassButton: View {
     }
 
     /// Capsule with a title. The design uses medium weight for Cancel, semibold otherwise.
-    init(_ title: String, weight: Font.Weight = .semibold, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, weight: Font.Weight = .semibold, action: @escaping () -> Void) {
         self.title = title
         self.systemImage = nil
         self.weight = weight
@@ -74,10 +74,10 @@ struct SheetCloseButton: View {
 
 /// 54 pt Ink capsule, full width. One per screen.
 struct PrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let action: () -> Void
 
-    init(_ title: String, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
         self.title = title
         self.action = action
     }
@@ -97,10 +97,10 @@ struct PrimaryButton: View {
 
 /// Text-only Fjord button, full width, 44 pt. The secondary choice under a primary button.
 struct QuietButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let action: () -> Void
 
-    init(_ title: String, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
         self.title = title
         self.action = action
     }

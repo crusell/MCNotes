@@ -85,7 +85,7 @@ struct LibraryView: View {
                     .plainRow(EdgeInsets(top: 0, leading: Spacing.textMargin, bottom: 0, trailing: Spacing.textMargin))
             }
             ForEach(groups) { group in
-                Eyebrow(group.title)
+                Eyebrow(verbatim: group.title)
                     .accessibilityAddTraits(.isHeader)
                     .plainRow(
                         EdgeInsets(
@@ -156,9 +156,9 @@ struct LibraryView: View {
     private var summary: String {
         let count = library.entries.count
         let minutes = Int((library.entries.reduce(0) { $0 + $1.duration } / 60).rounded())
-        let pieces = count == 1 ? "1 piece" : "\(count) pieces"
-        let length = minutes < 1 ? "under a minute" : minutes == 1 ? "1 minute" : "\(minutes) minutes"
-        return "\(pieces) · \(length) of piano"
+        let pieces = String(localized: "\(count) pieces")
+        let length = minutes < 1 ? String(localized: "under a minute") : String(localized: "\(minutes) minutes")
+        return String(localized: "\(pieces) · \(length) of piano")
     }
 
     private var searchField: some View {
@@ -253,15 +253,17 @@ struct LibraryView: View {
     static func groups(_ entries: [LibraryEntry], now: Date = Date(), calendar: Calendar = .current) -> [DateGroup] {
         let today = calendar.startOfDay(for: now)
         let weekAgo = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        let (todayTitle, weekTitle, monthTitle) = (
+            String(localized: "Today"), String(localized: "Earlier this week"), String(localized: "Earlier this month"))
         var groups: [DateGroup] = []
         for entry in entries {
             let title: String
             if entry.created >= today {
-                title = "Today"
+                title = todayTitle
             } else if entry.created >= weekAgo {
-                title = "Earlier this week"
+                title = weekTitle
             } else if calendar.isDate(entry.created, equalTo: now, toGranularity: .month) {
-                title = "Earlier this month"
+                title = monthTitle
             } else {
                 title = entry.created.formatted(.dateTime.month(.wide).year())
             }

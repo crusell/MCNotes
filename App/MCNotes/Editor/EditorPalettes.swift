@@ -43,7 +43,7 @@ enum PaletteSymbol {
 
 struct PaletteKey: View {
     let symbol: PaletteSymbol
-    let name: String
+    let name: LocalizedStringKey
     var on = false
     var color: Color = .ink
     let action: () -> Void
@@ -128,7 +128,7 @@ private struct TieIcon: View {
 struct DurationKeys: View {
     let model: EditorModel
 
-    private static let values: [(units: Int, symbol: PaletteSymbol, name: String)] = [
+    private static let values: [(units: Int, symbol: PaletteSymbol, name: LocalizedStringKey)] = [
         (16, .whole, "Whole note"), (8, .half, "Half note"), (4, .quarter, "Quarter note"), (2, .eighth, "Eighth note"),
         (1, .sixteenth, "Sixteenth note"),
     ]
@@ -176,7 +176,7 @@ struct AccidentalKeys: View {
     let model: EditorModel
 
     var body: some View {
-        let signs: [(alter: Int, sign: String, name: String)] = [(1, "♯", "Sharp"), (-1, "♭", "Flat"), (0, "♮", "Natural")]
+        let signs: [(alter: Int, sign: String, name: LocalizedStringKey)] = [(1, "♯", "Sharp"), (-1, "♭", "Flat"), (0, "♮", "Natural")]
         ForEach(signs, id: \.alter) { key in
             PaletteKey(symbol: .sign(key.sign), name: key.name, on: key.alter != 0 && model.accidental == key.alter) {
                 model.setAccidental(key.alter)
@@ -212,7 +212,7 @@ struct ToolPalette: View {
             PaletteSeparator()
             TieKey(model: model)
             PaletteKey(
-                symbol: .label(note?.hand == .left ? "LH" : "RH"),
+                symbol: .label(note?.hand == .left ? String(localized: "LH") : String(localized: "RH")),
                 name: note?.hand == .left ? "Left hand. Move to the right hand" : "Right hand. Move to the left hand"
             ) {
                 model.setHand(note?.hand == .left ? .right : .left)
@@ -277,9 +277,9 @@ struct PitchStepper: View {
 /// What the inspector says when no note is selected.
 private func hint(_ mode: EditorModel.Mode) -> (title: String, detail: String) {
     switch mode {
-    case .select: ("No note", "Tap a note to select it")
-    case .add: ("Add", "Tap the staff or a key")
-    case .erase: ("Erase", "Tap a note to remove it")
+    case .select: (String(localized: "No note"), String(localized: "Tap a note to select it"))
+    case .add: (String(localized: "Add"), String(localized: "Tap the staff or a key"))
+    case .erase: (String(localized: "Erase"), String(localized: "Tap a note to remove it"))
     }
 }
 

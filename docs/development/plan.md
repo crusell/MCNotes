@@ -90,3 +90,22 @@ A 50 s recording of real playing (mp3 from a phone), played over a speaker into 
 - Sounds in the room before the playing became notes, and since the first note is put on beat 1 of bar 1, four nearly empty bars come first and every bar after is shifted.
 - The rhythm is not readable: sixteenths and ties everywhere. The playing is not metronomic (beats 0.48 to 0.66 s apart), and a fixed tempo cannot follow it. Quantizing against the tracked beats is the fix; it is the next thing to build.
 - "Writing the bars" showed an empty staff for more than ten seconds on this one-minute take before the bars appeared. Not looked into.
+
+## Beat tracking and time signatures, 2026-12-24
+
+Built: `BeatTrack` and `Quantizer.quantize(_:track:unitsPerBeat:grid:)` in the core (notes are placed between
+measured beats; the piece starts at the bar line before the first note); `TranscriptionSettings.beatTrack`,
+`followsBeats`, `unitsPerBeat`; `BeatFinder` in the app (Music Understanding, iOS 27; iOS 26 keeps the fixed
+tempo). Time signatures: 2/4, 3/4, 4/4, 5/4, 6/4, 2/2, 3/8, 5/8, 6/8, 7/8, 9/8, 12/8.
+
+Measured through the core, fixed tempo against measured beats:
+
+| Take | Fixed | Measured beats |
+|---|---|---|
+| Phone recording, 12/8, beat = eighth | 122 ties, 205 notes off the eighth grid | 11 ties, 65 off |
+| Minuet in G, mic take, 3/4 (fixed at the wrong 119) | 38 ties, 25 off | 3 ties, 0 off, tempo found: 100 |
+
+In the simulator the phone recording comes out as E flat major, 12/8, 9 bars, tempo 58.
+
+Not done: the key still comes from the app's own detection, not from Music Understanding; the time signature
+is not guessed; 5/8 and 7/8 are beamed as one group; the key name "B-dur" in Swedish is the international B.

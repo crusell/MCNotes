@@ -1,0 +1,3046 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ major": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-dur"
+          }
+        }
+      }
+    },
+    "%@ · %@ of piano": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ piano"
+          }
+        }
+      }
+    },
+    "%@ · Not written down yet": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Inte nedskriven än"
+          }
+        }
+      }
+    },
+    "%@%@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%@"
+          }
+        }
+      }
+    },
+    "%@, %@, bar %lld, beat %@, %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, takt %3$lld, slag %4$@, %5$@"
+          }
+        }
+      }
+    },
+    "%@, %@, not written down yet": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, inte nedskriven än"
+          }
+        }
+      }
+    },
+    "%@, bar %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, takt %2$lld"
+          }
+        }
+      }
+    },
+    "%@, empty": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, tom"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld %lld time": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "taktart %1$lld %2$lld"
+          }
+        }
+      }
+    },
+    "%lld bars": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bar"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bars"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld takt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld takter"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld beats per minute": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld slag per minut"
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minut"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minuter"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld notes written": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld note written"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld notes written"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld not skriven"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld noter skrivna"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pages": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld page"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pages"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sida"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sidor"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld percent": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld procent"
+          }
+        }
+      }
+    },
+    "%lld pieces": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld piece"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pieces"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stycke"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stycken"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld quarter notes long": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fjärdedelar lång"
+          }
+        }
+      }
+    },
+    "%lld semitones": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld halvtoner"
+          }
+        }
+      }
+    },
+    "%lld sixteenths long": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sextondelar lång"
+          }
+        }
+      }
+    },
+    ", %lld heard and not written": {
+      "localizations": {
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", %lld hörd men inte skriven"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": ", %lld hörda men inte skrivna"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ".%lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ",%lld"
+          }
+        }
+      }
+    },
+    "16th": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1/16"
+          }
+        }
+      }
+    },
+    "1:07": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "A flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ass"
+          }
+        }
+      }
+    },
+    "A sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aiss"
+          }
+        }
+      }
+    },
+    "Accidental": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förtecken"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till"
+          }
+        }
+      }
+    },
+    "Add %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till %@"
+          }
+        }
+      }
+    },
+    "Add notes": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till noter"
+          }
+        }
+      }
+    },
+    "Add places new notes where you tap the staff or a key. Erase removes the notes you tap.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till sätter nya noter där du trycker på notsystemet eller en tangent. Sudda tar bort de noter du trycker på."
+          }
+        }
+      }
+    },
+    "Allow microphone": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt mikrofonen"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisk"
+          }
+        }
+      }
+    },
+    "B flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bess"
+          }
+        }
+      }
+    },
+    "B sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biss"
+          }
+        }
+      }
+    },
+    "BPM": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BPM"
+          }
+        }
+      }
+    },
+    "Balance": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balans"
+          }
+        }
+      }
+    },
+    "Bar %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takt %lld"
+          }
+        }
+      }
+    },
+    "Bar %lld of %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takt %1$lld av %2$lld"
+          }
+        }
+      }
+    },
+    "Bars %lld to %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takt %1$lld till %2$lld"
+          }
+        }
+      }
+    },
+    "Both": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Båda"
+          }
+        }
+      }
+    },
+    "C flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cess"
+          }
+        }
+      }
+    },
+    "C sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciss"
+          }
+        }
+      }
+    },
+    "C%lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C%lld"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
+          }
+        }
+      }
+    },
+    "Cancel keeps the recording. It stays in the library with a Transcribe button.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt behåller inspelningen. Den ligger kvar i biblioteket med knappen Skriv noter."
+          }
+        }
+      }
+    },
+    "Cancel throws the recording away.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt slänger inspelningen."
+          }
+        }
+      }
+    },
+    "Cleaned up hum and hiss": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brum och brus borttaget"
+          }
+        }
+      }
+    },
+    "Cleaning up hum and hiss": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tar bort brum och brus"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stäng"
+          }
+        }
+      }
+    },
+    "Compare": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför"
+          }
+        }
+      }
+    },
+    "Compare shows the recording above the notes that were written, on the same time line.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför visar inspelningen ovanför de noter som skrevs, på samma tidslinje."
+          }
+        }
+      }
+    },
+    "Compare with the recording": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jämför med inspelningen"
+          }
+        }
+      }
+    },
+    "Connect headphones to hear the metronome": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut hörlurar för att höra metronomen"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsätt"
+          }
+        }
+      }
+    },
+    "Credits": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkännanden"
+          }
+        }
+      }
+    },
+    "D flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dess"
+          }
+        }
+      }
+    },
+    "D sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diss"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radera"
+          }
+        }
+      }
+    },
+    "Delete note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radera noten"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radera ”%@”?"
+          }
+        }
+      }
+    },
+    "Detected": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifierad"
+          }
+        }
+      }
+    },
+    "Discard": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Släng"
+          }
+        }
+      }
+    },
+    "Discard this recording?": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slänga inspelningen?"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar"
+          }
+        }
+      }
+    },
+    "Dotted": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkterad"
+          }
+        }
+      }
+    },
+    "Dotted quarter": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkterad fjärdedel"
+          }
+        }
+      }
+    },
+    "Down %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ner %@"
+          }
+        }
+      }
+    },
+    "Drag the note up or down to change its pitch, and sideways to move it in time. You can also tap a key on the keyboard or use the up and down buttons.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dra noten uppåt eller nedåt för att ändra tonhöjden, och i sidled för att flytta den i tiden. Du kan också trycka på en tangent på klaviaturen eller använda knapparna upp och ner."
+          }
+        }
+      }
+    },
+    "Drag the scrubber to move. On iPhone the buttons beside Play step one bar back or forward.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dra i reglaget för att flytta dig. På iPhone flyttar knapparna bredvid uppspelningsknappen en takt bakåt eller framåt."
+          }
+        }
+      }
+    },
+    "E flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ess"
+          }
+        }
+      }
+    },
+    "E sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eiss"
+          }
+        }
+      }
+    },
+    "Earlier this month": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidigare i månaden"
+          }
+        }
+      }
+    },
+    "Earlier this week": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidigare i veckan"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redigera"
+          }
+        }
+      }
+    },
+    "Editable score": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redigerbara noter"
+          }
+        }
+      }
+    },
+    "Editable score is MusicXML for MuseScore, Dorico and other notation apps.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redigerbara noter är MusicXML för MuseScore, Dorico och andra notprogram."
+          }
+        }
+      }
+    },
+    "Eighth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åttondel"
+          }
+        }
+      }
+    },
+    "Eighth note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åttondelsnot"
+          }
+        }
+      }
+    },
+    "Erase": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudda"
+          }
+        }
+      }
+    },
+    "Erase notes": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudda noter"
+          }
+        }
+      }
+    },
+    "Everything happens on this %@.\nNothing is uploaded.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allt sker på din %@.\nInget laddas upp."
+          }
+        }
+      }
+    },
+    "Everything happens on your %@. Nothing is uploaded.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allt sker på din %@. Inget laddas upp."
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportera"
+          }
+        }
+      }
+    },
+    "Exports PDF, MusicXML and MIDI.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporterar PDF, MusicXML och MIDI."
+          }
+        }
+      }
+    },
+    "F flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fess"
+          }
+        }
+      }
+    },
+    "F sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiss"
+          }
+        }
+      }
+    },
+    "Faster": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snabbare"
+          }
+        }
+      }
+    },
+    "First Snow": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "First page of the sheet music": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Första sidan av noterna"
+          }
+        }
+      }
+    },
+    "Flat": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B-förtecken"
+          }
+        }
+      }
+    },
+    "Follow the beat": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Följ pulsen"
+          }
+        }
+      }
+    },
+    "For GarageBand, Logic and keyboards": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "För GarageBand, Logic och keyboard"
+          }
+        }
+      }
+    },
+    "Found %lld notes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %lld note"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %lld notes"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hittade %lld ton"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hittade %lld toner"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "G flat": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gess"
+          }
+        }
+      }
+    },
+    "G major · 4/4 · 72 · 8 bars": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "G sharp": {
+      "extractionState": "manual",
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giss"
+          }
+        }
+      }
+    },
+    "Good": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bra"
+          }
+        }
+      }
+    },
+    "Grey smudges are what MCNotes heard. A dashed outline is a note it heard but did not write. Tap Add to put it in the score.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grå fält är det MCNotes hörde. En streckad kontur är en ton som hördes men inte skrevs ner. Tryck på Lägg till för att föra in den i noterna."
+          }
+        }
+      }
+    },
+    "Half": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halvnot"
+          }
+        }
+      }
+    },
+    "Half note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halvnot"
+          }
+        }
+      }
+    },
+    "Hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hand"
+          }
+        }
+      }
+    },
+    "Hand split": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handdelning"
+          }
+        }
+      }
+    },
+    "Headline": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "Headphone click": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörlursklick"
+          }
+        }
+      }
+    },
+    "Heard, not written": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörd, inte skriven"
+          }
+        }
+      }
+    },
+    "Heard, not written: %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörd, inte skriven: %@"
+          }
+        }
+      }
+    },
+    "Help": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjälp"
+          }
+        }
+      }
+    },
+    "If you go back while it is working, it finishes on its own and the score is in the library.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om du går tillbaka medan den arbetar blir den klar av sig själv, och noterna finns sedan i biblioteket."
+          }
+        }
+      }
+    },
+    "Input": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivå"
+          }
+        }
+      }
+    },
+    "Input level": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingångsnivå"
+          }
+        }
+      }
+    },
+    "Input shows how loud the piano is. Aim for Good.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivå visar hur starkt pianot hörs. Sikta på Bra."
+          }
+        }
+      }
+    },
+    "Keep recording": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsätt spela in"
+          }
+        }
+      }
+    },
+    "Key": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonart"
+          }
+        }
+      }
+    },
+    "LH": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VH"
+          }
+        }
+      }
+    },
+    "Left": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vänster"
+          }
+        }
+      }
+    },
+    "Left hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vänster hand"
+          }
+        }
+      }
+    },
+    "Left hand. Move to the right hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vänster hand. Flytta till höger hand"
+          }
+        }
+      }
+    },
+    "Length": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Längd"
+          }
+        }
+      }
+    },
+    "Let MCNotes hear\nyour piano": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Låt MCNotes höra\nditt piano"
+          }
+        }
+      }
+    },
+    "Library": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "Listen to": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyssna på"
+          }
+        }
+      }
+    },
+    "Listen to the recording, the score or both, and change the balance with the slider. Loop a few bars and slow them down to hear the details.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyssna på inspelningen, noterna eller båda, och ändra balansen med reglaget. Upprepa några takter och sänk hastigheten för att höra detaljerna."
+          }
+        }
+      }
+    },
+    "Listening for notes": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyssnar efter toner"
+          }
+        }
+      }
+    },
+    "Listening model: Basic Pitch by Spotify, Apache License 2.0.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyssningsmodell: Basic Pitch av Spotify, Apache License 2.0."
+          }
+        }
+      }
+    },
+    "Loop bars %lld–%lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upprepa takt %1$lld–%2$lld"
+          }
+        }
+      }
+    },
+    "Loud": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starkt"
+          }
+        }
+      }
+    },
+    "MCNotes": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCNotes"
+          }
+        }
+      }
+    },
+    "MIDI is for GarageBand, Logic and keyboards.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MIDI är för GarageBand, Logic och keyboard."
+          }
+        }
+      }
+    },
+    "Measured: %lld BPM": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppmätt: %lld BPM"
+          }
+        }
+      }
+    },
+    "Metronome": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metronom"
+          }
+        }
+      }
+    },
+    "Microphone access is off. Turn it on in Settings > MCNotes.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonen är avstängd för appen. Slå på den i Inställningar > MCNotes."
+          }
+        }
+      }
+    },
+    "Middle C": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ettstrukna C"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läge"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mer"
+          }
+        }
+      }
+    },
+    "MusicXML for MuseScore or Dorico": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MusicXML för MuseScore eller Dorico"
+          }
+        }
+      }
+    },
+    "Natural": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Återställningstecken"
+          }
+        }
+      }
+    },
+    "Next bar": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nästa takt"
+          }
+        }
+      }
+    },
+    "No note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen not"
+          }
+        }
+      }
+    },
+    "No piece has that title.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget stycke har den titeln."
+          }
+        }
+      }
+    },
+    "Noise filter": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brusfilter"
+          }
+        }
+      }
+    },
+    "Noise filter removes hum, hiss and birdsong before listening. Leave it on.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brusfilter tar bort brum, brus och fågelsång före lyssningen. Låt det vara på."
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte nu"
+          }
+        }
+      }
+    },
+    "Notation font: Bravura, copyright Steinberg Media Technologies GmbH, SIL Open Font License 1.1.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nottypsnitt: Bravura, copyright Steinberg Media Technologies GmbH, SIL Open Font License 1.1."
+          }
+        }
+      }
+    },
+    "Note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not"
+          }
+        }
+      }
+    },
+    "Notes below go to the left hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter under går till vänster hand"
+          }
+        }
+      }
+    },
+    "Nothing is uploaded or shared": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget laddas upp eller delas"
+          }
+        }
+      }
+    },
+    "Nothing written yet": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget nedskrivet än"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Offline. Nothing leaves your %@.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline. Inget lämnar din %@."
+          }
+        }
+      }
+    },
+    "Offline. Nothing leaves your iPhone.": {
+      "comment": "Only in an Xcode preview.",
+      "shouldTranslate": false
+    },
+    "On iOS 27 the app measures the beats of the recording and lets the bars follow them, so you do not have to play to the metronome. If the notes come out twice too long or too short, change One beat is. Follow the beat can be turned off: then the tempo you set is used.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "På iOS 27 mäter appen pulsen i inspelningen och låter takterna följa den, så du behöver inte spela efter metronomen. Om noterna blir dubbelt så långa eller hälften så långa som de ska: ändra Ett slag är. Följ pulsen kan stängas av: då används tempot du har ställt in."
+          }
+        }
+      }
+    },
+    "One beat is": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett slag är"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Inställningar"
+          }
+        }
+      }
+    },
+    "Opens the score": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppnar noterna"
+          }
+        }
+      }
+    },
+    "PDF, ready to print": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, klar att skriva ut"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        }
+      }
+    },
+    "Piano keyboard": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaviatur"
+          }
+        }
+      }
+    },
+    "Piano sound: Salamander Grand Piano by Alexander Holm, Creative Commons Attribution 3.0. One velocity layer is used, some notes are resampled from their neighbours, and the files are converted to AAC.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianoljud: Salamander Grand Piano av Alexander Holm, Creative Commons Attribution 3.0. Ett anslagslager används, vissa toner är omsamplade från sina grannar och filerna är konverterade till AAC."
+          }
+        }
+      }
+    },
+    "Pitch": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonhöjd"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela upp"
+          }
+        }
+      }
+    },
+    "Play it.\nRead it back.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela.\nLäs noterna."
+          }
+        }
+      }
+    },
+    "Play starts the piano. The blue line follows the music, and the notes that sound turn blue.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela upp startar pianot. Den blå linjen följer musiken, och de noter som klingar blir blå."
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Previous bar": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Föregående takt"
+          }
+        }
+      }
+    },
+    "Put your %@ on or near the piano and press the red button. Set the tempo and the time if you like, then press the red button again and play. Press it once more to stop.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ställ din %@ på eller nära pianot och tryck på den röda knappen. Ställ in tempo och taktart om du vill, tryck sedan på den röda knappen igen och spela. Tryck en gång till för att stoppa."
+          }
+        }
+      }
+    },
+    "Put your %@ on the piano, press record and play. MCNotes writes it down.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ställ din %@ på pianot, tryck på spela in och spela. MCNotes skriver ner det."
+          }
+        }
+      }
+    },
+    "Quarter": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjärdedel"
+          }
+        }
+      }
+    },
+    "Quarter note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjärdedelsnot"
+          }
+        }
+      }
+    },
+    "Quiet": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svagt"
+          }
+        }
+      }
+    },
+    "RH": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HH"
+          }
+        }
+      }
+    },
+    "Read and play the score": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs och spela upp noterna"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo"
+          }
+        }
+      }
+    },
+    "Record": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela in"
+          }
+        }
+      }
+    },
+    "Record your first piece": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela in ditt första stycke"
+          }
+        }
+      }
+    },
+    "Record your piano. Get sheet music you can correct, play back and share.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela in ditt piano. Få noter som du kan rätta, spela upp och dela."
+          }
+        }
+      }
+    },
+    "Recorded": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelat"
+          }
+        }
+      }
+    },
+    "Recorded %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelat %@"
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelning"
+          }
+        }
+      }
+    },
+    "Recording %lld percent, score %lld percent": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelning %1$lld procent, noter %2$lld procent"
+          }
+        }
+      }
+    },
+    "Recording could not start": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningen kunde inte starta"
+          }
+        }
+      }
+    },
+    "Recording could not start.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningen kunde inte starta."
+          }
+        }
+      }
+    },
+    "Recording is the sound you recorded.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelning är ljudet du spelade in."
+          }
+        }
+      }
+    },
+    "Recordings": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningar"
+          }
+        }
+      }
+    },
+    "Redo": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gör om"
+          }
+        }
+      }
+    },
+    "Removes hum, hiss and birdsong": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tar bort brum, brus och fågelsång"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt namn"
+          }
+        }
+      }
+    },
+    "Replaces the score.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersätter noterna."
+          }
+        }
+      }
+    },
+    "Replaces the score. Your %lld edits will be lost.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replaces the score. Your %lld edit will be lost."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Replaces the score. Your %lld edits will be lost."
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ersätter noterna. Din %lld ändring går förlorad."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ersätter noterna. Dina %lld ändringar går förlorade."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Rest: remove the note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paus: ta bort noten"
+          }
+        }
+      }
+    },
+    "Right": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höger"
+          }
+        }
+      }
+    },
+    "Right hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höger hand"
+          }
+        }
+      }
+    },
+    "Right hand. Move to the left hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höger hand. Flytta till vänster hand"
+          }
+        }
+      }
+    },
+    "Score": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök"
+          }
+        }
+      }
+    },
+    "Search titles": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sök titlar"
+          }
+        }
+      }
+    },
+    "Select": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markera"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela"
+          }
+        }
+      }
+    },
+    "Share MIDI": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela MIDI"
+          }
+        }
+      }
+    },
+    "Share MusicXML": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela MusicXML"
+          }
+        }
+      }
+    },
+    "Share PDF": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela PDF"
+          }
+        }
+      }
+    },
+    "Share recording": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela inspelning"
+          }
+        }
+      }
+    },
+    "Share shows the first page and four formats.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela visar första sidan och fyra format."
+          }
+        }
+      }
+    },
+    "Sharp": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kors"
+          }
+        }
+      }
+    },
+    "Sheet music": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter"
+          }
+        }
+      }
+    },
+    "Sheet music is a PDF, ready to print.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter är en PDF, klar att skriva ut."
+          }
+        }
+      }
+    },
+    "Shortest note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kortaste not"
+          }
+        }
+      }
+    },
+    "Silent metronome": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst metronom"
+          }
+        }
+      }
+    },
+    "Sixteenth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sextondel"
+          }
+        }
+      }
+    },
+    "Sixteenth note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sextondelsnot"
+          }
+        }
+      }
+    },
+    "Slower": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Långsammare"
+          }
+        }
+      }
+    },
+    "Something went wrong": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Något gick fel"
+          }
+        }
+      }
+    },
+    "Sound is analysed on this %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet analyseras på din %@"
+          }
+        }
+      }
+    },
+    "Speed": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet"
+          }
+        }
+      }
+    },
+    "Stop recording": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppa inspelningen"
+          }
+        }
+      }
+    },
+    "Tap Edit, then tap a note to select it.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på Redigera och sedan på en not för att markera den."
+          }
+        }
+      }
+    },
+    "Tap a note to remove it": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på en not för att ta bort den"
+          }
+        }
+      }
+    },
+    "Tap a note to select it": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på en not för att markera den"
+          }
+        }
+      }
+    },
+    "Tap tempo": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knacka tempo"
+          }
+        }
+      }
+    },
+    "Tap the staff or a key": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på notsystemet eller en tangent"
+          }
+        }
+      }
+    },
+    "Tap the title to change it.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck på titeln för att ändra den."
+          }
+        }
+      }
+    },
+    "Tempo": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo"
+          }
+        }
+      }
+    },
+    "Tempo, time, key, shortest note and the split between the hands decide how the notes are written. Change them if the score looks wrong: too many ties usually means the wrong tempo.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo, taktart, tonart, kortaste not och delningen mellan händerna avgör hur noterna skrivs. Ändra dem om noterna ser fel ut: för många bindebågar betyder oftast fel tempo."
+          }
+        }
+      }
+    },
+    "The bars follow how it was played": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takterna följer hur det spelades"
+          }
+        }
+      }
+    },
+    "The details of a recording could not be read. It is listed with a new title.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppgifterna om en inspelning kunde inte läsas. Den visas med en ny titel."
+          }
+        }
+      }
+    },
+    "The dots show a silent metronome. Set its tempo with minus and plus or with Tap tempo, and choose the time. Playing to it makes the rhythm easier to write down. Start on beat 1.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prickarna visar en tyst metronom. Ställ in tempot med minus och plus eller med Knacka tempo, och välj taktart. Spelar du efter den blir rytmen lättare att skriva ner. Börja på slag 1."
+          }
+        }
+      }
+    },
+    "The library shows each piece by its opening bars. Tap one to open its score. Swipe a piece left to rename or delete it. Swipe a recording that is not written down yet to the right to transcribe it.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biblioteket visar varje stycke med sina första takter. Tryck på ett för att öppna noterna. Svep ett stycke åt vänster för att byta namn på det eller radera det. Svep en inspelning som inte är nedskriven än åt höger för att skriva noter."
+          }
+        }
+      }
+    },
+    "The microphone is used only while you record, and only to write down the notes.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonen används bara medan du spelar in, och bara för att skriva ner noterna."
+          }
+        }
+      }
+    },
+    "The original audio, M4A · %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Originalljudet, M4A · %@"
+          }
+        }
+      }
+    },
+    "The palettes change the length, add a dot or a tie, set sharp, flat or natural, and move the note to the other hand.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paletterna ändrar längden, lägger till en punkt eller en bindebåge, sätter kors, b-förtecken eller återställningstecken och flyttar noten till andra handen."
+          }
+        }
+      }
+    },
+    "The piano sound could not be loaded. %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianoljudet kunde inte läsas in. %@"
+          }
+        }
+      }
+    },
+    "The piano sound is missing from the app.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pianoljudet saknas i appen."
+          }
+        }
+      }
+    },
+    "The recording and its score are removed from this %@.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningen och dess noter tas bort från din %@."
+          }
+        }
+      }
+    },
+    "The recording could not be written down": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningen kunde inte skrivas ner"
+          }
+        }
+      }
+    },
+    "The score of “%@” could not be read.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noterna till ”%@” kunde inte läsas."
+          }
+        }
+      }
+    },
+    "Tie: make the note longer": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bindebåge: gör noten längre"
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taktart"
+          }
+        }
+      }
+    },
+    "Time, %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taktart, %@"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        }
+      }
+    },
+    "To bar %lld, beat %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Till takt %1$lld, slag %2$@"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dag"
+          }
+        }
+      }
+    },
+    "Transcribe": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv noter"
+          }
+        }
+      }
+    },
+    "Transcribe again": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv noter igen"
+          }
+        }
+      }
+    },
+    "Transcribe again replaces the score with a new one. The edits you have made are lost.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv noter igen ersätter noterna med nya. Ändringarna du har gjort går förlorade."
+          }
+        }
+      }
+    },
+    "Transcription": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedskrivning"
+          }
+        }
+      }
+    },
+    "Transcription settings": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inställningar för nedskrivning"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ångra"
+          }
+        }
+      }
+    },
+    "Undo and Redo step through your changes. Done returns to the score.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ångra och Gör om stegar genom dina ändringar. Klar går tillbaka till noterna."
+          }
+        }
+      }
+    },
+    "Up %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upp %@"
+          }
+        }
+      }
+    },
+    "When you stop, MCNotes listens to the recording and writes the bars. A minute of piano takes a few seconds.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "När du stoppar lyssnar MCNotes på inspelningen och skriver takterna. En minut piano tar några sekunder."
+          }
+        }
+      }
+    },
+    "Whole note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helnot"
+          }
+        }
+      }
+    },
+    "With headphones connected, Headphone click lets you hear the metronome without it ending up in the recording.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med hörlurar anslutna låter Hörlursklick dig höra metronomen utan att den hamnar i inspelningen."
+          }
+        }
+      }
+    },
+    "Writes the recording down": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriver ner inspelningen"
+          }
+        }
+      }
+    },
+    "Writing bar %lld of %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriver takt %1$lld av %2$lld"
+          }
+        }
+      }
+    },
+    "Writing it down": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriver ner"
+          }
+        }
+      }
+    },
+    "Writing the bars": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriver takterna"
+          }
+        }
+      }
+    },
+    "a fifth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en kvint"
+          }
+        }
+      }
+    },
+    "a fourth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en kvart"
+          }
+        }
+      }
+    },
+    "a major second": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en stor sekund"
+          }
+        }
+      }
+    },
+    "a major seventh": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en stor septima"
+          }
+        }
+      }
+    },
+    "a major sixth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en stor sext"
+          }
+        }
+      }
+    },
+    "a major third": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en stor ters"
+          }
+        }
+      }
+    },
+    "a minor second": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en liten sekund"
+          }
+        }
+      }
+    },
+    "a minor seventh": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en liten septima"
+          }
+        }
+      }
+    },
+    "a minor sixth": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en liten sext"
+          }
+        }
+      }
+    },
+    "a minor third": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en liten ters"
+          }
+        }
+      }
+    },
+    "a tritone": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en tritonus"
+          }
+        }
+      }
+    },
+    "an octave": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en oktav"
+          }
+        }
+      }
+    },
+    "beat %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "slag %@"
+          }
+        }
+      }
+    },
+    "chromatic": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kromatiskt"
+          }
+        }
+      }
+    },
+    "dotted eighth note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "punkterad åttondelsnot"
+          }
+        }
+      }
+    },
+    "dotted half note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "punkterad halvnot"
+          }
+        }
+      }
+    },
+    "dotted quarter note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "punkterad fjärdedelsnot"
+          }
+        }
+      }
+    },
+    "eighth note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "åttondelsnot"
+          }
+        }
+      }
+    },
+    "from %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "från %@"
+          }
+        }
+      }
+    },
+    "half note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "halvnot"
+          }
+        }
+      }
+    },
+    "left hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vänster hand"
+          }
+        }
+      }
+    },
+    "quarter note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fjärdedelsnot"
+          }
+        }
+      }
+    },
+    "right hand": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "höger hand"
+          }
+        }
+      }
+    },
+    "sixteenth note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sextondelsnot"
+          }
+        }
+      }
+    },
+    "snaps to %@": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "följer %@"
+          }
+        }
+      }
+    },
+    "under a minute": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "under en minut"
+          }
+        }
+      }
+    },
+    "whole note": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "helnot"
+          }
+        }
+      }
+    },
+    "♩ %lld": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "♩ %lld"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

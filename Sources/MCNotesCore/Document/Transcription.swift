@@ -7,6 +7,39 @@ public struct TranscriptionSettings: Codable, Equatable, Sendable {
     public var shortestNote: Int  // grid units: 1 sixteenth, 2 eighth
     public var splitPitch: Int
     public var filter: Bool
+    /// The beats measured in the recording, when the device can measure them.
+    public var beatTrack: BeatTrack?
+    /// Whether the notes are placed by `beatTrack` (when there is one) or by the fixed tempo `bpm`.
+    public var followsBeats = true
+    /// Sixteenths in one measured beat: 2 an eighth, 4 a quarter, 6 a dotted quarter, 8 a half. Nil = `usualBeatValue`.
+    public var unitsPerBeat: Int?
+
+    /// The beats to place the notes by, and what one of them is worth; nil = by the fixed tempo.
+    public var beatsToFollow: (track: BeatTrack, unitsPerBeat: Int)? {
+        guard followsBeats, let beatTrack, beatTrack.beats.count > 1 else { return nil }
+        return (beatTrack, unitsPerBeat ?? usualBeatValue(beatTrack))
+    }
+
+    /// What a measured beat most likely is: a quarter, or in a metre of eighths an eighth when the beats are
+    /// fast and a dotted quarter when they are slow.
+    public func usualBeatValue(_ track: BeatTrack) -> Int {
+        guard time.beatUnit == 8 else { return 4 }
+        return track.interval < 0.6 ? 2 : 6
+    }
+
+    /// From a file: takes written before the beats were measured have none.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        bpm = try container.decode(Double.self, forKey: .bpm)
+        time = try container.decode(TimeSignature.self, forKey: .time)
+        fifths = try container.decodeIfPresent(Int.self, forKey: .fifths)
+        shortestNote = try container.decode(Int.self, forKey: .shortestNote)
+        splitPitch = try container.decode(Int.self, forKey: .splitPitch)
+        filter = try container.decode(Bool.self, forKey: .filter)
+        beatTrack = try container.decodeIfPresent(BeatTrack.self, forKey: .beatTrack)
+        followsBeats = try container.decodeIfPresent(Bool.self, forKey: .followsBeats) ?? true
+        unitsPerBeat = try container.decodeIfPresent(Int.self, forKey: .unitsPerBeat)
+    }
 
     public init(
         bpm: Double = 120, time: TimeSignature = TimeSignature(), fifths: Int? = nil,
@@ -18,6 +51,34 @@ public struct TranscriptionSettings: Codable, Equatable, Sendable {
         self.shortestNote = shortestNote
         self.splitPitch = splitPitch
         self.filter = filter
+    }
+}
+
+/// Where the beats of a recording are, in seconds from its start.
+public struct BeatTrack: Codable, Equatable, Sendable {
+    public var beats: [Double]
+    /// The beats that start a bar, as far as they are known.
+    public var bars: [Double]
+
+    public init(beats: [Double], bars: [Double] = []) {
+        self.beats = beats
+        self.bars = bars
+    }
+
+    /// Seconds from one beat to the next, on average. Needs two beats.
+    public var interval: Double { (beats[beats.count - 1] - beats[0]) / Double(beats.count - 1) }
+
+    /// Quarter notes per minute, when one beat is `unitsPerBeat` sixteenths.
+    public func quarterBPM(unitsPerBeat: Int) -> Double { 60 / interval * Double(unitsPerBeat) / 4 }
+
+    /// A time counted in beats from the first one, with fractions. Before the first beat and after the last
+    /// one it goes on at the length of the nearest beat. Needs two beats.
+    func position(of time: Double) -> Double {
+        let last = beats.count - 1
+        if time <= beats[0] { return (time - beats[0]) / (beats[1] - beats[0]) }
+        if time >= beats[last] { return Double(last) + (time - beats[last]) / (beats[last] - beats[last - 1]) }
+        let next = beats.firstIndex { $0 > time }!
+        return Double(next - 1) + (time - beats[next - 1]) / (beats[next] - beats[next - 1])
     }
 }
 

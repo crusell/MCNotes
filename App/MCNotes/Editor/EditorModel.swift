@@ -292,8 +292,8 @@ final class EditorModel {
     func description(of note: PieceNote, withBar: Bool) -> String {
         let value = NoteWords.value(note.duration)
         return [
-            withBar ? "Bar \(bar(of: note))" : value.prefix(1).uppercased() + value.dropFirst(), "beat \(beat(of: note))",
-            "\(note.hand.rawValue) hand",
+            withBar ? String(localized: "Bar \(bar(of: note))") : value.prefix(1).uppercased() + value.dropFirst(),
+            String(localized: "beat \(beat(of: note))"), NoteWords.hand(note.hand),
         ]
         .joined(separator: " · ")
     }
@@ -301,16 +301,20 @@ final class EditorModel {
     /// While dragging: "Up a minor third · snaps to G major", or where the note is moved to.
     var dragDescription: String? {
         guard let drag, let selected else { return nil }
-        if drag.axis == .time { return "To bar \(bar(of: selected)), beat \(beat(of: selected))" }
-        let rule = drag.chromatic ? "chromatic" : "snaps to \(KeyName.major(piece.fifths))"
+        if drag.axis == .time { return String(localized: "To bar \(bar(of: selected)), beat \(beat(of: selected))") }
+        let rule = drag.chromatic ? String(localized: "chromatic") : String(localized: "snaps to \(KeyName.major(piece.fifths))")
         let distance = selected.pitch - drag.pitch
         guard distance != 0 else { return rule.prefix(1).uppercased() + rule.dropFirst() }
         let names = [
-            "a minor second", "a major second", "a minor third", "a major third", "a fourth", "a tritone", "a fifth",
-            "a minor sixth", "a major sixth", "a minor seventh", "a major seventh", "an octave",
+            String(localized: "a minor second"), String(localized: "a major second"),
+            String(localized: "a minor third"), String(localized: "a major third"),
+            String(localized: "a fourth"), String(localized: "a tritone"),
+            String(localized: "a fifth"), String(localized: "a minor sixth"),
+            String(localized: "a major sixth"), String(localized: "a minor seventh"),
+            String(localized: "a major seventh"), String(localized: "an octave"),
         ]
-        let interval = abs(distance) <= 12 ? names[abs(distance) - 1] : "\(abs(distance)) semitones"
-        return "\(distance > 0 ? "Up" : "Down") \(interval) · \(rule)"
+        let interval = abs(distance) <= 12 ? names[abs(distance) - 1] : String(localized: "\(abs(distance)) semitones")
+        return "\(distance > 0 ? String(localized: "Up \(interval)") : String(localized: "Down \(interval)")) · \(rule)"
     }
 }
 

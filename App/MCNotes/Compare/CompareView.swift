@@ -102,7 +102,8 @@ struct CompareView: View {
             label: "Listen to",
             selection: Binding { balance < 0.02 ? 0 : balance > 0.98 ? 1 : 0.5 } set: { balance = $0 },
             segments: [
-                .init(value: 0, title: "Recording"), .init(value: 0.5, title: "Both"), .init(value: 1, title: "Score"),
+                .init(value: 0, title: String(localized: "Recording")), .init(value: 0.5, title: String(localized: "Both")),
+                .init(value: 1, title: String(localized: "Score")),
             ])
     }
 

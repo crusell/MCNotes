@@ -3,7 +3,8 @@ import MCNotesCore
 import SwiftUI
 
 /// Records a take (design section 02). Present it with `fullScreenCover` from Record.
-/// It starts recording as soon as the microphone may be used; before that it explains why it is needed.
+/// It opens ready, so that tempo and time can be set first, and records from the press of the red button.
+/// Before the microphone may be used it explains why it is needed.
 struct RecordingView: View {
     /// Stop was pressed and the take is in the library: the caller goes on to `TranscribingView`.
     let onFinish: (UUID) -> Void
@@ -18,6 +19,8 @@ struct RecordingView: View {
     /// The take being recorded. Nil before the start and once it is finished or discarded.
     @State private var take: UUID?
     @State private var beatOrigin = Date()
+    /// Between the press on the red button and the microphone opening. Cancel sets it back.
+    @State private var starting = false
     @State private var taps: [Date] = []
     @State private var failure: String?
     @State private var confirmsDiscard = false
@@ -46,11 +49,14 @@ struct RecordingView: View {
         Group {
             if permission == .granted {
                 RecordingLayout(
+                    isRecording: take != nil,
                     startedAt: recorder.startedAt, elapsed: recorder.elapsed, levels: recorder.levels,
                     headphones: recorder.headphonesConnected, beatOrigin: beatOrigin,
                     bpm: $bpm, time: time, clicks: $clicks,
-                    onTap: tapTempo, onStop: finish,
-                    onCancel: { if recorder.elapsed < 5 { discard() } else { confirmsDiscard = true } })
+                    onTap: tapTempo, onStart: { Task { await start() } }, onStop: finish,
+                    onCancel: {
+                        if take == nil { starting = false; onCancel() } else if recorder.elapsed < 5 { discard() } else { confirmsDiscard = true }
+                    })
             } else {
                 MicrophoneExplainerView(
                     denied: permission == .denied,
@@ -62,9 +68,6 @@ struct RecordingView: View {
                     },
                     onCancel: onCancel)
             }
-        }
-        .task(id: permission) {
-            if permission == .granted { await start() }
         }
         .onChange(of: recorder.isRecording) { _, isRecording in
             // The system ended the recording, for a call or the like. What was played is kept.
@@ -90,11 +93,13 @@ struct RecordingView: View {
     }
 
     private func start() async {
-        guard take == nil, !recorder.isRecording else { return }
+        guard take == nil, !starting, !recorder.isRecording else { return }
+        starting = true
+        defer { starting = false }
         // The start haptic comes before the microphone opens, or its thump is the first note of the take.
         starts += 1
         try? await Task.sleep(for: .milliseconds(150))
-        guard !Task.isCancelled, take == nil, !recorder.isRecording else { return }
+        guard starting, take == nil, !recorder.isRecording else { return }
         let (id, url) = library.newRecordingURL()
         do {
             try await recorder.start(to: url)
@@ -157,6 +162,7 @@ extension TimeInterval {
 
 /// The recording screen without the recorder: what it shows comes in as values.
 private struct RecordingLayout: View {
+    let isRecording: Bool
     let startedAt: Date?
     let elapsed: TimeInterval
     let levels: [Float]
@@ -166,6 +172,7 @@ private struct RecordingLayout: View {
     @Binding var time: TimeSignature
     @Binding var clicks: Bool
     let onTap: () -> Void
+    let onStart: () -> Void
     let onStop: () -> Void
     let onCancel: () -> Void
 
@@ -175,8 +182,8 @@ private struct RecordingLayout: View {
         ScrollView {
             VStack(spacing: 0) {
                 HStack(spacing: Spacing.s8) {
-                    Circle().fill(.lingon).frame(width: 8, height: 8)
-                    Eyebrow("Recording", color: .lingon)
+                    Circle().fill(isRecording ? .lingon : .mist).frame(width: 8, height: 8)
+                    if isRecording { Eyebrow("Recording", color: .lingon) } else { Eyebrow("Ready") }
                 }
                 .padding(.top, 50)
                 timer.padding(.top, 10)
@@ -204,7 +211,7 @@ private struct RecordingLayout: View {
             .padding(.top, 2)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            RecordButton(isRecording: true, action: onStop).padding(.bottom, 10)
+            RecordButton(isRecording: isRecording, action: isRecording ? onStop : onStart).padding(.bottom, 10)
         }
         .background(.snow)
     }
@@ -247,7 +254,7 @@ private struct RecordingLayout: View {
     private var input: some View {
         let level = CGFloat(levels.last ?? 0)
         let peak = CGFloat(levels.suffix(20).max() ?? 0)
-        let verdict: (text: String, color: Color) = peak < 0.3 ? ("Quiet", .stone) : peak > 0.9 ? ("Loud", .ink) : ("Good", .fjord)
+        let verdict: (text: String, color: Color) = peak < 0.3 ? (String(localized: "Quiet"), .stone) : peak > 0.9 ? (String(localized: "Loud"), .ink) : (String(localized: "Good"), .fjord)
         return HStack(spacing: Spacing.s8) {
             Eyebrow("Input")
             Capsule().fill(.mist).frame(height: 4)
@@ -259,7 +266,7 @@ private struct RecordingLayout: View {
                             .offset(x: geometry.size.width * peak, y: -3)
                     }
                 }
-            Eyebrow(verdict.text, color: verdict.color)
+            Eyebrow(verbatim: verdict.text, color: verdict.color)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Input level")
@@ -287,7 +294,7 @@ private struct MetronomeCard: View, Equatable {
             VStack(spacing: 0) {
                 HStack {
                     VStack(alignment: .leading, spacing: 10) {
-                        beatDots
+                        beatDots.frame(height: 14)
                         Text(clicks && headphones ? "Metronome" : "Silent metronome")
                             .textStyle(.footnote)
                             .foregroundStyle(.stone)
@@ -299,7 +306,7 @@ private struct MetronomeCard: View, Equatable {
                     .padding(.top, 14)
                     .padding(.bottom, Spacing.s12)
                 HStack(spacing: Spacing.s8) {
-                    PillButton(pill: Pill("Tap tempo", foreground: .ink, background: .fog), action: onTap)
+                    PillButton(pill: Pill(String(localized: "Tap tempo"), foreground: .ink, background: .fog), action: onTap)
                     Menu {
                         Picker("Time", selection: $time) {
                             ForEach(TimeSignature.choices, id: \.self) { Text($0.name) }
@@ -344,13 +351,15 @@ private struct MetronomeCard: View, Equatable {
         return TimelineView(.periodic(from: beatOrigin, by: beat)) { context in
             let count = Int((context.date.timeIntervalSince(beatOrigin) / beat).rounded())
             let current = ((count % time.beats) + time.beats) % time.beats
-            HStack(spacing: Spacing.s8) {
+            // Smaller dots when the bar has many beats, so that twelve fit beside the tempo.
+            let size: CGFloat = time.beats > 6 ? 8 : 14
+            HStack(spacing: time.beats > 6 ? Spacing.s4 : Spacing.s8) {
                 ForEach(0..<time.beats, id: \.self) { index in
                     Circle()
                         .fill(index == current ? .fjord : .mist)
-                        .frame(width: 14, height: 14)
+                        .frame(width: size, height: size)
                         .background {
-                            if index == current { Circle().fill(.fjordWash).padding(-5) }
+                            if index == current { Circle().fill(.fjordWash).padding(-size / 3) }
                         }
                 }
             }
@@ -368,8 +377,9 @@ private struct MetronomeCard: View, Equatable {
         return Float(0.25 + 0.75 * abs(sin(x * 0.31) * sin(x * 0.083 + 1)))
     }
     RecordingLayout(
+        isRecording: true,
         startedAt: Date().addingTimeInterval(-67.4), elapsed: 67.4, levels: levels, headphones: false, beatOrigin: Date(),
-        bpm: $bpm, time: $time, clicks: $clicks, onTap: {}, onStop: {}, onCancel: {})
+        bpm: $bpm, time: $time, clicks: $clicks, onTap: {}, onStart: {}, onStop: {}, onCancel: {})
 }
 
 #Preview("Recording, asking for the microphone") {

@@ -3,6 +3,7 @@ name: MCNotes
 options:
   deploymentTarget:
     iOS: "26.0"
+  developmentLanguage: en
 packages:
   MCNotesCore:
     path: ..
@@ -22,6 +23,9 @@ targets:
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: 1
         SWIFT_VERSION: "5.0"
+        # Texts are in MCNotes/Resources/Localizable.xcstrings (English and Swedish).
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSMicrophoneUsageDescription: MCNotes records your piano playing to write it down as sheet music.
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES

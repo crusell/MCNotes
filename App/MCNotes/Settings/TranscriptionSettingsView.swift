@@ -51,14 +51,37 @@ private struct SettingsSheet: View {
             VStack(spacing: 14) {
                 Card {
                     VStack(spacing: 0) {
-                        SettingsRow(title: "Tempo") { TempoStepper(bpm: $settings.bpm) }
+                        if settings.beatTrack != nil {
+                            SettingsRow(title: "Follow the beat", detail: "The bars follow how it was played") {
+                                Toggle("Follow the beat", isOn: $settings.followsBeats).labelsHidden()
+                            }
+                            RowSeparator()
+                        }
+                        if let beats = settings.beatsToFollow {
+                            // Half or double the tempo is the same beats, worth another note.
+                            SettingsRow(
+                                title: "One beat is",
+                                detail: "Measured: \(Int(beats.track.quarterBPM(unitsPerBeat: beats.unitsPerBeat).rounded())) BPM"
+                            ) {
+                                menu(Self.beatValues[beats.unitsPerBeat] ?? "") {
+                                    Picker("One beat is", selection: $settings.unitsPerBeat) {
+                                        Text("Automatic").tag(Int?.none)
+                                        ForEach(Self.beatValues.keys.sorted(), id: \.self) {
+                                            Text(Self.beatValues[$0] ?? "").tag(Int?.some($0))
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            SettingsRow(title: "Tempo") { TempoStepper(bpm: $settings.bpm) }
+                        }
                         RowSeparator()
                         SettingsRow(title: "Time") {
-                            SegmentedControl(
-                                label: "Time", selection: $settings.time,
-                                segments: TimeSignature.choices.map { .init(value: $0, title: $0.name) }
-                            )
-                            .frame(width: 196)
+                            menu(settings.time.name) {
+                                Picker("Time", selection: $settings.time) {
+                                    ForEach(TimeSignature.choices, id: \.self) { Text($0.name) }
+                                }
+                            }
                         }
                         RowSeparator()
                         SettingsRow(title: "Key", detail: keyIsDetected ? "Detected" : nil) { key }
@@ -68,7 +91,8 @@ private struct SettingsSheet: View {
                             SegmentedControl(
                                 label: "Shortest note", selection: $settings.shortestNote,
                                 segments: [
-                                    .init(value: 2, title: "♪", name: "Eighth"), .init(value: 1, title: "16th", name: "Sixteenth"),
+                                    .init(value: 2, title: "♪", name: String(localized: "Eighth")),
+                                    .init(value: 1, title: String(localized: "16th"), name: String(localized: "Sixteenth")),
                                 ]
                             )
                             .frame(width: 100)
@@ -78,7 +102,7 @@ private struct SettingsSheet: View {
                 Card {
                     VStack(spacing: 0) {
                         SettingsRow(title: "Hand split", detail: "Notes below go to the left hand", minHeight: 48) {
-                            Text(settings.splitPitch == 60 ? "Middle C" : SplitKeyboard.name(settings.splitPitch))
+                            Text(settings.splitPitch == 60 ? String(localized: "Middle C") : SplitKeyboard.name(settings.splitPitch))
                                 .textStyle(.body)
                                 .foregroundStyle(.slate)
                         }
@@ -134,15 +158,28 @@ private struct SettingsSheet: View {
         .background(.snow)
     }
 
+    /// What a measured beat can be worth, in sixteenths.
+    private static let beatValues = [
+        2: String(localized: "Eighth"), 4: String(localized: "Quarter"),
+        6: String(localized: "Dotted quarter"), 8: String(localized: "Half"),
+    ]
+
     private var key: some View {
-        Menu {
+        menu(keyName) {
             Picker("Key", selection: $settings.fifths) {
                 Text("Automatic").tag(Int?.none)
                 ForEach(KeyName.choices, id: \.self) { Text(KeyName.major($0)).tag(Int?.some($0)) }
             }
+        }
+    }
+
+    /// A choice that opens a menu: what is chosen, and the arrows that say there is more.
+    private func menu(_ chosen: String, @ViewBuilder choices: () -> some View) -> some View {
+        Menu {
+            choices()
         } label: {
             HStack(spacing: Spacing.s4) {
-                Text(keyName)
+                Text(chosen)
                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 13, weight: .medium))
             }
             .textStyle(.body)
@@ -163,7 +200,7 @@ private struct SettingsSheet: View {
     private var keyName: String {
         if let fifths = settings.fifths { return KeyName.major(fifths) }
         if keyIsDetected, let piece = entry.piece { return KeyName.major(piece.fifths) }
-        return "Automatic"
+        return String(localized: "Automatic")
     }
 
     /// What "Transcribe again" does to the score. (The design keeps the edits whose notes still match;
@@ -171,9 +208,8 @@ private struct SettingsSheet: View {
     private var consequence: String {
         guard entry.piece != nil else { return "" }
         switch edits {
-        case 0: return "Replaces the score."
-        case 1: return "Replaces the score. Your 1 edit will be lost."
-        default: return "Replaces the score. Your \(edits) edits will be lost."
+        case 0: return String(localized: "Replaces the score.")
+        default: return String(localized: "Replaces the score. Your \(edits) edits will be lost.")
         }
     }
 

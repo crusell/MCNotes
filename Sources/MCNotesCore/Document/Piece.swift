@@ -17,6 +17,11 @@ public struct TimeSignature: Codable, Hashable, Sendable {
         beatUnit = [2, 4, 8, 16].contains(unit) ? unit : 4
     }
 
+    /// The metres on offer.
+    public static let choices: [TimeSignature] = [
+        (2, 4), (3, 4), (4, 4), (5, 4), (6, 4), (2, 2), (3, 8), (5, 8), (6, 8), (7, 8), (9, 8), (12, 8),
+    ].map { TimeSignature(beats: $0.0, beatUnit: $0.1) }
+
     /// Grid units (sixteenths) in one bar.
     public var unitsPerBar: Int { beats * 16 / beatUnit }
 

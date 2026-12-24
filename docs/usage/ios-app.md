@@ -6,7 +6,7 @@ On iPad the library is a sidebar beside the score. In a narrow window the iPad s
 
 ## Record
 
-1. Put the device on or near the piano, press the red button and play. Allow the microphone the first time.
+1. Put the device on or near the piano and press the red button. Allow the microphone the first time. The recording screen opens ready: set the tempo and the time if you like, then press the red button again and play.
 2. Press the button again to stop. **Cancel** throws the recording away.
 
 - The dots are a silent metronome. Set its tempo with minus and plus or **Tap tempo**, and choose the time. Playing to it makes the rhythm easier to write down. Start on beat 1.
@@ -45,6 +45,10 @@ Compare shows the recording above the notes that were written, on the same time 
 ## Transcription settings
 
 Tempo, time, key, shortest note and the split between the hands decide how the notes are written. Change them if the score looks wrong: too many ties usually means the wrong tempo.
+
+On iOS 27 the app measures the beats of the recording and lets the bars follow them, so you do not have to play to the metronome. If the notes come out twice too long or too short, change **One beat is**. **Follow the beat** can be turned off: then the tempo you set is used. On iOS 26 the tempo you set is always used.
+
+Time signatures: 2/4, 3/4, 4/4, 5/4, 6/4, 2/2, 3/8, 5/8, 6/8, 7/8, 9/8 and 12/8.
 
 **Noise filter** removes hum, hiss and birdsong before listening (see [results](results.md#noise-filter)). Leave it on.
 

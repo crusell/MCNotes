@@ -2,16 +2,22 @@ import SwiftUI
 
 /// Section label: 11 pt semibold caps, Stone unless another colour is given.
 struct Eyebrow: View {
-    let text: String
+    let text: Text
     var color: Color = .stone
 
-    init(_ text: String, color: Color = .stone) {
-        self.text = text
+    init(_ text: LocalizedStringKey, color: Color = .stone) {
+        self.text = Text(text)
+        self.color = color
+    }
+
+    /// Text that is already in the user's language: a name, a date, a line made elsewhere.
+    init(verbatim text: String, color: Color = .stone) {
+        self.text = Text(text)
         self.color = color
     }
 
     var body: some View {
-        Text(text).textStyle(.eyebrow).foregroundStyle(color)
+        text.textStyle(.eyebrow).foregroundStyle(color)
     }
 }
 
@@ -77,7 +83,7 @@ struct PillButton: View {
 /// A Fjord icon with a line of callout text: the promises on the first-run screens.
 struct AssuranceRow: View {
     let systemImage: String
-    let text: String
+    let text: LocalizedStringKey
     var iconSize: CGFloat = 18
     var minHeight: CGFloat = 34
 

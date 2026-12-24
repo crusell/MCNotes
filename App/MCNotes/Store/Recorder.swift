@@ -11,8 +11,8 @@ final class Recorder {
 
         var errorDescription: String? {
             switch self {
-            case .noPermission: "Microphone access is off. Turn it on in Settings > MCNotes."
-            case .couldNotStart: "Recording could not start."
+            case .noPermission: String(localized: "Microphone access is off. Turn it on in Settings > MCNotes.")
+            case .couldNotStart: String(localized: "Recording could not start.")
             }
         }
     }

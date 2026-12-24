@@ -164,7 +164,7 @@ struct ScoreEditorView: View {
         .glassEffect(.regular.interactive(), in: .capsule)
     }
 
-    private func undoButton(_ systemImage: String, _ label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+    private func undoButton(_ systemImage: String, _ label: LocalizedStringKey, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: 18, weight: .medium))
@@ -193,7 +193,7 @@ struct ScoreEditorView: View {
 
     /// Regular width: Select, Add, Erase in a glass capsule, 230 pt wide.
     private func modeSwitch(_ model: EditorModel) -> some View {
-        let modes: [(mode: EditorModel.Mode, title: String)] = [(.select, "Select"), (.add, "Add"), (.erase, "Erase")]
+        let modes: [(mode: EditorModel.Mode, title: LocalizedStringKey)] = [(.select, "Select"), (.add, "Add"), (.erase, "Erase")]
         return HStack(spacing: 0) {
             ForEach(modes, id: \.mode) { item in
                 let chosen = model.mode == item.mode

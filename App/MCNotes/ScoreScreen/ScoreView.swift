@@ -163,9 +163,9 @@ private struct ScorePage: View {
                 .onSubmit { titleFocused.wrappedValue = false }
                 .accessibilityAddTraits(.isHeader)
             Eyebrow(
-                regular
-                    ? "Recorded \(entry.created.formatted(.dateTime.day().month(.wide).year()))"
-                    : "\(KeyName.major(piece.fifths)) · \(piece.time.name) · \(piece.barCount == 1 ? "1 bar" : "\(piece.barCount) bars")"
+                verbatim: regular
+                    ? String(localized: "Recorded \(entry.created.formatted(.dateTime.day().month(.wide).year()))")
+                    : "\(KeyName.major(piece.fifths)) · \(piece.time.name) · \(String(localized: "\(piece.barCount) bars"))"
             )
             .monospacedDigit()
         }

@@ -68,7 +68,7 @@ struct MicrophoneExplainerView: View {
         .background(.snow)
     }
 
-    private func assurance(_ text: String) -> some View {
+    private func assurance(_ text: LocalizedStringKey) -> some View {
         AssuranceRow(systemImage: "checkmark", text: text, iconSize: 17, minHeight: 28)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Spacing.s16)

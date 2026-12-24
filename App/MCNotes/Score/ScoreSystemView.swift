@@ -56,7 +56,7 @@ private struct SystemCanvas: View, Equatable {
             context.withCGContext { ScoreRenderer.draw(layout, system: system, in: $0, marks: marks) }
         }
         .frame(width: frame.width, height: frame.height)
-        .accessibilityLabel(barsLabel + (notes.isEmpty ? ", empty" : ""))
+        .accessibilityLabel(notes.isEmpty ? String(localized: "\(barsLabel), empty") : barsLabel)
         // VoiceOver finds every note of the system: "E5, quarter note, bar 2, beat 2, right hand".
         // Each where its notehead is drawn, so touching the score finds it.
         .accessibilityChildren {
@@ -77,7 +77,8 @@ private struct SystemCanvas: View, Equatable {
     private var barsLabel: String {
         guard layout.systems.indices.contains(system) else { return "" }
         let bars = layout.systems[system].bars
-        let label = bars.count == 1 ? "Bar \(bars.lowerBound + 1)" : "Bars \(bars.lowerBound + 1) to \(bars.upperBound)"
+        let label = bars.count == 1
+            ? String(localized: "Bar \(bars.lowerBound + 1)") : String(localized: "Bars \(bars.lowerBound + 1) to \(bars.upperBound)")
         guard bars.lowerBound == 0 else { return label }
         return "\(label), \(NoteWords.spoken(KeyName.major(layout.fifths))), \(NoteWords.spoken(layout.time))"
     }
@@ -87,11 +88,18 @@ private struct SystemCanvas: View, Equatable {
 enum NoteWords {
     /// "quarter note"
     static func value(_ duration: Int) -> String {
-        let values = [
-            16: "whole note", 12: "dotted half note", 8: "half note", 6: "dotted quarter note", 4: "quarter note",
-            3: "dotted eighth note", 2: "eighth note", 1: "sixteenth note",
-        ]
-        return values[duration] ?? (duration % 4 == 0 ? "\(duration / 4) quarter notes long" : "\(duration) sixteenths long")
+        switch duration {
+        case 16: String(localized: "whole note")
+        case 12: String(localized: "dotted half note")
+        case 8: String(localized: "half note")
+        case 6: String(localized: "dotted quarter note")
+        case 4: String(localized: "quarter note")
+        case 3: String(localized: "dotted eighth note")
+        case 2: String(localized: "eighth note")
+        case 1: String(localized: "sixteenth note")
+        default:
+            duration % 4 == 0 ? String(localized: "\(duration / 4) quarter notes long") : String(localized: "\(duration) sixteenths long")
+        }
     }
 
     /// The bar a note starts in, counted from 1.
@@ -103,18 +111,26 @@ enum NoteWords {
     }
 
     /// A pitch or key name with its sign in words: "F sharp 4", "B flat major".
+    /// The tone has a key of its own in the string catalog ("F sharp"): another language has a word for it.
     static func spoken(_ name: String) -> String {
-        name.replacingOccurrences(of: "♯", with: " sharp ").replacingOccurrences(of: "♭", with: " flat ")
-            .replacingOccurrences(of: "  ", with: " ").trimmingCharacters(in: .whitespaces)
+        guard let sign = name.firstIndex(where: { $0 == "♯" || $0 == "♭" }) else { return name }
+        let tone = Bundle.main.localizedString(forKey: name[..<sign] + (name[sign] == "♯" ? " sharp" : " flat"), value: nil, table: nil)
+        let rest = name[name.index(after: sign)...].trimmingCharacters(in: .whitespaces)
+        return rest.isEmpty || rest.hasPrefix("-") ? tone + rest : tone + " " + rest
     }
 
     /// "3 4 time"
-    static func spoken(_ time: TimeSignature) -> String { "\(time.beats) \(time.beatUnit) time" }
+    static func spoken(_ time: TimeSignature) -> String { String(localized: "\(time.beats) \(time.beatUnit) time") }
 
     /// "E5, quarter note, bar 2, beat 2, right hand"
     static func spoken(_ note: PieceNote, fifths: Int, time: TimeSignature) -> String {
         let pitch = spoken(Piece.pitchName(note.pitch, fifths: fifths, spelling: note.spelling))
-        return "\(pitch), \(value(note.duration)), bar \(bar(note, time: time)), beat \(beat(note, time: time)), \(note.hand.rawValue) hand"
+        return String(localized: "\(pitch), \(value(note.duration)), bar \(bar(note, time: time)), beat \(beat(note, time: time)), \(hand(note.hand))")
+    }
+
+    /// "right hand"
+    static func hand(_ hand: Hand) -> String {
+        hand == .left ? String(localized: "left hand") : String(localized: "right hand")
     }
 }
 

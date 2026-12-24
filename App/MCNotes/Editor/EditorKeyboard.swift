@@ -83,7 +83,7 @@ struct EditorKeyboard: View {
         let last = min(first + max(Int((width / keyWidth).rounded()), 1) - 1, count - 1)
         func name(_ index: Int) -> String { Piece.pitchName(Self.whites[index], fifths: 0, spelling: nil) }
         return HStack {
-            Eyebrow("\(name(first)) – \(name(last))").monospacedDigit()
+            Eyebrow(verbatim: "\(name(first)) – \(name(last))").monospacedDigit()
             Spacer()
             Capsule().fill(.mist).frame(width: 120, height: 4)
                 .overlay(alignment: .leading) {

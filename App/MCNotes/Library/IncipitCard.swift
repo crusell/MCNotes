@@ -38,7 +38,7 @@ struct IncipitCard: View {
                 if entry.piece != nil {
                     Text(entry.duration.clockText).textStyle(.footnote).monospacedDigit().foregroundStyle(.stone)
                 } else if !isSidebar {
-                    Pill("Transcribe")
+                    Pill(String(localized: "Transcribe"))
                 }
             }
         }
@@ -78,19 +78,19 @@ struct IncipitCard: View {
     }
 
     private var details: String {
-        guard let piece = entry.piece else { return "\(entry.duration.clockText) · Not written down yet" }
+        guard let piece = entry.piece else { return String(localized: "\(entry.duration.clockText) · Not written down yet") }
         var parts = [KeyName.major(piece.fifths), piece.time.name, "♩ \(Int(piece.bpm.rounded()))"]
-        if !isSidebar { parts.append(piece.barCount == 1 ? "1 bar" : "\(piece.barCount) bars") }
+        if !isSidebar { parts.append(String(localized: "\(piece.barCount) bars")) }
         return parts.joined(separator: " · ")
     }
 
     /// The card for VoiceOver: "First Snow, G major, 4 4 time, 72 beats per minute, 8 bars, 27 seconds".
     private var spoken: String {
         let length = Duration.seconds(Int(entry.duration.rounded())).formatted(.units(width: .wide))
-        guard let piece = entry.piece else { return "\(entry.title), \(length), not written down yet" }
+        guard let piece = entry.piece else { return String(localized: "\(entry.title), \(length), not written down yet") }
         return [
             entry.title, NoteWords.spoken(KeyName.major(piece.fifths)), NoteWords.spoken(piece.time),
-            "\(Int(piece.bpm.rounded())) beats per minute", piece.barCount == 1 ? "1 bar" : "\(piece.barCount) bars", length,
+            String(localized: "\(Int(piece.bpm.rounded())) beats per minute"), String(localized: "\(piece.barCount) bars"), length,
         ].joined(separator: ", ")
     }
 }

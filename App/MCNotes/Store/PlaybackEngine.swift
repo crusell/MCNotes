@@ -68,12 +68,12 @@ final class PlaybackEngine {
         let keys = Self.pianoFiles
         samples = Task { [weak self, sampler] in
             let problem = await Task.detached(priority: .userInitiated) { () -> String? in
-                guard !keys.isEmpty else { return "The piano sound is missing from the app." }
+                guard !keys.isEmpty else { return String(localized: "The piano sound is missing from the app.") }
                 do {
                     try sampler.loadAudioFiles(at: keys)
                     return nil
                 } catch {
-                    return "The piano sound could not be loaded. \(error.localizedDescription)"
+                    return String(localized: "The piano sound could not be loaded. \(error.localizedDescription)")
                 }
             }.value
             guard let self, !Task.isCancelled else { return }

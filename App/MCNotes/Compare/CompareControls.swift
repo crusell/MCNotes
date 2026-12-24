@@ -84,7 +84,7 @@ struct CompareTransport: View {
 
     private var loopPill: some View {
         let bars = loop ?? visible
-        let name = "Loop bars \(bars.lowerBound + 1)–\(bars.upperBound)"
+        let name = String(localized: "Loop bars \(bars.lowerBound + 1)–\(bars.upperBound)")
         return Button {
             loop = loop == nil ? visible : nil
         } label: {
