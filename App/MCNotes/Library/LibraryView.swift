@@ -102,6 +102,11 @@ struct LibraryView: View {
                         Button("Delete", systemImage: "trash") { deleting = entry.id }.tint(.lingon)
                         Button("Rename", systemImage: "pencil") { renaming = entry.id }.tint(.fjord)
                     }
+                    .swipeActions(edge: .leading) {
+                        if entry.piece == nil {
+                            Button("Transcribe", systemImage: "music.note") { selection = entry.id }.tint(.fjord)
+                        }
+                    }
                 }
             }
         }

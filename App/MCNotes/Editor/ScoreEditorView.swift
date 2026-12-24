@@ -28,7 +28,9 @@ struct ScoreEditorView: View {
     private static let rangeStrip: CGFloat = 32
 
     var body: some View {
-        Group {
+        // A ZStack and not a Group: the model is made in `onAppear`, and with nothing in a Group yet
+        // there is no view for `onAppear` to belong to, so the editor would stay empty.
+        ZStack {
             if let model {
                 if sizeClass == .regular { regular(model) } else { compact(model) }
             }
@@ -231,7 +233,7 @@ private struct EditorPreview: View {
     @State private var entry: UUID?
 
     var body: some View {
-        Group {
+        ZStack {
             if let entry { ScoreEditorView(entryID: entry) }
         }
         .environment(library)

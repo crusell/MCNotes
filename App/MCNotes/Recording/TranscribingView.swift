@@ -29,6 +29,7 @@ struct TranscribingView: View {
     @State private var reveal = 0.0
     @State private var levels: [Float] = []
     @State private var failure: String?
+    @State private var work: Task<Void, Never>?
 
     private var entry: LibraryEntry? { library.entry(entryID) }
     private var chosen: TranscriptionSettings { settings ?? entry?.settings ?? TranscriptionSettings() }
@@ -73,7 +74,10 @@ struct TranscribingView: View {
                     .textStyle(.footnote)
                     .foregroundStyle(.stone)
                     .multilineTextAlignment(.center)
-                Button(role: .cancel, action: onCancel) {
+                Button(role: .cancel) {
+                    work?.cancel()
+                    onCancel()
+                } label: {
                     Text("Cancel")
                         .textStyle(.headline)
                         .foregroundStyle(.ink)
@@ -95,7 +99,12 @@ struct TranscribingView: View {
         .task {
             if let recording = entry?.recording { levels = await RecordingLevels.load(recording) }
         }
-        .task { await transcribe() }
+        // Not `.task`: opened while a sheet or a swipe is still closing, the screen is told that it
+        // disappeared, never that it came back, and the work would stay cancelled. So only Cancel
+        // stops it: after Back it finishes on its own and the score is in the library.
+        .onAppear {
+            if work == nil { work = Task { await transcribe() } }
+        }
         .alert("The recording could not be written down", isPresented: .constant(failure != nil)) {
             Button("OK", action: onCancel)
         } message: {
@@ -142,7 +151,7 @@ struct TranscribingView: View {
                     Circle().fill(.fjord)
                     Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
                 case .current:
-                    Circle().strokeBorder(.fjord, lineWidth: 1.5)
+                    WorkingRing(still: reduceMotion)
                     Circle().fill(.fjord).frame(width: 8, height: 8)
                 case .pending:
                     Circle().strokeBorder(.mist, lineWidth: 1.5)
@@ -173,7 +182,7 @@ struct TranscribingView: View {
             library.save(piece, settings: settings, for: entry.id)
             onDone()
         } catch is CancellationError {
-            // The view went away.
+            // Cancel was pressed.
         } catch {
             failure = error.localizedDescription
         }
@@ -217,6 +226,30 @@ struct TranscribingView: View {
         }
         reveal = 1
         try await Task.sleep(for: .milliseconds(400))
+    }
+}
+
+/// The mark of the step that is being worked on: an arc going round, so that a long step does not look stuck.
+/// `still`: a plain ring, for Reduce Motion.
+private struct WorkingRing: View {
+    let still: Bool
+    @State private var turning = false
+
+    var body: some View {
+        if still {
+            Circle().strokeBorder(.fjord, lineWidth: 1.5)
+        } else {
+            ZStack {
+                Circle().strokeBorder(.mist, lineWidth: 1.5)
+                Circle()
+                    .inset(by: 0.75)
+                    .trim(from: 0, to: 0.3)
+                    .stroke(.fjord, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                    .rotationEffect(.degrees(turning ? 360 : 0))
+                    .animation(.linear(duration: 0.9).repeatForever(autoreverses: false), value: turning)
+            }
+            .onAppear { turning = true }
+        }
     }
 }
 

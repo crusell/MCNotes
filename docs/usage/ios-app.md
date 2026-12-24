@@ -21,7 +21,7 @@ When you stop, MCNotes listens to the recording and writes the bars. A minute of
 
 ## Read and play the score
 
-- The library shows each piece by its opening bars. Tap one to open its score. Swipe a piece left to rename or delete it.
+- The library shows each piece by its opening bars. Tap one to open its score. Swipe a piece left to rename or delete it. Swipe a recording that is not written down yet to the right to transcribe it.
 - Tap the title to change it.
 - **Play** starts the piano. The blue line follows the music, and the notes that sound turn blue.
 - Drag the scrubber to move. On iPhone the buttons beside Play step one bar back or forward.

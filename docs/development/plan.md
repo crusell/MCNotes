@@ -53,10 +53,15 @@ Built after the wave pipeline has finished.
 - Core first: quantize against a list of beat times, testable without the framework.
 - Measured on three clips only (one real take, two synthetic). Test with real playing before it counts as done.
 
-## Found in the simulator, wave 2 (commit 990ea1c), not fixed yet
+## Found in the simulator, wave 2 (commit 990ea1c)
 
-1. Editor blank after a new recording. Record, let it transcribe, tap Edit on the score that appears: an empty page with a back button. Opening the same piece from the library and tapping Edit works.
-2. Transcribing never finishes for some pieces. The notes are heard (2 s) and then the screen stays on "Cleaning up hum and hiss". Seen three times on one 15 s recording whose piece has two empty bars before a last note; another recording went through. The core lays the same piece out without trouble, so the fault is in `TranscribingView` (the bar reveal) or in how the view is hosted.
+Fixed:
+
+1. Editor blank after a new recording. `ScoreEditorView` made its model in `onAppear` on a `Group` that had nothing in it yet, so `onAppear` had no view to belong to. It is a `ZStack` now.
+2. Transcribing never finished when the screen was opened while a sheet or a swipe was closing: SwiftUI reported that the screen disappeared (which cancelled its `.task`) and never that it came back. The work is now a `Task` in the view's state, started once in `onAppear` and cancelled only by the Cancel button. After Back it finishes on its own and saves.
+
+Open:
+
 3. A stray note before the playing moves every bar: `Quantizer` puts the first note on beat 1. Beat tracking (above) removes the cause.
-4. The model sometimes writes an octave above a played note (C5 over the first C4).
+4. The model sometimes writes an octave above a played note (C5 over the first C4). Whistling in the room during some test takes may be the cause there: a whistle is a steady tone in the piano's range, and no filter step removes it.
 
