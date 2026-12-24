@@ -184,7 +184,10 @@ private struct RecordingLayout: View {
                 input
                     .padding(.top, Spacing.s16)
                     .padding(.horizontal, Spacing.textMargin)
-                metronome
+                MetronomeCard(
+                    headphones: headphones, beatOrigin: beatOrigin, bpm: $bpm, time: $time, clicks: $clicks, onTap: onTap
+                )
+                .equatable()
                     .padding(.top, Spacing.s32)
                     .padding(.horizontal, Spacing.cardMargin)
             }
@@ -262,10 +265,24 @@ private struct RecordingLayout: View {
         .accessibilityLabel("Input level")
         .accessibilityValue(verdict.text)
     }
+}
 
-    // MARK: Metronome
+/// The metronome card. A view of its own, and equatable: the layout around it is drawn again for every
+/// level reading, and a menu that is rebuilt twenty times a second does not take a choice.
+private struct MetronomeCard: View, Equatable {
+    let headphones: Bool
+    let beatOrigin: Date
+    @Binding var bpm: Double
+    @Binding var time: TimeSignature
+    @Binding var clicks: Bool
+    let onTap: () -> Void
 
-    private var metronome: some View {
+    static func == (a: MetronomeCard, b: MetronomeCard) -> Bool {
+        a.headphones == b.headphones && a.beatOrigin == b.beatOrigin && a.bpm == b.bpm && a.time == b.time
+            && a.clicks == b.clicks
+    }
+
+    var body: some View {
         Card {
             VStack(spacing: 0) {
                 HStack {

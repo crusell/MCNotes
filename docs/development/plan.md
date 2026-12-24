@@ -60,8 +60,17 @@ Fixed:
 1. Editor blank after a new recording. `ScoreEditorView` made its model in `onAppear` on a `Group` that had nothing in it yet, so `onAppear` had no view to belong to. It is a `ZStack` now.
 2. Transcribing never finished when the screen was opened while a sheet or a swipe was closing: SwiftUI reported that the screen disappeared (which cancelled its `.task`) and never that it came back. The work is now a `Task` in the view's state, started once in `onAppear` and cancelled only by the Cancel button. After Back it finishes on its own and saves.
 
+3. The time menu on the recording screen did not take a choice while recording: the layout is drawn again for every level reading and rebuilt the menu. The metronome card is now a view of its own, equatable.
+
 Open:
 
 3. A stray note before the playing moves every bar: `Quantizer` puts the first note on beat 1. Beat tracking (above) removes the cause.
 4. The model sometimes writes an octave above a played note (C5 over the first C4). Whistling in the room during some test takes may be the cause there: a whistle is a steady tone in the piano's range, and no filter step removes it.
 
+## Test with a real piece, 2026-12-24
+
+The first eight bars of the Minuet in G (Petzold, BWV Anh. 114), both hands, 44 notes, rendered with the app's piano samples at 100 in 3/4, played over a speaker into the simulator's microphone.
+
+- Transcribed at the right tempo (100, 3/4, shortest note an eighth): 44 of 44 notes at the right pitch and place, G major found, 5 extra notes (an octave above a played note, or a held note struck again). Middle C in the left hand goes to the right hand (split at C4).
+- Transcribed at 119 by mistake: right pitches, unreadable rhythm. The tempo has to be right, which is what beat tracking is for.
+- The clean render, without the room, gives more extra notes (25) than the microphone take: held bass notes are heard again on each new note above them.
