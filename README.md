@@ -27,7 +27,7 @@ Transcription model: [Basic Pitch](https://github.com/spotify/basic-pitch) by Sp
 
 ## Licence
 
-Copyright (C) 2026 Martin Crusell and family.
+Copyright (C) 2026 Martin Crusell and Cristoffer Crusell.
 
 MCNotes is free software under the [GNU General Public License v3.0](LICENSE): you may use, study, share and change it, and anything built from it must stay under the same licence.
 
