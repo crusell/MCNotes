@@ -67,6 +67,15 @@ final class PipelineTests: XCTestCase {
         XCTAssertTrue(filtered.isSuperset(of: pitches.map(Int.init)), "found \(filtered.sorted())")
     }
 
+    func testFilterWorksThroughLongAudioInStretches() {
+        // 150 s is split into stretches; the result must line up sample for sample with the input.
+        let count = Int(150 * BasicPitch.sampleRate)
+        let tone = (0..<count).map { i in i % 44100 < 22050 ? Float(sin(Double(i) * 0.125)) * 0.3 : 0 }
+        let filtered = NoiseFilter.removeSteadyNoise(tone)
+        XCTAssertEqual(filtered.count, count)
+        XCTAssertLessThan(zip(tone, filtered).map { abs($0 - $1) }.max()!, 0.01)
+    }
+
     func testSpectrogramRoundTrip() {
         let signal = (0..<8000).map { Float(sin(Double($0) * 0.05)) }
         let back = Spectrogram(signal).samples()

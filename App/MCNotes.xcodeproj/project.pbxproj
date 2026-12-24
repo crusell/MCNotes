@@ -1,0 +1,355 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		20419AE956F0E59C8ADFFE55 /* MCNotesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 52A2E92D0300D13A0651F183 /* MCNotesCore */; };
+		55291C3432A91D77AA5CCA14 /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9925ADB8F425C0CDC767500 /* Playback.swift */; };
+		73EE066436D4D565D4F0768C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5C140441BB12F0E9192BBF /* ContentView.swift */; };
+		7E2E17A4ABC140A2A67CE1D0 /* TakeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB71BD80EB15119453A07C15 /* TakeStore.swift */; };
+		C165E135E97EF73BB7C962F9 /* TakeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553397FEC439217198D4337B /* TakeView.swift */; };
+		E213229DB9FC7EA7B57A10A0 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DCF904FD9F662A8333E000 /* HelpView.swift */; };
+		E4E51D4E7EF2D417989BCCD7 /* MCNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C748F1783C2E21C024BA116A /* MCNotesApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0030E7239655C763B92B1CA6 /* MCNotes */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MCNotes; path = ..; sourceTree = SOURCE_ROOT; };
+		49DCF904FD9F662A8333E000 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		553397FEC439217198D4337B /* TakeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeView.swift; sourceTree = "<group>"; };
+		7D5C140441BB12F0E9192BBF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		8B216C8ADF77EE39BF3B8E3D /* MCNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MCNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C748F1783C2E21C024BA116A /* MCNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCNotesApp.swift; sourceTree = "<group>"; };
+		CB71BD80EB15119453A07C15 /* TakeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeStore.swift; sourceTree = "<group>"; };
+		F9925ADB8F425C0CDC767500 /* Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playback.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		92AE9ADCF606C63EEE0EFD3A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20419AE956F0E59C8ADFFE55 /* MCNotesCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		37EE11CC45510679A94FFF19 /* MCNotes */ = {
+			isa = PBXGroup;
+			children = (
+				7D5C140441BB12F0E9192BBF /* ContentView.swift */,
+				49DCF904FD9F662A8333E000 /* HelpView.swift */,
+				C748F1783C2E21C024BA116A /* MCNotesApp.swift */,
+				F9925ADB8F425C0CDC767500 /* Playback.swift */,
+				CB71BD80EB15119453A07C15 /* TakeStore.swift */,
+				553397FEC439217198D4337B /* TakeView.swift */,
+			);
+			path = MCNotes;
+			sourceTree = "<group>";
+		};
+		53A6EDBE1245061B7E894E44 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				0030E7239655C763B92B1CA6 /* MCNotes */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B6CC8730C963E38F1864F68A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8B216C8ADF77EE39BF3B8E3D /* MCNotes.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E681D71781BE451BF1AD6BDD = {
+			isa = PBXGroup;
+			children = (
+				37EE11CC45510679A94FFF19 /* MCNotes */,
+				53A6EDBE1245061B7E894E44 /* Packages */,
+				B6CC8730C963E38F1864F68A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CF12B180B84D45813766B8F2 /* MCNotes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 55E1173F6FAF2BE2926DD5DB /* Build configuration list for PBXNativeTarget "MCNotes" */;
+			buildPhases = (
+				C306A594136EF96785B2014A /* Sources */,
+				92AE9ADCF606C63EEE0EFD3A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MCNotes;
+			packageProductDependencies = (
+				52A2E92D0300D13A0651F183 /* MCNotesCore */,
+			);
+			productName = MCNotes;
+			productReference = 8B216C8ADF77EE39BF3B8E3D /* MCNotes.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8A0B63A12B1816C47FD6A6AE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A2E7088FEA74BE09F2BE664E /* Build configuration list for PBXProject "MCNotes" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E681D71781BE451BF1AD6BDD;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F217E25B9845A8E270768194 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B6CC8730C963E38F1864F68A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CF12B180B84D45813766B8F2 /* MCNotes */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C306A594136EF96785B2014A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73EE066436D4D565D4F0768C /* ContentView.swift in Sources */,
+				E213229DB9FC7EA7B57A10A0 /* HelpView.swift in Sources */,
+				E4E51D4E7EF2D417989BCCD7 /* MCNotesApp.swift in Sources */,
+				55291C3432A91D77AA5CCA14 /* Playback.swift in Sources */,
+				7E2E17A4ABC140A2A67CE1D0 /* TakeStore.swift in Sources */,
+				C165E135E97EF73BB7C962F9 /* TakeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		157776D4BE745755CA5D560E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MCNotes records your piano playing to write it down as sheet music.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4758782CB169874FE36EEF52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7CEB3AF7B126FEC6C8C03358 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MCNotes records your piano playing to write it down as sheet music.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9A6A91984A2C7698F88317DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		55E1173F6FAF2BE2926DD5DB /* Build configuration list for PBXNativeTarget "MCNotes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7CEB3AF7B126FEC6C8C03358 /* Debug */,
+				157776D4BE745755CA5D560E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A2E7088FEA74BE09F2BE664E /* Build configuration list for PBXProject "MCNotes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4758782CB169874FE36EEF52 /* Debug */,
+				9A6A91984A2C7698F88317DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F217E25B9845A8E270768194 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		52A2E92D0300D13A0651F183 /* MCNotesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MCNotesCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8A0B63A12B1816C47FD6A6AE /* Project object */;
+}

@@ -1,0 +1,38 @@
+# Reading the results
+
+## Two outputs, two questions
+
+- **MIDI / "Transcribed notes"** answers: were the right notes heard? Timing is as played, nothing is rounded.
+- **Score (MusicXML)** answers: is the notation readable? Notes are snapped to sixteenths at the tempo you gave.
+
+If the MIDI sounds right but the score looks wrong, the tempo setting is usually the cause.
+
+## What the score assumes
+
+- 4/4 time, C major, accidentals written as sharps.
+- Your first note is beat 1 of bar 1. Pickup bars are not understood.
+- Notes at middle C and above go to the upper staff, the rest to the lower.
+- One voice per staff: notes that start together form a chord, and a chord ends where the next one starts.
+- No triplets.
+
+## Noise filter
+
+On by default. Two parts:
+
+1. Sound that is there all the time at a fixed pitch or level is removed before listening: mains hum, fans, hiss.
+2. High notes (C6 and up) that swell instead of being struck are dropped: whistles, bird calls.
+
+Without it, mains hum is written as a low G throughout and bird whistles as very high notes.
+
+Limits:
+
+- Room echo is not removed.
+- Bird calls with a sharp start, or below C6, get through.
+- Speech, doors and traffic are not handled.
+- Very dense playing with the pedal down and no pauses may lose some quiet note endings.
+
+## Known quirks
+
+- An occasional short extra note an octave above a held bass note.
+- Notes ring a little longer than played, so the last note can spill into an extra bar.
+- Tested so far with synthesized piano and synthesized noise only.
