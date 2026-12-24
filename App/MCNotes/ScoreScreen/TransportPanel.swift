@@ -14,20 +14,21 @@ struct TransportPanel: View {
     @State private var resumes = false
 
     /// Grid units per second as written.
-    private var unitsPerSecond: Double { piece.bpm / 60 * 4 }
+    private var unitsPerSecond: Double { piece.unitsPerSecond }
     private var bar: Double { Double(piece.unitsPerBar) }
 
     var body: some View {
         Group {
             if regular {
                 HStack(spacing: Spacing.s16) {
-                    playButton(size: 48)
+                    PlayPauseButton(size: 48)
                     position
                     tempoPill
                 }
                 .padding(.leading, Spacing.s12)
                 .padding(.trailing, 22)
-                .frame(height: 72)
+                // Higher with large text.
+                .frame(minHeight: 72)
                 .frame(maxWidth: 460)
                 .glassEffect(.regular, in: .capsule)
                 .padding(.bottom, 14)
@@ -39,14 +40,9 @@ struct TransportPanel: View {
                         Spacer(minLength: 0)
                         // 16 pt between the icons: each has a 44 pt touch area around 22 pt.
                         HStack(spacing: 5) {
-                            skipButton("backward.end.fill", label: "Previous bar") {
-                                // From the start of a bar to the bar before; from inside it to its start.
-                                engine.seek(toUnit: ((engine.positionUnits - 1) / bar).rounded(.down) * bar)
-                            }
-                            playButton(size: 52)
-                            skipButton("forward.end.fill", label: "Next bar") {
-                                engine.seek(toUnit: ((engine.positionUnits / bar).rounded(.down) + 1) * bar)
-                            }
+                            BarStepButton(direction: -1, unitsPerBar: piece.unitsPerBar)
+                            PlayPauseButton(size: 52)
+                            BarStepButton(direction: 1, unitsPerBar: piece.unitsPerBar)
                         }
                         Spacer(minLength: 0)
                         Button(action: onCompare) {
@@ -54,14 +50,13 @@ struct TransportPanel: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Compare with the recording")
-                        // WAVE 3: enable with CompareView.
-                        .disabled(true)
-                        .opacity(0.4)
                     }
                 }
                 .padding(.top, Spacing.s16)
                 .padding(.horizontal, 18)
-                .frame(height: 112, alignment: .top)
+                .padding(.bottom, Spacing.s8)
+                // Higher with large text.
+                .frame(minHeight: 112, alignment: .top)
                 .glassEffect(.regular, in: .rect(cornerRadius: 34, style: .continuous))
                 .padding(.horizontal, Spacing.s12)
             }
@@ -72,7 +67,7 @@ struct TransportPanel: View {
 
     /// Elapsed time, scrubber, length.
     private var position: some View {
-        HStack(spacing: Spacing.s8) {
+        HStack(spacing: regular ? Spacing.s16 : Spacing.s8) {
             Text((engine.positionUnits / unitsPerSecond).clockText)
                 .textStyle(.footnote)
                 .fontWeight(.medium)
@@ -122,7 +117,16 @@ struct TransportPanel: View {
             .contentShape(.rect)
     }
 
-    private func playButton(size: CGFloat) -> some View {
+}
+
+/// Play or pause: a white icon on an Ink disc. The transports of the score and of Compare.
+struct PlayPauseButton: View {
+    let size: CGFloat
+    var iconSize: CGFloat = 20
+
+    @Environment(PlaybackEngine.self) private var engine
+
+    var body: some View {
         Button {
             if engine.isPlaying {
                 engine.pause()
@@ -131,7 +135,7 @@ struct TransportPanel: View {
             }
         } label: {
             Image(systemName: engine.isPlaying ? "pause.fill" : "play.fill")
-                .font(.system(size: 20, weight: .semibold))
+                .font(.system(size: iconSize, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: size, height: size)
                 .background(.ink, in: .circle)
@@ -140,17 +144,27 @@ struct TransportPanel: View {
         .buttonStyle(.plain)
         .accessibilityLabel(engine.isPlaying ? "Pause" : "Play")
     }
+}
 
-    private func skipButton(_ systemImage: String, label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
+/// Previous bar (-1) or next bar (1): a 22 pt icon in a 44 pt touch area.
+struct BarStepButton: View {
+    let direction: Int
+    let unitsPerBar: Int
+
+    @Environment(PlaybackEngine.self) private var engine
+
+    var body: some View {
+        Button {
+            engine.stepBar(direction, unitsPerBar: unitsPerBar)
+        } label: {
+            Image(systemName: direction < 0 ? "backward.end.fill" : "forward.end.fill")
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(.ink)
                 .frame(width: Size.touchTarget, height: Size.touchTarget)
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        .accessibilityLabel(direction < 0 ? "Previous bar" : "Next bar")
     }
 }
 

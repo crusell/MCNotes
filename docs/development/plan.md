@@ -23,10 +23,40 @@ Deliberately left out of phase 1: tempo detection, key detection, triplets, voic
 
 ## Phase 2: notation quality
 
-Decide from prototype results. Candidates: tempo and beat tracking, key signature, better hand split, triplets, cleaning of short ghost notes.
+Done in the core: key detection, time signatures (2/4, 3/4, 4/4, 6/8), shortest note, hand split pitch, cleaning of faint and unstruck notes.
+
+Open: tempo and beat tracking, triplets, 32nd notes, voice separation, pedal.
 
 ## Phase 3: iOS app
 
-A bare test app exists in `App/` (record, transcribe, piano roll, listen, export). Screen design is in progress in `Design/`.
-Still to build: rendered score, editing (pitch, duration, add, delete), playback with a real piano sound.
-Rendering choice (Verovio or own SwiftUI staff) decided then.
+Built for iPhone and iPad (iOS 26) after the design in `Design/`; details in [app-plan.md](app-plan.md).
+
+Done: library with incipits, recording with a visual metronome, transcribing with progress, rendered score (own layout engine, Bravura font), playback with a sampled grand piano (Salamander), editor (pitch, time, length, accidental, hand, add, delete, undo), Compare, transcription settings, export (PDF, MusicXML, MIDI, recording), iPad layouts, accessibility, help.
+
+Left:
+
+- Dark mode. The app is light only; a dark "stage" mode is a design decision.
+- Piano sound: one velocity layer today, so loud and soft notes have the same timbre.
+- Notation font: fixed to Bravura; staff line and stem thickness to compare with the mockups on a device.
+- Transcribe again loses the edits; the design wants them kept where the notes still match.
+- Checks on real devices listed in [app-plan.md](app-plan.md): touch areas, safe areas, haptics, large text sizes.
+- Left out on purpose: count-in, audible metronome through the speaker, Apple Pencil squeeze.
+
+## Decided 2026-12-24: beats from Music Understanding
+
+Built after the wave pipeline has finished.
+
+- iOS 27: `MusicUnderstandingSession` (framework `MusicUnderstanding`, on device) gives beats, bars, tempo and key for the recording. The beats drive quantizing in place of a fixed tempo. Its key replaces our own guess.
+- iOS 26: as now, tempo set by hand, key from `Piece.detectKey`.
+- The tempo can come out doubled (a scale at 64 was read as 128): settings get "half" and "double".
+- The framework gives no time signature and merged 3/4 bars in pairs in a test: time signature stays manual.
+- Core first: quantize against a list of beat times, testable without the framework.
+- Measured on three clips only (one real take, two synthetic). Test with real playing before it counts as done.
+
+## Found in the simulator, wave 2 (commit 990ea1c), not fixed yet
+
+1. Editor blank after a new recording. Record, let it transcribe, tap Edit on the score that appears: an empty page with a back button. Opening the same piece from the library and tapping Edit works.
+2. Transcribing never finishes for some pieces. The notes are heard (2 s) and then the screen stays on "Cleaning up hum and hiss". Seen three times on one 15 s recording whose piece has two empty bars before a last note; another recording went through. The core lays the same piece out without trouble, so the fault is in `TranscribingView` (the bar reveal) or in how the view is hosted.
+3. A stray note before the playing moves every bar: `Quantizer` puts the first note on beat 1. Beat tracking (above) removes the cause.
+4. The model sometimes writes an octave above a played note (C5 over the first C4).
+

@@ -92,6 +92,9 @@ public struct Piece: Codable, Equatable, Sendable {
 
     public var unitsPerBar: Int { time.unitsPerBar }
 
+    /// Grid units (sixteenths) per second at the written tempo.
+    public var unitsPerSecond: Double { bpm / 60 * 4 }
+
     public var barCount: Int {
         time.barCount(end: notes.map { $0.start + $0.duration }.max() ?? 0)
     }

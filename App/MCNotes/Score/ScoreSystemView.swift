@@ -58,19 +58,28 @@ private struct SystemCanvas: View, Equatable {
         .frame(width: frame.width, height: frame.height)
         .accessibilityLabel(barsLabel + (notes.isEmpty ? ", empty" : ""))
         // VoiceOver finds every note of the system: "E5, quarter note, bar 2, beat 2, right hand".
+        // Each where its notehead is drawn, so touching the score finds it.
         .accessibilityChildren {
-            ForEach(notes) { note in
-                Rectangle()
-                    .accessibilityLabel(NoteWords.spoken(note, fifths: layout.fifths, time: layout.time))
-                    .accessibilityAddTraits(note.id == marks.selection ? .isSelected : [])
+            ZStack {
+                ForEach(notes) { note in
+                    let rect = layout.frame(of: note.id).flatMap { $0.system == system ? $0.rect : nil } ?? .zero
+                    Rectangle()
+                        .frame(width: max(rect.width, 1), height: max(rect.height, 1))
+                        .accessibilityLabel(NoteWords.spoken(note, fifths: layout.fifths, time: layout.time))
+                        .accessibilityAddTraits(note.id == marks.selection ? .isSelected : [])
+                        .position(x: rect.midX, y: rect.midY)
+                }
             }
         }
     }
 
+    /// "Bars 1 to 4"; the system that opens the piece also says the key and the metre, as the notation does.
     private var barsLabel: String {
         guard layout.systems.indices.contains(system) else { return "" }
         let bars = layout.systems[system].bars
-        return bars.count == 1 ? "Bar \(bars.lowerBound + 1)" : "Bars \(bars.lowerBound + 1) to \(bars.upperBound)"
+        let label = bars.count == 1 ? "Bar \(bars.lowerBound + 1)" : "Bars \(bars.lowerBound + 1) to \(bars.upperBound)"
+        guard bars.lowerBound == 0 else { return label }
+        return "\(label), \(NoteWords.spoken(KeyName.major(layout.fifths))), \(NoteWords.spoken(layout.time))"
     }
 }
 
@@ -93,10 +102,18 @@ enum NoteWords {
         (Double(note.start % time.unitsPerBar) / (16 / Double(time.beatUnit)) + 1).formatted()
     }
 
+    /// A pitch or key name with its sign in words: "F sharp 4", "B flat major".
+    static func spoken(_ name: String) -> String {
+        name.replacingOccurrences(of: "♯", with: " sharp ").replacingOccurrences(of: "♭", with: " flat ")
+            .replacingOccurrences(of: "  ", with: " ").trimmingCharacters(in: .whitespaces)
+    }
+
+    /// "3 4 time"
+    static func spoken(_ time: TimeSignature) -> String { "\(time.beats) \(time.beatUnit) time" }
+
     /// "E5, quarter note, bar 2, beat 2, right hand"
     static func spoken(_ note: PieceNote, fifths: Int, time: TimeSignature) -> String {
-        let pitch = Piece.pitchName(note.pitch, fifths: fifths, spelling: note.spelling)
-            .replacingOccurrences(of: "♯", with: " sharp ").replacingOccurrences(of: "♭", with: " flat ")
+        let pitch = spoken(Piece.pitchName(note.pitch, fifths: fifths, spelling: note.spelling))
         return "\(pitch), \(value(note.duration)), bar \(bar(note, time: time)), beat \(beat(note, time: time)), \(note.hand.rawValue) hand"
     }
 }

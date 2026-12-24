@@ -30,6 +30,8 @@ final class PlaybackEngine {
     }
     /// Grid units to repeat. Nil plays to the end and stops.
     var loop: Range<Int>?
+    /// Seconds of the recording before the start of the piece: the recording plays from there. Set by `load`.
+    @ObservationIgnored private var recordingOffset: TimeInterval = 0
 
     @ObservationIgnored private let engine = AVAudioEngine()
     @ObservationIgnored private let sampler = AVAudioUnitSampler()
@@ -47,6 +49,8 @@ final class PlaybackEngine {
     @ObservationIgnored private var holdsSession = false
     /// Grid units per second at rate 1.
     @ObservationIgnored private var unitsPerSecond = 8.0
+    /// The length of the piece alone, in grid units.
+    @ObservationIgnored private var pieceUnits = 0.0
     /// While playing: a position and the moment it was reached. The clock runs on from there.
     @ObservationIgnored private var anchor: (units: Double, time: TimeInterval)?
     @ObservationIgnored private var clock: Task<Void, Never>?
@@ -86,8 +90,9 @@ final class PlaybackEngine {
     }
 
     /// Sets what to play. The position is kept when the recording is the same (the piece was edited),
-    /// otherwise it returns to the start.
-    func load(piece: Piece, recording: URL?) {
+    /// otherwise it returns to the start. `offset` is where the piece starts in the recording, in
+    /// seconds: Compare lines the two up, the score and the editor play the piece alone.
+    func load(piece: Piece, recording: URL?, offset: TimeInterval = 0) {
         pause()
         if recording != recordingURL {
             recordingURL = recording
@@ -101,15 +106,21 @@ final class PlaybackEngine {
             }
             positionUnits = 0
         }
-        unitsPerSecond = piece.bpm / 60 * 4
-        let recorded = file.map { Double($0.length) / $0.fileFormat.sampleRate * unitsPerSecond } ?? 0
-        lengthUnits = max(Double(piece.barCount * piece.unitsPerBar), recorded)
-        positionUnits = min(positionUnits, lengthUnits)
+        recordingOffset = offset
+        unitsPerSecond = piece.unitsPerSecond
+        pieceUnits = Double(piece.barCount * piece.unitsPerBar)
+        updateLength()
 
         let sequencer = AVAudioSequencer(audioEngine: engine)
         try? sequencer.load(from: piece.midi(), options: [])
         for track in sequencer.tracks { track.destinationAudioUnit = sampler }
         self.sequencer = sequencer
+    }
+
+    private func updateLength() {
+        let recorded = file.map { (Double($0.length) / $0.fileFormat.sampleRate - recordingOffset) * unitsPerSecond } ?? 0
+        lengthUnits = max(pieceUnits, recorded)
+        if !isPlaying { positionUnits = min(positionUnits, lengthUnits) }
     }
 
     /// Starts at once, or as soon as the piano samples are loaded.
@@ -150,6 +161,14 @@ final class PlaybackEngine {
             stopSources()
             startSources()
         }
+    }
+
+    /// To the bar before (-1) or after (1). Back from inside a bar goes to its start, and from its
+    /// start (within a sixteenth) to the bar before.
+    func stepBar(_ direction: Int, unitsPerBar: Int) {
+        let bar = Double(unitsPerBar)
+        let from = direction < 0 ? positionUnits - 1 : positionUnits + bar
+        seek(toUnit: (from / bar).rounded(.down) * bar)
     }
 
     /// A short note, for the editor: what the pitch just set sounds like.
@@ -241,8 +260,9 @@ final class PlaybackEngine {
             try? sequencer.start()
         }
         if let file {
-            let frame = AVAudioFramePosition(positionUnits / unitsPerSecond * file.processingFormat.sampleRate)
-            if frame < file.length {
+            let frame = AVAudioFramePosition(
+                (positionUnits / unitsPerSecond + recordingOffset) * file.processingFormat.sampleRate)
+            if frame >= 0, frame < file.length {
                 player.scheduleSegment(file, startingFrame: frame, frameCount: AVAudioFrameCount(file.length - frame), at: nil)
                 player.play()
             }

@@ -17,10 +17,58 @@ struct MCNotesApp: App {
     }
 }
 
-extension EnvironmentValues {
-    /// Which columns of the root split view show. A screen that needs the whole width (the editor)
-    /// sets `.detailOnly` while it is up.
-    @Entry var splitColumns: Binding<NavigationSplitViewVisibility> = .constant(.automatic)
+/// Which columns of the root split view show. Screens that need the whole width (the editor,
+/// Compare) hide the library while they are up, with `hidesLibrary()`.
+@MainActor
+@Observable
+final class SplitColumns {
+    var visibility = NavigationSplitViewVisibility.automatic
+    /// How many screens hide the library now.
+    @ObservationIgnored private var hiders = 0
+    /// What showed before the first of them.
+    @ObservationIgnored private var before: NavigationSplitViewVisibility?
+
+    fileprivate func hide() {
+        if before == nil { before = visibility }
+        hiders += 1
+        visibility = .detailOnly
+    }
+
+    /// The library returns when the last screen has gone, and not between two of them: on a push or
+    /// a pop one screen disappears and the other appears, in either order.
+    fileprivate func show() {
+        hiders = max(0, hiders - 1)
+        Task {
+            guard hiders == 0, let before else { return }
+            visibility = before
+            self.before = nil
+        }
+    }
+}
+
+private struct HidesLibrary: ViewModifier {
+    /// Nil in previews.
+    @Environment(SplitColumns.self) private var columns: SplitColumns?
+    @State private var hiding = false
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                guard !hiding else { return }
+                hiding = true
+                columns?.hide()
+            }
+            .onDisappear {
+                guard hiding else { return }
+                hiding = false
+                columns?.show()
+            }
+    }
+}
+
+extension View {
+    /// Regular width: this screen takes the whole width while it is up.
+    func hidesLibrary() -> some View { modifier(HidesLibrary()) }
 }
 
 /// Welcome on the first run, then the library beside the score. In compact width the split view
@@ -31,15 +79,15 @@ struct RootView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage(Onboarding.seenKey) private var seenWelcome = false
     @State private var selection: UUID?
-    /// Regular width: the editor hides the library beside it.
-    @State private var columns = NavigationSplitViewVisibility.automatic
+    /// Regular width: the editor and Compare hide the library beside them.
+    @State private var columns = SplitColumns()
     /// The failure of the piano sound has been shown once.
     @State private var engineFailureSeen = false
 
     var body: some View {
         Group {
             if seenWelcome {
-                NavigationSplitView(columnVisibility: $columns) {
+                NavigationSplitView(columnVisibility: $columns.visibility) {
                     LibraryView(selection: $selection, isSidebar: sizeClass == .regular)
                         .navigationSplitViewColumnWidth(344)
                 } detail: {
@@ -47,7 +95,7 @@ struct RootView: View {
                     NavigationStack { detail }.id(selection)
                 }
                 .navigationSplitViewStyle(.balanced)
-                .environment(\.splitColumns, $columns)
+                .environment(columns)
             } else {
                 WelcomeView(onContinue: { seenWelcome = true }) { WelcomeArtwork() }
             }

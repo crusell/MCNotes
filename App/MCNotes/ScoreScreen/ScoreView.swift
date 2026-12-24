@@ -41,9 +41,7 @@ struct ScoreView: View {
                     case .editor:
                         ScoreEditorView(entryID: entryID)
                     case .compare:
-                        // WAVE 3: replace this line with CompareView(entryID: entryID), and enable the
-                        // three Compare controls (two below, one in TransportPanel).
-                        EmptyView()
+                        CompareView(entryID: entryID)
                     }
                 }
                 .sheet(isPresented: $showsShare) { ShareView(entryID: entryID, regularWidth: regular) }
@@ -68,7 +66,7 @@ struct ScoreView: View {
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if regular {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Compare", systemImage: "waveform") { route = .compare }.tint(.ink).disabled(true)
+                Button("Compare", systemImage: "waveform") { route = .compare }.tint(.ink)
             }
             ToolbarSpacer(.fixed, placement: .topBarTrailing)
             ToolbarItem(placement: .topBarTrailing) {
@@ -94,7 +92,7 @@ struct ScoreView: View {
             ToolbarSpacer(.fixed, placement: .topBarTrailing)
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
-                    Button("Compare", systemImage: "waveform") { route = .compare }.disabled(true)
+                    Button("Compare", systemImage: "waveform") { route = .compare }
                     Button("Transcription settings", systemImage: "slider.horizontal.3") { showsSettings = true }
                     Button("Rename", systemImage: "character.cursor.ibeam") { titleFocused = true }
                     Divider()

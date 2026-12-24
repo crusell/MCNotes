@@ -1,6 +1,6 @@
 # Building and testing
 
-Needs a Mac with Xcode (built with Xcode 27, Swift 6.4; app targets iOS 17).
+Needs a Mac with Xcode (built with Xcode 27, Swift 6.4; the app needs iOS 26).
 
 ## Core and command-line tool
 
@@ -14,19 +14,27 @@ swift test
 
 The tests render short piano phrases with the built-in macOS synth, add synthetic hum, hiss and bird sounds, transcribe, and compare with what was played. They are macOS only.
 
-## iPhone app
+## App (iPhone and iPad)
 
 Open `App/MCNotes.xcodeproj` in Xcode, pick a simulator, run.
 
-On your own iPhone: select the MCNotes target, **Signing & Capabilities**, choose your team, then run with the phone connected. The bundle identifier is `com.crusell.MCNotes`; change it in `App/project.yml` if your team cannot use it.
+On your own iPhone or iPad: select the MCNotes target, **Signing & Capabilities**, choose your team, then run with the device connected. The bundle identifier is `com.crusell.MCNotes`; change it in `App/project.yml` if your team cannot use it.
 
 In the simulator the microphone is the Mac's microphone.
 
-After changing `App/project.yml`, regenerate the project:
+The project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). After adding or removing files, or changing `App/project.yml`, regenerate it:
 
 ```bash
 cd App && xcodegen
 ```
+
+Build from the command line:
+
+```bash
+xcodebuild -project App/MCNotes.xcodeproj -scheme MCNotes -destination 'generic/platform=iOS Simulator' build
+```
+
+The notation font (`App/MCNotes/Resources/Fonts`) and the piano samples (`App/MCNotes/Resources/Piano`) are bundled; nothing is downloaded.
 
 ## Model
 

@@ -13,7 +13,6 @@ struct ShareView: View {
     @State private var format = ExportFormat.pdf
     @State private var firstPage: UIImage?
     @State private var pageCount = 1
-    @ScaledMetric(relativeTo: .footnote) private var closeSize: CGFloat = 13
 
     private static let previewSize = CGSize(width: 170, height: 240)
 
@@ -101,20 +100,7 @@ struct ShareView: View {
         HStack {
             Text("Share").textStyle(.title).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
             Spacer()
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: closeSize, weight: .bold))
-                    .foregroundStyle(.ink)
-                    .frame(width: 36, height: 36)
-                    .background(.fog, in: .circle)
-                    .frame(width: Size.touchTarget, height: Size.touchTarget)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .padding(-4)
-            .accessibilityLabel("Close")
+            SheetCloseButton { dismiss() }
         }
         .padding(EdgeInsets(top: 14, leading: 20, bottom: 6, trailing: 16))
         .background(.snow)

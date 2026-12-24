@@ -18,12 +18,9 @@ struct ScoreEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.splitColumns) private var splitColumns
     @State private var model: EditorModel?
     /// The piece as the library has it.
     @State private var saved: Piece?
-    /// The columns the root split view showed: the editor takes the whole width.
-    @State private var columns = NavigationSplitViewVisibility.automatic
     @ScaledMetric(relativeTo: .subheadline) private var modeTextSize: CGFloat = 14
 
     /// The height of everything above the keyboard in the compact mockup, and of the strip above the keys.
@@ -48,11 +45,11 @@ struct ScoreEditorView: View {
             if scenePhase != .active { save() }
         }
         .onAppear {
-            // The editor plays the score alone.
+            // The editor plays the score alone, as written: Compare may have left its speed and loop.
             engine.balance = 1
+            engine.rate = 1
+            engine.loop = nil
             guard model == nil else { return }
-            columns = splitColumns.wrappedValue
-            splitColumns.wrappedValue = .detailOnly
             let piece = library.entry(entryID)?.piece ?? Piece(title: library.entry(entryID)?.title ?? "")
             saved = piece
             model = EditorModel(piece: piece) { [engine] in engine.sound(pitch: $0) }
@@ -61,8 +58,8 @@ struct ScoreEditorView: View {
             // Every way out saves: Done, the back swipe, another entry chosen in the sidebar.
             save()
             engine.stop()
-            splitColumns.wrappedValue = columns
         }
+        .hidesLibrary()
     }
 
     private func save() {

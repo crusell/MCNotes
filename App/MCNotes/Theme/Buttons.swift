@@ -6,13 +6,15 @@ struct GlassButton: View {
     private let title: String
     private let systemImage: String?
     private let weight: Font.Weight
+    private var diameter = Size.touchTarget
     private let action: () -> Void
 
-    /// Circular icon button. `label` is read by VoiceOver.
-    init(systemImage: String, label: String, action: @escaping () -> Void) {
+    /// Circular icon button. `label` is read by VoiceOver. A `diameter` under 44 pt keeps the 44 pt touch area.
+    init(systemImage: String, label: String, diameter: CGFloat = Size.touchTarget, action: @escaping () -> Void) {
         self.title = label
         self.systemImage = systemImage
         self.weight = .medium
+        self.diameter = diameter
         self.action = action
     }
 
@@ -29,9 +31,10 @@ struct GlassButton: View {
             if let systemImage {
                 Image(systemName: systemImage)
                     .font(.system(size: 18, weight: weight))
-                    .frame(width: Size.touchTarget, height: Size.touchTarget)
-                    .contentShape(.circle)
+                    .frame(width: diameter, height: diameter)
                     .glassEffect(.regular.interactive(), in: .circle)
+                    .frame(width: max(diameter, Size.touchTarget), height: max(diameter, Size.touchTarget))
+                    .contentShape(.circle)
                     .accessibilityLabel(title)
             } else {
                 Text(title)
@@ -45,6 +48,27 @@ struct GlassButton: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.ink)
+    }
+}
+
+/// The close button of a sheet: a 36 pt Fog circle, 44 pt to touch. Its layout size is 36 pt.
+struct SheetCloseButton: View {
+    let action: () -> Void
+    @ScaledMetric(relativeTo: .footnote) private var size: CGFloat = 13
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark")
+                .font(.system(size: size, weight: .bold))
+                .foregroundStyle(.ink)
+                .frame(width: 36, height: 36)
+                .background(.fog, in: .circle)
+                .frame(width: Size.touchTarget, height: Size.touchTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .padding(-4)
+        .accessibilityLabel("Close")
     }
 }
 

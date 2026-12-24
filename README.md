@@ -1,10 +1,10 @@
 # MCNotes
 
-Listens to piano playing and writes it down as sheet music. Early prototype: an iPhone test app and a command-line tool, both built on the same transcription code.
+Listens to piano playing and writes it down as sheet music. An app for iPhone and iPad (iOS 26) that records, writes the score, lets you edit it and plays it back, and a command-line tool, both built on the same core.
 
 ## Use it
 
-- [iPhone app](docs/usage/ios-app.md): record, transcribe, listen, export.
+- [iPhone and iPad app](docs/usage/ios-app.md): record, transcribe, read and play, edit, compare, export.
 - [Command-line tool](docs/usage/command-line.md): turn an audio file into MIDI and MusicXML on a Mac.
 - [Reading the results](docs/usage/results.md): what the output means, the noise filter, known limits.
 
@@ -16,14 +16,20 @@ swift run mcnotes path/to/recording.m4a --bpm 96 --out out
 
 ## Work on it
 
-- [Architecture](docs/development/architecture.md): how a recording becomes a score, file by file.
-- [Building and testing](docs/development/building.md): package, app, simulator, your own iPhone.
-- [Plan](docs/development/plan.md): phases and what is deliberately left out.
+- [Architecture](docs/development/architecture.md): how a recording becomes a score, the document model, the layout engine, the app.
+- [Building and testing](docs/development/building.md): package, app, XcodeGen, simulator, your own device.
+- [Plan](docs/development/plan.md): phases, what is left, what is deliberately left out.
+- [App plan](docs/development/app-plan.md): decisions and contracts of the app. Design: [Design/README.md](Design/README.md).
+- [App Store](docs/development/app-store.md): listing and review notes.
 
 ## Credits
 
 Transcription model: [Basic Pitch](https://github.com/spotify/basic-pitch) by Spotify, Apache License 2.0.
 `Sources/MCNotesCore/Resources/nmp.mlmodelc` is their Core ML model, compiled unchanged.
+
+Piano sound: [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, CC BY 3.0. Changes are listed in `App/MCNotes/Resources/Piano/CREDITS.txt`.
+
+Notation font: [Bravura](https://github.com/steinbergmedia/bravura) by Steinberg, SIL Open Font License 1.1.
 
 ## Licence
 

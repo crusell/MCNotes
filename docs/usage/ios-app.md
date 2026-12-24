@@ -1,35 +1,71 @@
-# iPhone app
+# iPhone and iPad app
 
-A test app for trying transcription on real playing. It has no visual design yet.
+Record piano, get sheet music, correct it, play it back and share it. Needs iOS 26. Everything happens on the device; nothing is uploaded.
+
+On iPad the library is a sidebar beside the score. In a narrow window the iPad shows the iPhone layout.
 
 ## Record
 
-1. Open MCNotes. Allow microphone access the first time.
-2. Put the phone near the piano, tap **Record**, play, tap **Stop**.
-3. The recording appears in the list, named by date and time. Swipe left to delete one.
+1. Put the device on or near the piano, press the red button and play. Allow the microphone the first time.
+2. Press the button again to stop. **Cancel** throws the recording away.
 
-While recording, the screen stays on and the list is locked until you tap **Stop**.
-
-Tip: play to a steady tempo and remember it. Start with the first note on beat 1.
+- The dots are a silent metronome. Set its tempo with minus and plus or **Tap tempo**, and choose the time. Playing to it makes the rhythm easier to write down. Start on beat 1.
+- With headphones connected, **Headphone click** lets you hear the metronome without it ending up in the recording.
+- **Input** shows how loud the piano is. Aim for *Good*.
 
 ## Transcribe
 
-1. Tap a recording.
-2. Set **Tempo** to the tempo you played at.
-3. Leave **Noise filter** on unless you want to compare (see [results](results.md#noise-filter)).
-4. Tap **Transcribe**. A minute of audio takes a few seconds.
+When you stop, MCNotes listens to the recording and writes the bars. A minute of piano takes a few seconds.
 
-## Check the result
+**Cancel** keeps the recording. It stays in the library with a **Transcribe** button.
 
-- **Recording** plays what the microphone heard.
-- **Transcribed notes** plays what the app wrote down, with a plain test tone. Compare the two by ear.
-- The bar diagram shows every note: time runs left to right, pitch bottom to top, thin lines mark each C.
+## Read and play the score
+
+- The library shows each piece by its opening bars. Tap one to open its score. Swipe a piece left to rename or delete it.
+- Tap the title to change it.
+- **Play** starts the piano. The blue line follows the music, and the notes that sound turn blue.
+- Drag the scrubber to move. On iPhone the buttons beside Play step one bar back or forward.
+
+## Edit
+
+1. Tap **Edit**, then tap a note to select it.
+2. Drag the note up or down to change its pitch, and sideways to move it in time. You can also tap a key on the keyboard or use the up and down buttons.
+3. The palettes change the length, add a dot or a tie, set sharp, flat or natural, and move the note to the other hand.
+
+**Add** places new notes where you tap the staff or a key. **Erase** removes the notes you tap. **Undo** and **Redo** step through your changes. **Done** returns to the score.
+
+## Compare
+
+Compare shows the recording above the notes that were written, on the same time line.
+
+- Grey smudges are what MCNotes heard. A dashed outline is a note it heard but did not write. Tap **Add** to put it in the score.
+- Listen to the recording, the score or both, and change the balance with the slider.
+- Loop a few bars and slow them down to hear the details.
+
+## Transcription settings
+
+Tempo, time, key, shortest note and the split between the hands decide how the notes are written. Change them if the score looks wrong: too many ties usually means the wrong tempo.
+
+**Noise filter** removes hum, hiss and birdsong before listening (see [results](results.md#noise-filter)). Leave it on.
+
+**Transcribe again** replaces the score with a new one. The edits you have made are lost.
 
 ## Export
 
-- **Score (MusicXML)** opens in MuseScore, Dorico, Sibelius and other notation apps.
-- **MIDI** keeps the timing exactly as played.
+**Share** shows the first page and four formats:
 
-Tempo or filter changed? Tap **Transcribe** again; the export files are rewritten.
+| Format | For |
+| --- | --- |
+| Sheet music | PDF, ready to print |
+| Editable score | MusicXML for MuseScore, Dorico and other notation apps |
+| MIDI | GarageBand, Logic and keyboards |
+| Recording | The sound you recorded |
 
-The same text is in the app under the **?** button.
+## Accessibility
+
+- VoiceOver reads every note of the score ("E5, quarter note, bar 2, beat 2, right hand"). In the editor, the pitch and the keyboard are adjustable: swipe up or down to change the note.
+- Text follows the text size set in Settings. The notation and the recording timer keep their size.
+- Reduce Motion: the playback line steps from beat to beat, and the bars appear at once.
+- Increase Contrast: the grey secondary text becomes darker.
+
+The same text is in the app: library, **More**, **Help** on iPhone, and the question mark above the library on iPad.

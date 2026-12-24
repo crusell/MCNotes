@@ -40,19 +40,35 @@ enum RecordingLevels {
     /// Empty when the file cannot be read.
     static func load(_ url: URL, count: Int = 240) async -> [Float] {
         await Task.detached(priority: .userInitiated) {
-            guard let file = try? AVAudioFile(forReading: url), file.length > 0, count > 0 else { return [] }
-            let stretch = AVAudioFrameCount(max(1, file.length / AVAudioFramePosition(count)))
-            guard let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: stretch) else { return [] }
-            var peaks: [Float] = []
-            while peaks.count < count, (try? file.read(into: buffer, frameCount: stretch)) != nil, buffer.frameLength > 0,
-                let samples = buffer.floatChannelData?[0]
-            {
-                var peak: Float = 0
-                vDSP_maxmgv(samples, 1, &peak, vDSP_Length(buffer.frameLength))
-                peaks.append(peak)
-            }
-            let loudest = peaks.max() ?? 0
-            return loudest > 0 ? peaks.map { $0 / loudest } : peaks
+            guard count > 0 else { return [] }
+            return read(url, limit: count) { file in max(1, file.length / AVAudioFramePosition(count)) }.levels
         }.value
+    }
+
+    /// The peaks of the whole file on its own clock, about `perSecond` of them for every second,
+    /// and how many there are per second exactly.
+    static func load(_ url: URL, perSecond: Double) async -> (levels: [Float], perSecond: Double) {
+        await Task.detached(priority: .userInitiated) {
+            read(url, limit: .max) { file in max(1, AVAudioFramePosition(file.processingFormat.sampleRate / perSecond)) }
+        }.value
+    }
+
+    /// The peak of every `stretch` frames, up to `limit` of them.
+    private nonisolated static func read(
+        _ url: URL, limit: Int, stretch: (AVAudioFile) -> AVAudioFramePosition
+    ) -> (levels: [Float], perSecond: Double) {
+        guard let file = try? AVAudioFile(forReading: url), file.length > 0 else { return ([], 0) }
+        let frames = AVAudioFrameCount(stretch(file))
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: frames) else { return ([], 0) }
+        var peaks: [Float] = []
+        while peaks.count < limit, (try? file.read(into: buffer, frameCount: frames)) != nil, buffer.frameLength > 0,
+            let samples = buffer.floatChannelData?[0]
+        {
+            var peak: Float = 0
+            vDSP_maxmgv(samples, 1, &peak, vDSP_Length(buffer.frameLength))
+            peaks.append(peak)
+        }
+        let loudest = peaks.max() ?? 0
+        return (loudest > 0 ? peaks.map { $0 / loudest } : peaks, file.processingFormat.sampleRate / Double(frames))
     }
 }

@@ -33,7 +33,6 @@ private struct SettingsSheet: View {
     @State private var cached: HeardNotes?
     /// How many notes of the score differ from what the transcription wrote.
     @State private var edits = 0
-    @ScaledMetric(relativeTo: .footnote) private var closeSize: CGFloat = 13
 
     init(entry: LibraryEntry, regularWidth: Bool, onListenAgain: @escaping (TranscriptionSettings) -> Void) {
         self.entry = entry
@@ -118,20 +117,7 @@ private struct SettingsSheet: View {
         HStack {
             Text("Transcription").textStyle(.title).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
             Spacer()
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: closeSize, weight: .bold))
-                    .foregroundStyle(.ink)
-                    .frame(width: 36, height: 36)
-                    .background(.fog, in: .circle)
-                    .frame(width: Size.touchTarget, height: Size.touchTarget)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .padding(-4)
-            .accessibilityLabel("Close")
+            SheetCloseButton { dismiss() }
         }
         .padding(EdgeInsets(top: 14, leading: 20, bottom: 6, trailing: 16))
         .background(.snow)

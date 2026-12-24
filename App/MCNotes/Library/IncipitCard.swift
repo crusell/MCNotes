@@ -53,7 +53,8 @@ struct IncipitCard: View {
             }
         }
         .contentShape(shape)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityHint(entry.piece == nil ? "Writes the recording down" : "Opens the score")
     }
@@ -81,6 +82,16 @@ struct IncipitCard: View {
         var parts = [KeyName.major(piece.fifths), piece.time.name, "♩ \(Int(piece.bpm.rounded()))"]
         if !isSidebar { parts.append(piece.barCount == 1 ? "1 bar" : "\(piece.barCount) bars") }
         return parts.joined(separator: " · ")
+    }
+
+    /// The card for VoiceOver: "First Snow, G major, 4 4 time, 72 beats per minute, 8 bars, 27 seconds".
+    private var spoken: String {
+        let length = Duration.seconds(Int(entry.duration.rounded())).formatted(.units(width: .wide))
+        guard let piece = entry.piece else { return "\(entry.title), \(length), not written down yet" }
+        return [
+            entry.title, NoteWords.spoken(KeyName.major(piece.fifths)), NoteWords.spoken(piece.time),
+            "\(Int(piece.bpm.rounded())) beats per minute", piece.barCount == 1 ? "1 bar" : "\(piece.barCount) bars", length,
+        ].joined(separator: ", ")
     }
 }
 

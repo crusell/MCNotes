@@ -9,7 +9,7 @@ If the MIDI sounds right but the score looks wrong, the tempo setting is usually
 
 ## What the score assumes
 
-- 4/4 time, C major, accidentals written as sharps.
+- Command-line tool: 4/4 time, C major, accidentals written as sharps. The app finds the key and lets you set time, key and shortest note (see [transcription settings](ios-app.md#transcription-settings)).
 - Your first note is beat 1 of bar 1. Pickup bars are not understood.
 - Notes at middle C and above go to the upper staff, the rest to the lower.
 - One voice per staff: notes that start together form a chord, and a chord ends where the next one starts.

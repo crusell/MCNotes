@@ -36,25 +36,23 @@ struct LibraryView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { recordBar }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !library.entries.isEmpty {
+            // The sidebar has no bar of its own: Search and Help are in its title row.
+            if !isSidebar {
+                if !library.entries.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Search", systemImage: "magnifyingglass", action: toggleSearch).tint(.ink)
+                    }
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Search", systemImage: "magnifyingglass") {
-                        isSearching.toggle()
-                        searchFocused = isSearching
-                        if !isSearching { query = "" }
+                    Menu("More", systemImage: "ellipsis") {
+                        Button("Help", systemImage: "questionmark.circle") { showsHelp = true }
                     }
                     .tint(.ink)
                 }
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("More", systemImage: "ellipsis") {
-                    Button("Help", systemImage: "questionmark.circle") { showsHelp = true }
-                }
-                .tint(.ink)
             }
         }
-        .sheet(isPresented: $showsHelp) { HelpView() }
+        .sheet(isPresented: $showsHelp) { HelpView(regularWidth: isSidebar) }
         .fullScreenCover(isPresented: $isRecording) {
             RecordingView(
                 onFinish: { id in
@@ -73,7 +71,10 @@ struct LibraryView: View {
             library.entries.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) })
         // A List for its selection and swipe actions; the rows are drawn as the cards of the design.
         return List(selection: $selection) {
-            header.plainRow(EdgeInsets(top: 4, leading: Spacing.textMargin, bottom: isSidebar ? 14 : 18, trailing: Spacing.textMargin))
+            header.plainRow(
+                EdgeInsets(
+                    top: 4, leading: Spacing.textMargin, bottom: isSidebar ? 14 : 18,
+                    trailing: isSidebar ? Spacing.cardMargin : Spacing.textMargin))
             if isSearching {
                 searchField.plainRow(EdgeInsets(top: 0, leading: margin, bottom: Spacing.s16, trailing: margin))
             }
@@ -110,18 +111,40 @@ struct LibraryView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Recordings")
-                .textStyle(isSidebar ? .scoreTitle : .display)
-                // 30/40 in the sidebar: the Display line height on the Score title size.
-                .padding(.vertical, isSidebar ? 2 : 0)
-                .foregroundStyle(.ink)
-                .accessibilityAddTraits(.isHeader)
-            if !isSidebar, !library.entries.isEmpty {
-                Text(summary).textStyle(.footnote).monospacedDigit().foregroundStyle(.stone)
+        HStack(spacing: Spacing.s8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Recordings")
+                    .textStyle(isSidebar ? .scoreTitle : .display)
+                    // 30/40 in the sidebar: the Display line height on the Score title size.
+                    .padding(.vertical, isSidebar ? 2 : 0)
+                    .foregroundStyle(.ink)
+                    .accessibilityAddTraits(.isHeader)
+                if !isSidebar, !library.entries.isEmpty {
+                    Text(summary).textStyle(.footnote).monospacedDigit().foregroundStyle(.stone)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if isSidebar {
+                // The 40 pt glass buttons of the sidebar mockup, 44 pt to touch. Help is not in the
+                // mockup: it is here because the sidebar has no menu.
+                GlassEffectContainer(spacing: Spacing.s8) {
+                    HStack(spacing: Spacing.s8) {
+                        GlassButton(systemImage: "questionmark", label: "Help", diameter: 40) { showsHelp = true }
+                            .padding(-2)
+                        if !library.entries.isEmpty {
+                            GlassButton(systemImage: "magnifyingglass", label: "Search", diameter: 40, action: toggleSearch)
+                                .padding(-2)
+                        }
+                    }
+                }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func toggleSearch() {
+        isSearching.toggle()
+        searchFocused = isSearching
+        if !isSearching { query = "" }
     }
 
     /// "5 pieces · 11 minutes of piano"

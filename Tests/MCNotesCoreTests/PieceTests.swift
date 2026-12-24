@@ -95,6 +95,11 @@ final class PieceTests: XCTestCase {
         XCTAssertEqual(piece.notes.map(\.duration), [6, 2])
     }
 
+    func testUnitsPerSecond() {
+        XCTAssertEqual(Piece(title: "", bpm: 120).unitsPerSecond, 8)
+        XCTAssertEqual(Piece(title: "", bpm: 90).unitsPerSecond, 6)
+    }
+
     func testThreeFourBarCount() {
         let settings = TranscriptionSettings(time: TimeSignature(beats: 3, beatUnit: 4))
         let piece = Transcriber.piece(from: played([60, 62, 64, 65, 67, 69, 71]), settings: settings, title: "Waltz")

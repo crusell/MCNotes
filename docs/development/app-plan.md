@@ -138,7 +138,8 @@ struct LibraryEntry: Identifiable { let id: UUID; var title: String; var created
 
 @MainActor @Observable final class PlaybackEngine {      // one AVAudioEngine: recording player + sampler into a mixer
     var isPlaying: Bool; var positionUnits: Double; var balance: Double  /* 0 recording ... 1 score */; var rate: Double; var loop: Range<Int>?
-    func load(piece: Piece, recording: URL?); func play(); func pause(); func seek(toUnit: Double); func sound(pitch: Int)   // sound(): short preview note for the editor
+    func load(piece: Piece, recording: URL?, offset: TimeInterval = 0)   // offset: where the piece starts in the recording (Compare); the score and the editor pass none
+    func play(); func pause(); func seek(toUnit: Double); func stepBar(_ direction: Int, unitsPerBar: Int); func sound(pitch: Int)   // sound(): short preview note for the editor
     func stop()                                          // ends all sound and gives the audio session back
     var isReady: Bool; var failure: String?              // the piano samples load in the background; play() waits for them
 }
@@ -196,3 +197,12 @@ After each wave: integrate (build, tests), then code review plus simplify review
 4. The speed menu on the score's tempo pill is gone (not in the design): the pill shows the written tempo. Speed belongs to Compare.
 5. Design points to settle: Delete in menus and confirmation dialogs is the system's red, not Lingon (a system control; note the exception in `Design/README.md` or replace the dialog with a sheet). Apple Pencil squeeze stays left out (see Decisions).
 6. To check on a device: no system selection or press highlight behind the library cards (the list is a `List` for its swipe actions); the compact transport panel sits on the 34 pt safe area where the mockup has 24 pt from the screen edge; the score in the narrow detail column of an iPad in portrait (two bars per system under 560 pt); the editor with the library hidden; the 44 pt hit areas around the 36 pt segments and the 40 pt stepper.
+
+## Carried over from the wave 3 review
+
+1. Screens that take the whole width use `.hidesLibrary()` (`SplitColumns` in `MCNotesApp.swift` counts them and puts the library back when the last has gone). The editor sets the engine to balance 1, rate 1, no loop when it appears; Compare sets its own again on the way back and loads the piece again when it changes.
+2. Compare draws from `CompareContent`: the piece and what was heard sorted into bars, made once per change. A bar is drawn again only when the content or the sizes change. Add buttons exist for the bars in view only and stay inside them.
+3. Help is not in the design. It stays: in compact width in the library's More menu, in the sidebar as a second 40 pt glass button in the title row (the sidebar has no toolbar items of its own). Add it to `Design/README.md`, or decide where else it goes.
+4. Design point to settle: the mockup draws Compare's loop and speed pills as Paper with a hairline, `Design/README.md` says glass. The code follows the README. A loop that is on has a Fjord ring; the content of both pills is Ink.
+5. Where the heard-notes cache is missing, Compare lines the recording up with the piece at 0 seconds, so the waveform and the sound are early by the silence before the first note.
+6. To check on a device: the order of `onAppear` and `onDisappear` on a pop (the code no longer depends on it); the Add capsule at the edges of the lanes and with large text; the sidebar's title row under the status bar; VoiceOver on the bars of Compare ("Bar 2, 9 notes written, 1 heard and not written").
