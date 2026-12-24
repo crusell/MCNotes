@@ -25,7 +25,7 @@ struct WelcomeView<Artwork: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 artwork
                     .fixedSize()
-                    .frame(maxWidth: .infinity, minHeight: 240, alignment: .leading)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 240, alignment: .leading)
                     .padding(.leading, Spacing.s20)
                     .clipped()
                     .overlay(alignment: .trailing) {

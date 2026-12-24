@@ -21,6 +21,7 @@ On by default. Two parts:
 
 1. Sound that is there all the time at a fixed pitch or level is removed before listening: mains hum, fans, hiss.
 2. High notes (C6 and up) that swell instead of being struck are dropped: whistles, bird calls.
+3. Very faint notes are dropped: what is "heard" in the room before you start playing and in silences.
 
 Without it, mains hum is written as a low G throughout and bird whistles as very high notes.
 

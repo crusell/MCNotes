@@ -61,10 +61,9 @@ final class PipelineTests: XCTestCase {
         let pitches: [UInt8] = [84, 91, 96, 103]
         try renderPiano(pitches.enumerated().map { PlayedNote(pitch: $1, start: 0.3 + Double($0) * 0.5, duration: 0.4) }, to: url)
         let samples = try AudioLoader.load(url)
-        let unfiltered = Set(try Transcriber.notes(samples: samples, filter: false).map(\.pitch))
+        // Without the filter the model also "hears" notes in the silence after the last one.
         let filtered = Set(try Transcriber.notes(samples: samples).map(\.pitch))
-        XCTAssertEqual(filtered, unfiltered)
-        XCTAssertTrue(filtered.isSuperset(of: pitches.map(Int.init)), "found \(filtered.sorted())")
+        XCTAssertEqual(filtered, Set(pitches.map(Int.init)))
     }
 
     func testFilterWorksThroughLongAudioInStretches() throws {

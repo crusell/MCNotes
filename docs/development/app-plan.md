@@ -4,7 +4,7 @@ Builds the designed app (see [Design/README.md](../../Design/README.md) and `Des
 
 ## Decisions
 
-- **Notation font** (changed 2026-12-24, overrides any mention of "Apple Symbols" in a task brief): Bravura, the SMuFL reference font (SIL OFL 1.1), is bundled at `App/MCNotes/Resources/Fonts/Bravura.otf` with `bravura_metadata.json` (glyph bounding boxes and anchors) and `OFL.txt`. All notation glyphs (clefs, noteheads, accidentals, rests, flags, time signature digits, dots, brace) are SMuFL code points drawn with this font at size = 4 staff spaces; stems, beams, ledger and staff lines, ties and barlines are paths with the thicknesses from the metadata `engravingDefaults`. The core layout stays font-free: it emits SMuFL code points and takes glyph metrics through a small `GlyphMetrics` value that the app fills from the metadata file (tests use a fixed table). The app registers the font at launch with `CTFontManagerRegisterFontsForURL`. Font name: "Bravura".
+- **Notation font** (changed 2026-12-24, overrides any mention of "Apple Symbols" in a task brief): Bravura, the SMuFL reference font (SIL OFL 1.1), is bundled at `App/MCNotes/Resources/Fonts/Bravura.otf` with `bravura_metadata.json` (glyph bounding boxes and anchors) and `OFL.txt`. All notation glyphs (clefs, noteheads, accidentals, rests, flags, time signature digits, dots, brace) are SMuFL code points drawn with this font at size = 4 staff spaces; stems, beams, ledger and staff lines, ties and barlines are paths with the thicknesses from the metadata `engravingDefaults`. The core layout stays font-free: it emits SMuFL code points and takes glyph metrics through a small `GlyphMetrics` value that the app fills from the metadata file (tests use a fixed table). The app does not register the font: `ScoreRenderer` reads the file from the bundle and hands out the font by size (`ScoreRenderer.font(size:)`).
 - **Piano sound** (changed 2026-12-24): a real grand piano. Samples from the Salamander Grand Piano (Yamaha C5, by Alexander Holm, CC BY 3.0) are bundled in `App/MCNotes/Resources/Piano/` as one audio file per key, 88 files A0 to C8, named with the note at the end (`piano-C4.m4a`, `piano-D#4.m4a`, ...; 14 MB, with `CREDITS.txt`). `PlaybackEngine` loads all 88 with `AVAudioUnitSampler.loadAudioFiles(at:)`, which maps each file to the single key in its name (verified on macOS: every key sounds at the right pitch; a key without a file is silent). One velocity layer. Output is quiet (peak about 0.05 at velocity 90), so raise `sampler.overallGain`. The Help screen and README carry the credit line required by the licence, and the font licence.
 - **Light mode only**, as in the design. Force `.preferredColorScheme(.light)`.
 - **iOS 26** is the minimum (set in `App/project.yml`, wave 0 stream B). Glass = the system `glassEffect`, no fallbacks and no availability checks. Use current SwiftUI API freely. iPhone and iPad are both first-class: every screen must work in compact and regular width.
@@ -108,7 +108,7 @@ public struct ScoreLayout {
     public let size: CGSize
     public func position(ofUnit unit: Double) -> (system: Int, x: Double)?       // for the playback cursor
     public func frame(of note: PieceNote.ID) -> (system: Int, rect: CGRect)?     // for selection
-    public func hit(_ point: CGPoint, inSystem: Int) -> ScoreHit?                // nearest notehead, or staff position (unit, pitch)
+    public func hit(_ point: CGPoint, inSystem: Int, reach: Double = 2) -> ScoreHit?   // nearest notehead within `reach` staff spaces, or staff position (unit, pitch)
     public func notes(inSystem: Int) -> [PieceNote]                              // for VoiceOver; also `fifths`, `time`, and `id` (new for every layout)
 }
 public enum ScoreItem { case line(...), glyph(String, at: CGPoint, size: Double, note: PieceNote.ID?), notehead(...), path(...), text(...) }
@@ -124,7 +124,7 @@ The layout must handle: both clefs, key and time signature, rests of every lengt
     func entry(_ id: UUID) -> LibraryEntry?
     func newRecordingURL() -> (id: UUID, url: URL)
     func add(recording id: UUID, duration: Double)
-    func save(_ piece: Piece, settings: TranscriptionSettings? = nil, for id: UUID)   // also writes; settings = what the piece was written with
+    func save(_ piece: Piece, settings: TranscriptionSettings? = nil, for id: UUID)   // also writes; settings = what the piece was written with; the title stays the entry's (only `rename` changes it)
     func saveSettings(_ settings: TranscriptionSettings, for id: UUID)
     func saveTranscription(_:filter:for:) async          // cache, written off the main actor: heard.json (notes) + activations.plist
     func heardNotes(for id: UUID) async -> HeardNotes?   // filter, notes, duration
@@ -187,3 +187,12 @@ After each wave: integrate (build, tests), then code review plus simplify review
 4. Not in the core, so left out of section 07: a 32nd as shortest note (the grid ends at the sixteenth, see Decisions) and the "Detected 71.6" line under Tempo (there is no tempo detection).
 5. Design points to settle: on screen 03 the waveform shows the whole take (0:00 to the end) and is all Fjord once the bars are being written, where the mockup shows a four-bar window around the bar being written; on screen 02 the verdicts "Quiet" and "Loud", the menu of metres on the 4/4 pill and the "Discard this recording?" question are not in the mockup.
 6. To check on a device: staff lines and stems use the Bravura thicknesses (0.13 and 0.12 staff spaces) where the mockup draws 0.1 and 0.12; the 22 pt minus and plus of the stepper; the custom segmented control against the mockup; whether the start haptic (150 ms before the microphone opens) stays out of the take.
+
+## Carried over from the wave 2 review
+
+1. Wave 3, Compare: `ScoreView` pushes an `EmptyView` for `.compare`, and the three Compare controls (regular toolbar, compact More menu, transport pill) are disabled. Put `CompareView(entryID:)` there and enable them (search for "WAVE 3"). Compare sets `engine.balance`, `engine.rate` and `engine.loop` when it appears; the score sets them back (1, 1, nil) when it appears. Until then the recording cannot be heard in the app.
+2. Wave 3, Compare in regular width: hide the library beside it as the editor does (`\.splitColumns` in the environment: set `.detailOnly` on appear, put the old value back on disappear).
+3. Wave 3, Help: `HelpView` is still the old list with the old app's copy, and it is the only item of the library's More menu. Rewrite and restyle it (it must carry the piano and font credits), then settle the library toolbar against the mockups: no buttons in the empty state, and in the sidebar one Search button in the title row.
+4. The speed menu on the score's tempo pill is gone (not in the design): the pill shows the written tempo. Speed belongs to Compare.
+5. Design points to settle: Delete in menus and confirmation dialogs is the system's red, not Lingon (a system control; note the exception in `Design/README.md` or replace the dialog with a sheet). Apple Pencil squeeze stays left out (see Decisions).
+6. To check on a device: no system selection or press highlight behind the library cards (the list is a `List` for its swipe actions); the compact transport panel sits on the 34 pt safe area where the mockup has 24 pt from the screen edge; the score in the narrow detail column of an iPad in portrait (two bars per system under 560 pt); the editor with the library hidden; the 44 pt hit areas around the 36 pt segments and the 40 pt stepper.

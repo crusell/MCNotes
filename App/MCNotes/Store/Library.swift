@@ -87,12 +87,13 @@ final class Library {
         writeMeta(entry)
     }
 
-    /// Stores the piece, also on disk. The entry takes the piece's title, and the settings
-    /// the piece was written with when they are given.
+    /// Stores the piece, also on disk, and the settings the piece was written with when they are given.
+    /// The title is the entry's: the piece takes it, so a rename made while the piece was being
+    /// written or edited stays. Only `rename` changes the title.
     func save(_ piece: Piece, settings: TranscriptionSettings? = nil, for id: UUID) {
         update(id) {
             $0.piece = piece
-            $0.title = piece.title
+            $0.piece?.title = $0.title
             if let settings { $0.settings = settings }
         }
     }

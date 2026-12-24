@@ -31,12 +31,21 @@ struct ScoreMarks: Equatable {
 /// Every context must have its origin at the top left with y downwards, as UIKit's renderers and
 /// SwiftUI's `Canvas` give.
 enum ScoreRenderer {
-    /// Bravura, read from the bundle. Used directly, so it works whether or not the font is registered.
+    /// Bravura, read from the bundle and used directly: the font is not registered with the system.
     private static let bravura: CGFont? = Bundle.main.url(forResource: "Bravura", withExtension: "otf")
         .flatMap { CGDataProvider(url: $0 as CFURL) }
         .flatMap(CGFont.init)
     /// Bravura by size. Drawing happens at every tick of the cursor.
     private static let fonts = NSCache<NSNumber, CTFont>()
+
+    /// Bravura at a size (four staff spaces). Nil if the font is missing from the app.
+    static func font(size: Double) -> CTFont? {
+        if let font = fonts.object(forKey: size as NSNumber) { return font }
+        guard let bravura else { return nil }
+        let font = CTFontCreateWithGraphicsFont(bravura, size, nil, nil)
+        fonts.setObject(font, forKey: size as NSNumber)
+        return font
+    }
     private static let ink = UIColor(Color.ink).cgColor
     private static let fjord = UIColor(Color.fjord).cgColor
     private static let stone = UIColor(red: 0x8B / 255, green: 0x94 / 255, blue: 0x9B / 255, alpha: 1).cgColor
@@ -78,9 +87,7 @@ enum ScoreRenderer {
             context.restoreGState()
         }
         func glyph(_ string: String, at point: CGPoint, size: Double, color: CGColor) {
-            guard let bravura else { return }
-            let font = fonts.object(forKey: size as NSNumber) ?? CTFontCreateWithGraphicsFont(bravura, size, nil, nil)
-            fonts.setObject(font, forKey: size as NSNumber)
+            guard let font = font(size: size) else { return }
             let characters = Array(string.utf16)
             var glyphs = [CGGlyph](repeating: 0, count: characters.count)
             guard CTFontGetGlyphsForCharacters(font, characters, &glyphs, characters.count) else { return }
@@ -197,7 +204,7 @@ enum ScoreRenderer {
             let line = CTLineCreateWithAttributedString(NSAttributedString(
                 string: Piece.pitchName(note.pitch, fifths: layout.fifths, spelling: note.spelling),
                 attributes: [
-                    NSAttributedString.Key(kCTFontAttributeName as String): UIFont.systemFont(ofSize: 13, weight: .semibold),
+                    NSAttributedString.Key(kCTFontAttributeName as String): UIFont.monospacedDigitSystemFont(ofSize: 13, weight: .semibold),
                     NSAttributedString.Key(kCTForegroundColorAttributeName as String): UIColor.white.cgColor,
                 ]))
             let width = CTLineGetTypographicBounds(line, nil, nil, nil)

@@ -181,16 +181,30 @@ public struct Piece: Codable, Equatable, Sendable {
             bpm: bpm)
     }
 
+    /// How a pitch is written: its letter (0 = C ... 6 = B), its sign (1 sharp, -1 flat, 0 none) and
+    /// its octave. The line or space it sits on is that of `pitch - alter`.
+    public static func spelling(_ pitch: Int, fifths: Int, spelling: Int?) -> (letter: Int, alter: Int, octave: Int) {
+        MusicXML.spell(pitch, fifths: fifths, spelling: spelling)
+    }
+
     /// The written name of a pitch, like "E5" or "F♯4".
     public static func pitchName(_ pitch: Int, fifths: Int, spelling: Int?) -> String {
         let name = MusicXML.spell(pitch, fifths: fifths, spelling: spelling)
         return MusicXML.letters[name.letter] + (name.alter > 0 ? "♯" : name.alter < 0 ? "♭" : "") + String(name.octave)
     }
 
+    /// Whether a pitch belongs to the scale of the key signature.
+    public static func isInKey(_ pitch: Int, fifths: Int) -> Bool {
+        let pitchClass = (pitch % 12 + 12) % 12
+        return (0..<7).contains { (MusicXML.naturals[$0] + MusicXML.keyAlter($0, fifths: fifths) + 12) % 12 == pitchClass }
+    }
+
     /// The major key (as sharps or flats, -6...6) whose profile fits the notes best, weighted by note length.
+    /// Notes outside a key's scale count against it, so the key chosen needs few accidentals.
     public static func detectKey(_ notes: [PieceNote]) -> Int {
-        // Krumhansl-Kessler major key profile, from the tonic upwards.
-        let profile = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88]
+        // Krumhansl-Kessler major key profile, from the tonic upwards; the five notes outside the scale
+        // cost as much as the tonic gains.
+        let profile = [6.35, -6.35, 3.48, -6.35, 4.38, 4.09, -6.35, 5.19, -6.35, 3.66, -6.35, 2.88]
         var weight = [Double](repeating: 0, count: 12)
         for note in notes { weight[(note.pitch % 12 + 12) % 12] += Double(note.duration) }
 

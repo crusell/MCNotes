@@ -36,17 +36,29 @@ public enum Transcriber {
         let activations = try BasicPitch.run(samples: audio) { progress(listenStart + (0.95 - listenStart) * $0, .listening) }
         progress(0.95, .writing)
         let notes = NoteDecoder.decode(activations)
-        let kept = filter ? try NoiseFilter.removeUnstruckNotes(notes, samples: audio) : notes
+        let kept = filter ? NoiseFilter.removeFaintNotes(try NoiseFilter.removeUnstruckNotes(notes, samples: audio), samples: audio) : notes
         try Task.checkCancellation()
         progress(1, .writing)
         return (kept, activations)
     }
 
-    /// Quantizes notes at the settings' tempo and grid, assigns hands by the split pitch,
-    /// and detects the key when the settings do not name one.
+    /// Quantizes notes at the settings' tempo and grid, assigns hands by the split pitch, lets notes last
+    /// until the next one in their hand, and detects the key when the settings do not name one.
     public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece {
-        let pieceNotes = Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote).map {
+        var pieceNotes = Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote).map {
             PieceNote(pitch: $0.pitch, start: $0.start, duration: $0.duration, hand: $0.pitch >= settings.splitPitch ? .right : .left)
+        }
+        // A key is usually released a little before the next one goes down. Write that as a note that
+        // lasts until the next one in the same hand, when the silence is at most an eighth and no longer
+        // than the note itself. Longer silences stay rests, so staccato stays short.
+        for hand in [Hand.left, .right] {
+            let starts = Set(pieceNotes.filter { $0.hand == hand }.map(\.start)).sorted()
+            for index in pieceNotes.indices where pieceNotes[index].hand == hand {
+                let note = pieceNotes[index]
+                guard let next = starts.first(where: { $0 > note.start }) else { continue }
+                let gap = next - (note.start + note.duration)
+                if gap > 0, gap <= min(note.duration, 2) { pieceNotes[index].duration = next - note.start }
+            }
         }
         return Piece(
             title: title, bpm: settings.bpm, time: settings.time,

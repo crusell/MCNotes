@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0493DECBDC12B2E4EEB0A513 /* piano-D4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9BBC9040FA631E48068B11EE /* piano-D4.m4a */; };
 		053259BDA0B11B05BB780FA8 /* piano-A3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8A715B9D1C9E7A80F71BE820 /* piano-A3.m4a */; };
+		09F71EC90B92F8E6E21CFD29 /* EntryActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4785F09CA65D4D716A70508E /* EntryActions.swift */; };
 		0E5244DBB8EEAB226D8159F2 /* piano-A7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E2C6F1FFC7E626847685D6AA /* piano-A7.m4a */; };
 		0ECD5AB53783E6E1FDF959DB /* piano-C4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B07EDF14080941E7E5504307 /* piano-C4.m4a */; };
 		0F5FFAE8DBF569B282712016 /* RecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9CFCDF3C871BC3199E3544E /* RecordingView.swift */; };
@@ -17,11 +18,15 @@
 		1593BC3C11F6304DE17961C5 /* Metrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0616BCF64360E47DB95B2008 /* Metrics.swift */; };
 		165189B10EF60B39F53953E4 /* ScoreSystemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A3FAC6D515DFB9F677CF09 /* ScoreSystemView.swift */; };
 		16D7CF0E69B44546871E8BED /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D630DDF8C04D4DD1548A8C9 /* WelcomeView.swift */; };
+		170BCC2BCCB57D94F84ACE25 /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4844DD022E3489F6F64331 /* ShareView.swift */; };
+		17469C0FB7638094187D3E6D /* TransportPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742817E21433CC490EB8AD45 /* TransportPanel.swift */; };
 		18DF17AA57F9A7A5A9BA0CD2 /* piano-E5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72857340B199EBE4AC456889 /* piano-E5.m4a */; };
 		1DE6666AF1F96B30C150E366 /* piano-E3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36EEE9CA8AAA816506841058 /* piano-E3.m4a */; };
 		1F46B2061C957A439864C0DA /* piano-A6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2EA4A1A11C1F4064E69784EC /* piano-A6.m4a */; };
 		20419AE956F0E59C8ADFFE55 /* MCNotesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 52A2E92D0300D13A0651F183 /* MCNotesCore */; };
 		21C9E56EC5E8A1DA051461FA /* piano-B4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6B3A69A443CFB2D673B3EF3D /* piano-B4.m4a */; };
+		24F087820C43CFD58BD890B6 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475ABD911B0206C4B6AA1A03 /* LibraryView.swift */; };
+		25022A7C8F7D16D39E39281C /* ScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658647957460B9E108531E4E /* ScoreView.swift */; };
 		2998BEABEAA426CF79946775 /* piano-D1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A432F55186DDD62EDC1C73EC /* piano-D1.m4a */; };
 		29E31CDE35D12F47B33C6198 /* piano-G#5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8772A1EA5F31E3DEB32969E4 /* piano-G#5.m4a */; };
 		2A36604E2775643038F23FD0 /* piano-G7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 031DBBFEC23EBE7A56630D96 /* piano-G7.m4a */; };
@@ -32,6 +37,7 @@
 		2F833C7153FD8340B0F1586B /* piano-B5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 03941D63B15F83E373BC5B26 /* piano-B5.m4a */; };
 		302E51AC5D74DAFF4F14698E /* piano-G#2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1033E7048DDA58509A09BDFC /* piano-G#2.m4a */; };
 		30958D9E08F72810180C7286 /* Buttons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF66309E76C3A00EFF100505 /* Buttons.swift */; };
+		30DBB8BCA2CB93833D1C8AD3 /* EditorScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101320CE5185F272B13A5252 /* EditorScore.swift */; };
 		31ECD7CF0CB48E6F00C75002 /* piano-G5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6694AA559AD023371DA85ECE /* piano-G5.m4a */; };
 		32839FBF87426F19A7D94276 /* piano-G4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6E82793B3021A0939705C6BB /* piano-G4.m4a */; };
 		357E43293CF5CC456437C85F /* piano-F#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0964D8B3990BADFB5C99DD8E /* piano-F#6.m4a */; };
@@ -39,7 +45,6 @@
 		42D3CCAADCBEFBA3EA22B2E8 /* piano-F#4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA620E777DB4A94A01DE7C02 /* piano-F#4.m4a */; };
 		48D35BE6A2F63F75A94330C7 /* piano-A2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 92100714D486ED3F40601C87 /* piano-A2.m4a */; };
 		48F59C21310463A32C0F32B9 /* piano-C#3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7675361E669CCECBAEC5B257 /* piano-C#3.m4a */; };
-		55291C3432A91D77AA5CCA14 /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9925ADB8F425C0CDC767500 /* Playback.swift */; };
 		5670ABD1E647F792C87356C1 /* piano-D#4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EEC72E95DE66CB4EC973118F /* piano-D#4.m4a */; };
 		5B3A1AC65FC6B16911AEE2EE /* piano-G6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9FAA0E1D47B6E5744EC15833 /* piano-G6.m4a */; };
 		5CD1E08D1092888B2F8EC7C1 /* piano-E2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 69E532FBC5BA03C7BAC3F662 /* piano-E2.m4a */; };
@@ -54,17 +59,16 @@
 		6DEE3BC51113F723E33BD07C /* piano-F2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7EA39A7B547F8620E9DA1619 /* piano-F2.m4a */; };
 		6E480B9FE21C73E77AF63FDF /* piano-A0.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D391E81A6A7D8DB5E62BEA99 /* piano-A0.m4a */; };
 		72AFD304E847B4236228EBB2 /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D615BD166A5BFB512EED67 /* Recorder.swift */; };
-		73EE066436D4D565D4F0768C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5C140441BB12F0E9192BBF /* ContentView.swift */; };
 		74904F66DC87811FB58EFE01 /* piano-C7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2A59478636D30F8BA374A333 /* piano-C7.m4a */; };
 		74B874050291CB2D8A6C245D /* piano-F#7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E35A2A78689D34878ACF1BDD /* piano-F#7.m4a */; };
 		777ED7B4164A584813D2CAC9 /* piano-D#1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BDF26A7247FBE8892E5FB136 /* piano-D#1.m4a */; };
-		7E2E17A4ABC140A2A67CE1D0 /* TakeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB71BD80EB15119453A07C15 /* TakeStore.swift */; };
 		7E3F203B5C5526A2A6D2BA4E /* piano-E7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 69287663823B5C2A40CF6FDD /* piano-E7.m4a */; };
 		82C744BD6B5977B1D4AD0CEB /* piano-E1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3B8C148EA54CDC6815CAE00C /* piano-E1.m4a */; };
 		831E2090A52CDF2AF049CD38 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2B43B19569E37180703EBA /* Library.swift */; };
 		852A5EEAFEC2155BEF6FAD5F /* PlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C76C6EC0DCAA59B6E0645F3 /* PlaybackEngine.swift */; };
 		853D0DC8148F930EDCF8C3C5 /* piano-C3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 19169D1943E4C9B526A2772E /* piano-C3.m4a */; };
 		8685D978FB56D1630991E1E4 /* AudioSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8668402C556DB0D429931A7 /* AudioSetup.swift */; };
+		888EF6787197F13AC276FE4A /* IncipitCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585298D2088B2B828BAA5299 /* IncipitCard.swift */; };
 		888F9BD77A359253870ACA6D /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 3160CF91B953A14F0EB0CD02 /* OFL.txt */; };
 		8AE7D05A7E14843CFC715DC8 /* piano-D#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4C4A550BC090DE0BE89CCB9D /* piano-D#6.m4a */; };
 		8C637C77BE32DB3E6FF4FF66 /* piano-C#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AD3FEC87B864B1AF97972AF6 /* piano-C#6.m4a */; };
@@ -75,8 +79,10 @@
 		923D37FD7E290A8CB1B2D3BE /* piano-G#1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 31F9A4FED4F17B15C76756BF /* piano-G#1.m4a */; };
 		9262477BE51A970240C112AB /* piano-G2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1461D097874233D19F8BE164 /* piano-G2.m4a */; };
 		928B43CDB3F59902E7939E7D /* piano-B7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DEA29399F530E721E1FFA47B /* piano-B7.m4a */; };
+		968DF3CB8D26E11152E71670 /* EditorPalettes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672BDE2D2F5EDA87F8DC642A /* EditorPalettes.swift */; };
 		9AE181E90239AB7E60095422 /* piano-D3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 95830E87756CFC32789749B5 /* piano-D3.m4a */; };
 		9BA7C2DEA6F0DD3D45B1DF54 /* Labels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7D8DAA5983BBF067BFF649 /* Labels.swift */; };
+		9CD559EC7AE783E1A52CE0E0 /* ScoreExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABBE093A2DCEB8AB00F5C11 /* ScoreExport.swift */; };
 		9DE1BF22A17A1CA0ED407A81 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0164668D5ECE8A34AE2A5B /* Colors.swift */; };
 		A11C9A6603E329D3C26C2E00 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41A0A1011A36BF0B706034AE /* Assets.xcassets */; };
 		A1D758C4968F66C3573A0E76 /* piano-A#2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8BBF48663D65B32399E3A04B /* piano-A#2.m4a */; };
@@ -89,6 +95,7 @@
 		A658971E9DF522AB712EF508 /* piano-D#5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A953774836757AAA924E6E10 /* piano-D#5.m4a */; };
 		AB85441144FCBDFF8462B9DD /* piano-B3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 261F97E4609F10AC4346B141 /* piano-B3.m4a */; };
 		AD643C6BCBC14ACBEF78321E /* piano-D2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CE3084F1B24EBF0A2F805754 /* piano-D2.m4a */; };
+		AF5363C6B61DC476BB5DD436 /* EditorKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7158390BB93CF89B56FD90E /* EditorKeyboard.swift */; };
 		AF7729422BDC6BE914C91C3B /* piano-D#3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 622ACEF01B7349CE4941302B /* piano-D#3.m4a */; };
 		B2F99112109F85E8EB26786B /* piano-C6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DCED4E15D76EC7DBDCC822EB /* piano-C6.m4a */; };
 		B676B59CCDE3C3B234F8DC42 /* piano-D6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FBEBB26763533823D69FC1AD /* piano-D6.m4a */; };
@@ -97,7 +104,6 @@
 		BBE26314638344CBF7C63C36 /* piano-F1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A4ABD485F341F6982EE8DFEF /* piano-F1.m4a */; };
 		BC0F590E96EF56F41D213642 /* piano-F4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 15E952F7084EA1B2444ECD1E /* piano-F4.m4a */; };
 		BE7F967454D2A93019394E12 /* piano-B1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F53BD630CD23604D869C8FB5 /* piano-B1.m4a */; };
-		C165E135E97EF73BB7C962F9 /* TakeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 553397FEC439217198D4337B /* TakeView.swift */; };
 		C31886FC3E02AE6339B1EB64 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218C2E12DFC2DBECA94C81DE /* Typography.swift */; };
 		C63CC4E1CE29AA154E8232B3 /* piano-B6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9FEE32CFA3D978B99E55C263 /* piano-B6.m4a */; };
 		C946BB5CFB5D676D62C61539 /* MicrophoneExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B585FF0F2062A86825A89E2 /* MicrophoneExplainerView.swift */; };
@@ -115,8 +121,10 @@
 		E213229DB9FC7EA7B57A10A0 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DCF904FD9F662A8333E000 /* HelpView.swift */; };
 		E4E51D4E7EF2D417989BCCD7 /* MCNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C748F1783C2E21C024BA116A /* MCNotesApp.swift */; };
 		E5595EF08E04F8B75C64008D /* ScoreRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C9979AA6F96CA1A5F483B3 /* ScoreRenderer.swift */; };
+		E6128299DF28EAA4C2233292 /* ScoreEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B065E825C958863F7DB66B6 /* ScoreEditorView.swift */; };
 		ED0713FD9F93819F6A7A2E3F /* MetronomeClick.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D1409607C73B15A35BD9D8 /* MetronomeClick.swift */; };
 		EE23754291FE81EE08DA9D15 /* piano-C1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2B82A7E14998D27F4ACC123A /* piano-C1.m4a */; };
+		F1345746FE8DD2DA67EEE120 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917334C5876975D7FAA89145 /* EditorModel.swift */; };
 		F144FB3976C3CC78663C258D /* piano-D7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9B17A833A3021460BFFA11C /* piano-D7.m4a */; };
 		F4DCCB887FF98D21597B47D1 /* piano-B2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA266C5094AEBD213CFEC1F5 /* piano-B2.m4a */; };
 		F55713F752A2469643CB05B1 /* Bravura.otf in Resources */ = {isa = PBXBuildFile; fileRef = 77375B7C1A3651F9BDB4FDD0 /* Bravura.otf */; };
@@ -138,6 +146,7 @@
 		0B7D8DAA5983BBF067BFF649 /* Labels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Labels.swift; sourceTree = "<group>"; };
 		0CBD20378D5D2387E86D95AF /* piano-G#4.m4a */ = {isa = PBXFileReference; path = "piano-G#4.m4a"; sourceTree = "<group>"; };
 		0EA04FCF2F76C8B40FD09403 /* piano-G#3.m4a */ = {isa = PBXFileReference; path = "piano-G#3.m4a"; sourceTree = "<group>"; };
+		101320CE5185F272B13A5252 /* EditorScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScore.swift; sourceTree = "<group>"; };
 		1033E7048DDA58509A09BDFC /* piano-G#2.m4a */ = {isa = PBXFileReference; path = "piano-G#2.m4a"; sourceTree = "<group>"; };
 		132A80F6EBF2691F9FE4AC63 /* CREDITS.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CREDITS.txt; sourceTree = "<group>"; };
 		1461D097874233D19F8BE164 /* piano-G2.m4a */ = {isa = PBXFileReference; path = "piano-G2.m4a"; sourceTree = "<group>"; };
@@ -160,37 +169,44 @@
 		31F9A4FED4F17B15C76756BF /* piano-G#1.m4a */ = {isa = PBXFileReference; path = "piano-G#1.m4a"; sourceTree = "<group>"; };
 		32BEB991B347F266108A2AD4 /* piano-A4.m4a */ = {isa = PBXFileReference; path = "piano-A4.m4a"; sourceTree = "<group>"; };
 		36EEE9CA8AAA816506841058 /* piano-E3.m4a */ = {isa = PBXFileReference; path = "piano-E3.m4a"; sourceTree = "<group>"; };
+		3B065E825C958863F7DB66B6 /* ScoreEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreEditorView.swift; sourceTree = "<group>"; };
 		3B8C148EA54CDC6815CAE00C /* piano-E1.m4a */ = {isa = PBXFileReference; path = "piano-E1.m4a"; sourceTree = "<group>"; };
 		414F62643A795E41925AE857 /* piano-A#3.m4a */ = {isa = PBXFileReference; path = "piano-A#3.m4a"; sourceTree = "<group>"; };
 		41A0A1011A36BF0B706034AE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		475ABD911B0206C4B6AA1A03 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		4785F09CA65D4D716A70508E /* EntryActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryActions.swift; sourceTree = "<group>"; };
 		49DCF904FD9F662A8333E000 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		4C4A550BC090DE0BE89CCB9D /* piano-D#6.m4a */ = {isa = PBXFileReference; path = "piano-D#6.m4a"; sourceTree = "<group>"; };
-		553397FEC439217198D4337B /* TakeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeView.swift; sourceTree = "<group>"; };
+		585298D2088B2B828BAA5299 /* IncipitCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncipitCard.swift; sourceTree = "<group>"; };
 		59EB75857230A3C5B4D7AF32 /* piano-B0.m4a */ = {isa = PBXFileReference; path = "piano-B0.m4a"; sourceTree = "<group>"; };
 		5ED295A10EC8939A7DCFD9BD /* piano-C8.m4a */ = {isa = PBXFileReference; path = "piano-C8.m4a"; sourceTree = "<group>"; };
 		5EDEBAB365F4FB4676A70284 /* piano-A#7.m4a */ = {isa = PBXFileReference; path = "piano-A#7.m4a"; sourceTree = "<group>"; };
 		622ACEF01B7349CE4941302B /* piano-D#3.m4a */ = {isa = PBXFileReference; path = "piano-D#3.m4a"; sourceTree = "<group>"; };
 		6244274AB1E112F07615C582 /* piano-F7.m4a */ = {isa = PBXFileReference; path = "piano-F7.m4a"; sourceTree = "<group>"; };
 		64534977F14B0A2A0B14D146 /* piano-C#2.m4a */ = {isa = PBXFileReference; path = "piano-C#2.m4a"; sourceTree = "<group>"; };
+		658647957460B9E108531E4E /* ScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreView.swift; sourceTree = "<group>"; };
 		6694AA559AD023371DA85ECE /* piano-G5.m4a */ = {isa = PBXFileReference; path = "piano-G5.m4a"; sourceTree = "<group>"; };
+		672BDE2D2F5EDA87F8DC642A /* EditorPalettes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPalettes.swift; sourceTree = "<group>"; };
 		69287663823B5C2A40CF6FDD /* piano-E7.m4a */ = {isa = PBXFileReference; path = "piano-E7.m4a"; sourceTree = "<group>"; };
 		69E532FBC5BA03C7BAC3F662 /* piano-E2.m4a */ = {isa = PBXFileReference; path = "piano-E2.m4a"; sourceTree = "<group>"; };
 		6B3A69A443CFB2D673B3EF3D /* piano-B4.m4a */ = {isa = PBXFileReference; path = "piano-B4.m4a"; sourceTree = "<group>"; };
 		6E82793B3021A0939705C6BB /* piano-G4.m4a */ = {isa = PBXFileReference; path = "piano-G4.m4a"; sourceTree = "<group>"; };
 		71674397DD14628B38E09E27 /* piano-F6.m4a */ = {isa = PBXFileReference; path = "piano-F6.m4a"; sourceTree = "<group>"; };
 		72857340B199EBE4AC456889 /* piano-E5.m4a */ = {isa = PBXFileReference; path = "piano-E5.m4a"; sourceTree = "<group>"; };
+		742817E21433CC490EB8AD45 /* TransportPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportPanel.swift; sourceTree = "<group>"; };
 		7675361E669CCECBAEC5B257 /* piano-C#3.m4a */ = {isa = PBXFileReference; path = "piano-C#3.m4a"; sourceTree = "<group>"; };
 		77375B7C1A3651F9BDB4FDD0 /* Bravura.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Bravura.otf; sourceTree = "<group>"; };
-		7D5C140441BB12F0E9192BBF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		7EA39A7B547F8620E9DA1619 /* piano-F2.m4a */ = {isa = PBXFileReference; path = "piano-F2.m4a"; sourceTree = "<group>"; };
 		8772A1EA5F31E3DEB32969E4 /* piano-G#5.m4a */ = {isa = PBXFileReference; path = "piano-G#5.m4a"; sourceTree = "<group>"; };
 		88C9979AA6F96CA1A5F483B3 /* ScoreRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreRenderer.swift; sourceTree = "<group>"; };
 		88D615BD166A5BFB512EED67 /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
 		8A715B9D1C9E7A80F71BE820 /* piano-A3.m4a */ = {isa = PBXFileReference; path = "piano-A3.m4a"; sourceTree = "<group>"; };
+		8ABBE093A2DCEB8AB00F5C11 /* ScoreExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreExport.swift; sourceTree = "<group>"; };
 		8B216C8ADF77EE39BF3B8E3D /* MCNotes.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MCNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BBF48663D65B32399E3A04B /* piano-A#2.m4a */ = {isa = PBXFileReference; path = "piano-A#2.m4a"; sourceTree = "<group>"; };
 		8CB50FBE08A30D31207707AF /* piano-F#3.m4a */ = {isa = PBXFileReference; path = "piano-F#3.m4a"; sourceTree = "<group>"; };
 		8E29F6345014938ED5F20089 /* piano-C#7.m4a */ = {isa = PBXFileReference; path = "piano-C#7.m4a"; sourceTree = "<group>"; };
+		917334C5876975D7FAA89145 /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
 		92100714D486ED3F40601C87 /* piano-A2.m4a */ = {isa = PBXFileReference; path = "piano-A2.m4a"; sourceTree = "<group>"; };
 		92F60665C6EE304C17B0FE8B /* piano-D#7.m4a */ = {isa = PBXFileReference; path = "piano-D#7.m4a"; sourceTree = "<group>"; };
 		931B18215CC49C4D57D43AAD /* piano-E4.m4a */ = {isa = PBXFileReference; path = "piano-E4.m4a"; sourceTree = "<group>"; };
@@ -205,8 +221,10 @@
 		A432F55186DDD62EDC1C73EC /* piano-D1.m4a */ = {isa = PBXFileReference; path = "piano-D1.m4a"; sourceTree = "<group>"; };
 		A4ABD485F341F6982EE8DFEF /* piano-F1.m4a */ = {isa = PBXFileReference; path = "piano-F1.m4a"; sourceTree = "<group>"; };
 		A53ACD6D5E8F733EE8E71319 /* piano-A5.m4a */ = {isa = PBXFileReference; path = "piano-A5.m4a"; sourceTree = "<group>"; };
+		A7158390BB93CF89B56FD90E /* EditorKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorKeyboard.swift; sourceTree = "<group>"; };
 		A8668402C556DB0D429931A7 /* AudioSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSetup.swift; sourceTree = "<group>"; };
 		A953774836757AAA924E6E10 /* piano-D#5.m4a */ = {isa = PBXFileReference; path = "piano-D#5.m4a"; sourceTree = "<group>"; };
+		AB4844DD022E3489F6F64331 /* ShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareView.swift; sourceTree = "<group>"; };
 		AB8678486B75F51619FC076D /* piano-D#2.m4a */ = {isa = PBXFileReference; path = "piano-D#2.m4a"; sourceTree = "<group>"; };
 		AD3FEC87B864B1AF97972AF6 /* piano-C#6.m4a */ = {isa = PBXFileReference; path = "piano-C#6.m4a"; sourceTree = "<group>"; };
 		B051C67A9BC6E51D7A2BE605 /* piano-D5.m4a */ = {isa = PBXFileReference; path = "piano-D5.m4a"; sourceTree = "<group>"; };
@@ -219,7 +237,6 @@
 		C4A0957572850DE650833F8B /* piano-F#1.m4a */ = {isa = PBXFileReference; path = "piano-F#1.m4a"; sourceTree = "<group>"; };
 		C748F1783C2E21C024BA116A /* MCNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCNotesApp.swift; sourceTree = "<group>"; };
 		CA266C5094AEBD213CFEC1F5 /* piano-B2.m4a */ = {isa = PBXFileReference; path = "piano-B2.m4a"; sourceTree = "<group>"; };
-		CB71BD80EB15119453A07C15 /* TakeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeStore.swift; sourceTree = "<group>"; };
 		CE3084F1B24EBF0A2F805754 /* piano-D2.m4a */ = {isa = PBXFileReference; path = "piano-D2.m4a"; sourceTree = "<group>"; };
 		CF2B43B19569E37180703EBA /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		D1A3FAC6D515DFB9F677CF09 /* ScoreSystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreSystemView.swift; sourceTree = "<group>"; };
@@ -244,7 +261,6 @@
 		EFF2D8D999F72DEC28448E74 /* piano-A#0.m4a */ = {isa = PBXFileReference; path = "piano-A#0.m4a"; sourceTree = "<group>"; };
 		F53BD630CD23604D869C8FB5 /* piano-B1.m4a */ = {isa = PBXFileReference; path = "piano-B1.m4a"; sourceTree = "<group>"; };
 		F8BDA0D47FA86E0DD4113AD9 /* SettingsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsControls.swift; sourceTree = "<group>"; };
-		F9925ADB8F425C0CDC767500 /* Playback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playback.swift; sourceTree = "<group>"; };
 		FA620E777DB4A94A01DE7C02 /* piano-F#4.m4a */ = {isa = PBXFileReference; path = "piano-F#4.m4a"; sourceTree = "<group>"; };
 		FB8E77F727E169ECF9B7519A /* piano-C#4.m4a */ = {isa = PBXFileReference; path = "piano-C#4.m4a"; sourceTree = "<group>"; };
 		FBEBB26763533823D69FC1AD /* piano-D6.m4a */ = {isa = PBXFileReference; path = "piano-D6.m4a"; sourceTree = "<group>"; };
@@ -376,16 +392,15 @@
 			isa = PBXGroup;
 			children = (
 				41A0A1011A36BF0B706034AE /* Assets.xcassets */,
-				7D5C140441BB12F0E9192BBF /* ContentView.swift */,
 				49DCF904FD9F662A8333E000 /* HelpView.swift */,
 				C748F1783C2E21C024BA116A /* MCNotesApp.swift */,
-				F9925ADB8F425C0CDC767500 /* Playback.swift */,
-				CB71BD80EB15119453A07C15 /* TakeStore.swift */,
-				553397FEC439217198D4337B /* TakeView.swift */,
+				5F6487DD26253F4273233DB1 /* Editor */,
+				8D5E93874DF42F6063AFD838 /* Library */,
 				D74E73749FE7F2914CD57FDB /* Onboarding */,
 				AF45398DDDC944FF6403A0C4 /* Recording */,
 				76DDA17F1751BD677EEF312C /* Resources */,
 				4DC873BAF3FB6C96FFF448CD /* Score */,
+				9281DAEA09FFB688F8A8AD81 /* ScoreScreen */,
 				B48768F0C52DAD631653F90B /* Settings */,
 				DF510D643B4C71FB656C2A68 /* Store */,
 				2E9A1882CA0768759FD6E47F /* Theme */,
@@ -410,6 +425,18 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		5F6487DD26253F4273233DB1 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				A7158390BB93CF89B56FD90E /* EditorKeyboard.swift */,
+				917334C5876975D7FAA89145 /* EditorModel.swift */,
+				672BDE2D2F5EDA87F8DC642A /* EditorPalettes.swift */,
+				101320CE5185F272B13A5252 /* EditorScore.swift */,
+				3B065E825C958863F7DB66B6 /* ScoreEditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
 		76DDA17F1751BD677EEF312C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -417,6 +444,27 @@
 				019FC3F52791F09DB9DD1B63 /* Piano */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		8D5E93874DF42F6063AFD838 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				4785F09CA65D4D716A70508E /* EntryActions.swift */,
+				585298D2088B2B828BAA5299 /* IncipitCard.swift */,
+				475ABD911B0206C4B6AA1A03 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		9281DAEA09FFB688F8A8AD81 /* ScoreScreen */ = {
+			isa = PBXGroup;
+			children = (
+				8ABBE093A2DCEB8AB00F5C11 /* ScoreExport.swift */,
+				658647957460B9E108531E4E /* ScoreView.swift */,
+				AB4844DD022E3489F6F64331 /* ShareView.swift */,
+				742817E21433CC490EB8AD45 /* TransportPanel.swift */,
+			);
+			path = ScoreScreen;
 			sourceTree = "<group>";
 		};
 		AF45398DDDC944FF6403A0C4 /* Recording */ = {
@@ -652,25 +700,33 @@
 				8685D978FB56D1630991E1E4 /* AudioSetup.swift in Sources */,
 				30958D9E08F72810180C7286 /* Buttons.swift in Sources */,
 				9DE1BF22A17A1CA0ED407A81 /* Colors.swift in Sources */,
-				73EE066436D4D565D4F0768C /* ContentView.swift in Sources */,
+				AF5363C6B61DC476BB5DD436 /* EditorKeyboard.swift in Sources */,
+				F1345746FE8DD2DA67EEE120 /* EditorModel.swift in Sources */,
+				968DF3CB8D26E11152E71670 /* EditorPalettes.swift in Sources */,
+				30DBB8BCA2CB93833D1C8AD3 /* EditorScore.swift in Sources */,
+				09F71EC90B92F8E6E21CFD29 /* EntryActions.swift in Sources */,
 				E213229DB9FC7EA7B57A10A0 /* HelpView.swift in Sources */,
+				888EF6787197F13AC276FE4A /* IncipitCard.swift in Sources */,
 				9BA7C2DEA6F0DD3D45B1DF54 /* Labels.swift in Sources */,
 				831E2090A52CDF2AF049CD38 /* Library.swift in Sources */,
+				24F087820C43CFD58BD890B6 /* LibraryView.swift in Sources */,
 				E4E51D4E7EF2D417989BCCD7 /* MCNotesApp.swift in Sources */,
 				1593BC3C11F6304DE17961C5 /* Metrics.swift in Sources */,
 				ED0713FD9F93819F6A7A2E3F /* MetronomeClick.swift in Sources */,
 				C946BB5CFB5D676D62C61539 /* MicrophoneExplainerView.swift in Sources */,
-				55291C3432A91D77AA5CCA14 /* Playback.swift in Sources */,
 				852A5EEAFEC2155BEF6FAD5F /* PlaybackEngine.swift in Sources */,
 				72AFD304E847B4236228EBB2 /* Recorder.swift in Sources */,
 				0F5FFAE8DBF569B282712016 /* RecordingView.swift in Sources */,
+				E6128299DF28EAA4C2233292 /* ScoreEditorView.swift in Sources */,
+				9CD559EC7AE783E1A52CE0E0 /* ScoreExport.swift in Sources */,
 				E5595EF08E04F8B75C64008D /* ScoreRenderer.swift in Sources */,
 				165189B10EF60B39F53953E4 /* ScoreSystemView.swift in Sources */,
+				25022A7C8F7D16D39E39281C /* ScoreView.swift in Sources */,
 				E02ACA1217C2AC470CDE8094 /* SettingsControls.swift in Sources */,
-				7E2E17A4ABC140A2A67CE1D0 /* TakeStore.swift in Sources */,
-				C165E135E97EF73BB7C962F9 /* TakeView.swift in Sources */,
+				170BCC2BCCB57D94F84ACE25 /* ShareView.swift in Sources */,
 				13C381297D0B5084A5022649 /* TranscribingView.swift in Sources */,
 				608898FE33B844D2911779CA /* TranscriptionSettingsView.swift in Sources */,
+				17469C0FB7638094187D3E6D /* TransportPanel.swift in Sources */,
 				C31886FC3E02AE6339B1EB64 /* Typography.swift in Sources */,
 				CE7B6D9F5BCAAD5DF7EADC1C /* WaveformView.swift in Sources */,
 				16D7CF0E69B44546871E8BED /* WelcomeView.swift in Sources */,

@@ -87,12 +87,12 @@ final class PieceTests: XCTestCase {
     }
 
     func testShortestNoteSetsTheGrid() {
-        // A sixteenth late and a sixteenth long: both snap to eighths.
+        // A sixteenth late and a sixteenth long: both snap to eighths. The first lasts until the second.
         let note = Note(start: 0, end: 0.5, pitch: 60, amplitude: 0.8)
         let late = Note(start: 0.63, end: 0.74, pitch: 62, amplitude: 0.8)
         let piece = Transcriber.piece(from: [note, late], settings: TranscriptionSettings(shortestNote: 2), title: "")
         XCTAssertEqual(piece.notes.map(\.start), [0, 6])
-        XCTAssertEqual(piece.notes.map(\.duration), [4, 2])
+        XCTAssertEqual(piece.notes.map(\.duration), [6, 2])
     }
 
     func testThreeFourBarCount() {
@@ -123,6 +123,17 @@ final class PieceTests: XCTestCase {
         XCTAssertEqual(Piece.pitchName(59, fifths: -7, spelling: nil), "C♭4")
         XCTAssertEqual(Piece.pitchName(65, fifths: 6, spelling: nil), "E♯4")
         XCTAssertEqual(Piece.pitchName(65, fifths: 6, spelling: 0), "F4")
+    }
+
+    func testSpellingAndKey() {
+        let sharp = Piece.spelling(66, fifths: 1, spelling: nil)
+        XCTAssertEqual([sharp.letter, sharp.alter, sharp.octave], [3, 1, 4], "F sharp 4")
+        let flat = Piece.spelling(70, fifths: 0, spelling: -1)
+        XCTAssertEqual([flat.letter, flat.alter, flat.octave], [6, -1, 4], "B flat 4")
+        // G major: F sharp is in the key, F is not.
+        XCTAssertTrue(Piece.isInKey(66, fifths: 1))
+        XCTAssertFalse(Piece.isInKey(65, fifths: 1))
+        XCTAssertEqual((60..<72).filter { Piece.isInKey($0, fifths: -2) }, [60, 62, 63, 65, 67, 69, 70], "B flat major")
     }
 
     func testMusicXMLWithTieOverBarline() throws {

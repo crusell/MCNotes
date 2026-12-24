@@ -140,4 +140,23 @@ public enum NoiseFilter {
             return loudest <= spectrum.frame(at: note.start + 0.1 - offset)
         }
     }
+
+    /// Drops notes the model "hears" in the background while nobody plays: the sound under such a note is
+    /// barely above the quietest moments of the take and far below the loud notes.
+    /// A note stays if it is at least 10 dB above the quiet level or within 20 dB of the loud notes.
+    public static func removeFaintNotes(_ notes: [Note], samples: [Float]) -> [Note] {
+        let rate = BasicPitch.sampleRate
+        func power(_ from: Int, _ to: Int) -> Float {
+            let range = max(0, from)..<min(samples.count, to)
+            guard !range.isEmpty else { return 0 }
+            return range.reduce(Float(0)) { $0 + samples[$1] * samples[$1] } / Float(range.count)
+        }
+        let frame = Int(0.05 * rate)
+        let frames = stride(from: 0, to: samples.count - frame, by: frame).map { power($0, $0 + frame) }.sorted()
+        let levels = notes.map { power(Int($0.start * rate), Int($0.end * rate)) }
+        guard !frames.isEmpty, !levels.isEmpty else { return notes }
+        let quiet = frames[frames.count / 20]
+        let loud = levels.sorted()[levels.count * 9 / 10]
+        return zip(notes, levels).filter { $1 > quiet * 10 || $1 > loud / 100 }.map(\.0)
+    }
 }

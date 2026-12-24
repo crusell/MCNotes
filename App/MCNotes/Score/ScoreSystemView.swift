@@ -25,9 +25,10 @@ struct ScoreSystemView: View {
         self.layout = layout
         self.system = system
         // A cursor on another system is none here: this system is not drawn again while it moves there.
+        // The same for notes that sound on other systems.
         let cursor = cursorUnit.flatMap { layout.position(ofUnit: $0)?.system == system ? $0 : nil }
         marks = ScoreMarks(
-            cursorUnit: cursor, selection: selection, sounding: sounding,
+            cursorUnit: cursor, selection: selection, sounding: sounding.filter { layout.frame(of: $0)?.system == system },
             ghost: ghost.map { ScoreMarks.Ghost(pitch: $0.pitch, unit: $0.unit) }, revealFraction: revealFraction)
     }
 
@@ -60,7 +61,7 @@ private struct SystemCanvas: View, Equatable {
         .accessibilityChildren {
             ForEach(notes) { note in
                 Rectangle()
-                    .accessibilityLabel(Self.label(note, fifths: layout.fifths, time: layout.time))
+                    .accessibilityLabel(NoteWords.spoken(note, fifths: layout.fifths, time: layout.time))
                     .accessibilityAddTraits(note.id == marks.selection ? .isSelected : [])
             }
         }
@@ -71,20 +72,48 @@ private struct SystemCanvas: View, Equatable {
         let bars = layout.systems[system].bars
         return bars.count == 1 ? "Bar \(bars.lowerBound + 1)" : "Bars \(bars.lowerBound + 1) to \(bars.upperBound)"
     }
+}
 
-    static func label(_ note: PieceNote, fifths: Int, time: TimeSignature) -> String {
-        let pitch = Piece.pitchName(note.pitch, fifths: fifths, spelling: note.spelling)
-            .replacingOccurrences(of: "♯", with: " sharp ").replacingOccurrences(of: "♭", with: " flat ")
+/// How a note is said in words: by VoiceOver on every score, and in the editor's inspector.
+enum NoteWords {
+    /// "quarter note"
+    static func value(_ duration: Int) -> String {
         let values = [
             16: "whole note", 12: "dotted half note", 8: "half note", 6: "dotted quarter note", 4: "quarter note",
             3: "dotted eighth note", 2: "eighth note", 1: "sixteenth note",
         ]
-        let value = values[note.duration]
-            ?? (note.duration % 4 == 0 ? "\(note.duration / 4) quarter notes long" : "\(note.duration) sixteenths long")
-        let unitsPerBar = time.unitsPerBar
-        let beat = Double(note.start % unitsPerBar) / (16 / Double(time.beatUnit)) + 1
-        return "\(pitch), \(value), bar \(note.start / unitsPerBar + 1), beat \(beat.formatted()), "
-            + (note.hand == .right ? "right hand" : "left hand")
+        return values[duration] ?? (duration % 4 == 0 ? "\(duration / 4) quarter notes long" : "\(duration) sixteenths long")
+    }
+
+    /// The bar a note starts in, counted from 1.
+    static func bar(_ note: PieceNote, time: TimeSignature) -> Int { note.start / time.unitsPerBar + 1 }
+
+    /// The beat a note starts on, counted from 1: "2", "2.5".
+    static func beat(_ note: PieceNote, time: TimeSignature) -> String {
+        (Double(note.start % time.unitsPerBar) / (16 / Double(time.beatUnit)) + 1).formatted()
+    }
+
+    /// "E5, quarter note, bar 2, beat 2, right hand"
+    static func spoken(_ note: PieceNote, fifths: Int, time: TimeSignature) -> String {
+        let pitch = Piece.pitchName(note.pitch, fifths: fifths, spelling: note.spelling)
+            .replacingOccurrences(of: "♯", with: " sharp ").replacingOccurrences(of: "♭", with: " flat ")
+        return "\(pitch), \(value(note.duration)), bar \(bar(note, time: time)), beat \(beat(note, time: time)), \(note.hand.rawValue) hand"
+    }
+}
+
+extension Sequence<PieceNote> {
+    /// The notes that sound at a playback position (in grid units).
+    func sounding(at position: Double) -> Set<PieceNote.ID> {
+        Set(lazy.filter { Double($0.start) <= position && position < Double($0.start + $0.duration) }.map(\.id))
+    }
+}
+
+extension TimeSignature {
+    /// Where the cursor is drawn for a playback position. Reduce Motion: it steps from beat to beat instead of gliding.
+    func cursorUnit(_ position: Double, reduceMotion: Bool) -> Double {
+        guard reduceMotion else { return position }
+        let beat = 16 / Double(beatUnit)
+        return (position / beat).rounded(.down) * beat
     }
 }
 

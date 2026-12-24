@@ -145,6 +145,12 @@ final class ScoreLayoutTests: XCTestCase {
         }
         XCTAssertNil(drawn.hit(.zero, inSystem: 9))
 
+        // A staff space and a half above a head: the note with the usual reach, the staff with a short one.
+        let head = drawn.frame(of: notes[0].id)!
+        let above = CGPoint(x: head.rect.midX, y: head.rect.midY - 1.5 * style.staffSpace)
+        XCTAssertEqual(drawn.hit(above, inSystem: head.system), .note(notes[0].id))
+        XCTAssertEqual(drawn.hit(above, inSystem: head.system, reach: 0.75), .staff(unit: 0, pitch: 65, hand: .right))
+
         // Away from the notes: the staff position. The top line of the treble staff is F5, of the bass staff A3.
         let empty = layout([], fifths: 1, barRange: 0..<2)
         let system = empty.systems[0]

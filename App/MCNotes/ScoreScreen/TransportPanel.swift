@@ -1,0 +1,210 @@
+import MCNotesCore
+import SwiftUI
+
+/// The transport of the score (design sections 04 and 10): a glass panel with the scrubber, the
+/// tempo pill, previous bar, play or pause, next bar and the Compare pill. In regular width it is
+/// one capsule row, and Compare is in the toolbar.
+struct TransportPanel: View {
+    let piece: Piece
+    let regular: Bool
+    let onCompare: () -> Void
+
+    @Environment(PlaybackEngine.self) private var engine
+    /// The scrubber paused the playback and starts it again when it is let go.
+    @State private var resumes = false
+
+    /// Grid units per second as written.
+    private var unitsPerSecond: Double { piece.bpm / 60 * 4 }
+    private var bar: Double { Double(piece.unitsPerBar) }
+
+    var body: some View {
+        Group {
+            if regular {
+                HStack(spacing: Spacing.s16) {
+                    playButton(size: 48)
+                    position
+                    tempoPill
+                }
+                .padding(.leading, Spacing.s12)
+                .padding(.trailing, 22)
+                .frame(height: 72)
+                .frame(maxWidth: 460)
+                .glassEffect(.regular, in: .capsule)
+                .padding(.bottom, 14)
+            } else {
+                VStack(spacing: 6) {
+                    position
+                    HStack(spacing: 0) {
+                        tempoPill
+                        Spacer(minLength: 0)
+                        // 16 pt between the icons: each has a 44 pt touch area around 22 pt.
+                        HStack(spacing: 5) {
+                            skipButton("backward.end.fill", label: "Previous bar") {
+                                // From the start of a bar to the bar before; from inside it to its start.
+                                engine.seek(toUnit: ((engine.positionUnits - 1) / bar).rounded(.down) * bar)
+                            }
+                            playButton(size: 52)
+                            skipButton("forward.end.fill", label: "Next bar") {
+                                engine.seek(toUnit: ((engine.positionUnits / bar).rounded(.down) + 1) * bar)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        Button(action: onCompare) {
+                            pill { Image(systemName: "waveform").font(.system(size: 15, weight: .semibold)) }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Compare with the recording")
+                        // WAVE 3: enable with CompareView.
+                        .disabled(true)
+                        .opacity(0.4)
+                    }
+                }
+                .padding(.top, Spacing.s16)
+                .padding(.horizontal, 18)
+                .frame(height: 112, alignment: .top)
+                .glassEffect(.regular, in: .rect(cornerRadius: 34, style: .continuous))
+                .padding(.horizontal, Spacing.s12)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, Spacing.s8)
+    }
+
+    /// Elapsed time, scrubber, length.
+    private var position: some View {
+        HStack(spacing: Spacing.s8) {
+            Text((engine.positionUnits / unitsPerSecond).clockText)
+                .textStyle(.footnote)
+                .fontWeight(.medium)
+                .foregroundStyle(.ink)
+            Scrubber(
+                fraction: engine.lengthUnits > 0 ? engine.positionUnits / engine.lengthUnits : 0,
+                value: "Bar \(Int(engine.positionUnits / bar) + 1) of \(piece.barCount)",
+                onSeek: { fraction in
+                    // Silent while the thumb moves: seeking a playing engine starts every source again.
+                    if engine.isPlaying {
+                        resumes = true
+                        engine.pause()
+                    }
+                    engine.seek(toUnit: fraction * engine.lengthUnits)
+                },
+                onRelease: {
+                    // At the very end there is nothing left to play; play() would start over.
+                    if resumes, engine.positionUnits < engine.lengthUnits - 0.01 { engine.play() }
+                    resumes = false
+                },
+                onStep: { engine.seek(toUnit: engine.positionUnits + Double($0) * bar) })
+            Text((engine.lengthUnits / unitsPerSecond).clockText).textStyle(.footnote).foregroundStyle(.stone)
+        }
+        .monospacedDigit()
+    }
+
+    /// The tempo as written.
+    private var tempoPill: some View {
+        pill {
+            Text("♩ \(Int(piece.bpm.rounded()))")
+                .textStyle(.footnote)
+                .fontWeight(.semibold)
+                .monospacedDigit()
+        }
+        .accessibilityElement()
+        .accessibilityLabel("Tempo")
+        .accessibilityValue("\(Int(piece.bpm.rounded())) beats per minute")
+    }
+
+    /// A 30 pt quiet pill, 64 pt wide; 44 pt high to touch where it is a button.
+    private func pill(@ViewBuilder _ content: () -> some View) -> some View {
+        content()
+            .foregroundStyle(.ink)
+            .frame(minWidth: 64, minHeight: Size.pill)
+            .background(.ink.opacity(0.06), in: .capsule)
+            .frame(minHeight: Size.touchTarget)
+            .contentShape(.rect)
+    }
+
+    private func playButton(size: CGFloat) -> some View {
+        Button {
+            if engine.isPlaying {
+                engine.pause()
+            } else {
+                engine.play()
+            }
+        } label: {
+            Image(systemName: engine.isPlaying ? "pause.fill" : "play.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: size, height: size)
+                .background(.ink, in: .circle)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(engine.isPlaying ? "Pause" : "Play")
+    }
+
+    private func skipButton(_ systemImage: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(.ink)
+                .frame(width: Size.touchTarget, height: Size.touchTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+}
+
+/// The scrubber of the mockup: a 4 pt track, Fjord up to a 16 pt white thumb.
+private struct Scrubber: View {
+    /// 0...1
+    let fraction: Double
+    /// What VoiceOver reads as the value.
+    let value: String
+    let onSeek: (Double) -> Void
+    /// The drag ended, or was cancelled.
+    let onRelease: () -> Void
+    /// A step back (-1) or forward (1), for VoiceOver.
+    let onStep: (Int) -> Void
+    @GestureState private var dragging = false
+
+    var body: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let x = width * min(max(fraction, 0), 1)
+            ZStack(alignment: .leading) {
+                Capsule().fill(.ink.opacity(0.12)).frame(height: 4)
+                Capsule().fill(.fjord).frame(width: x, height: 4)
+                Circle()
+                    .fill(.white)
+                    .strokeBorder(.ink.opacity(0.12), lineWidth: 0.5)
+                    .shadow(color: .ink.opacity(0.2), radius: 3, y: 2)
+                    .frame(width: 16, height: 16)
+                    .offset(x: x - 8)
+            }
+            .frame(maxHeight: .infinity)
+            .contentShape(.rect)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .updating($dragging) { _, dragging, _ in dragging = true }
+                    .onChanged { drag in
+                        if width > 0 { onSeek(min(max(drag.location.x / width, 0), 1)) }
+                    })
+        }
+        .onChange(of: dragging) {
+            if !dragging { onRelease() }
+        }
+        // 20 pt in the layout, 44 pt to touch.
+        .frame(height: Size.touchTarget)
+        .padding(.vertical, -12)
+        .accessibilityElement()
+        .accessibilityLabel("Position")
+        .accessibilityValue(value)
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: onStep(1)
+            case .decrement: onStep(-1)
+            @unknown default: break
+            }
+        }
+    }
+}

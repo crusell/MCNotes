@@ -576,13 +576,13 @@ public struct ScoreLayout {
         return (position.system, CGPoint(x: position.x, y: y))
     }
 
-    /// What is at `point` (in the system's space): the nearest notehead within two staff spaces,
+    /// What is at `point` (in the system's space): the nearest notehead within `reach` staff spaces,
     /// or else the staff position. Nil if there is no such system.
-    public func hit(_ point: CGPoint, inSystem index: Int) -> ScoreHit? {
+    public func hit(_ point: CGPoint, inSystem index: Int, reach: Double = 2) -> ScoreHit? {
         guard systems.indices.contains(index) else { return nil }
         let system = systems[index], sp = style.staffSpace
         func distance(_ center: CGPoint) -> Double { hypot(center.x - point.x, center.y - point.y) }
-        if let nearest = heads[index].min(by: { distance($0.center) < distance($1.center) }), distance(nearest.center) <= 2 * sp {
+        if let nearest = heads[index].min(by: { distance($0.center) < distance($1.center) }), distance(nearest.center) <= reach * sp {
             return .note(nearest.note)
         }
 
