@@ -74,3 +74,19 @@ The first eight bars of the Minuet in G (Petzold, BWV Anh. 114), both hands, 44 
 - Transcribed at the right tempo (100, 3/4, shortest note an eighth): 44 of 44 notes at the right pitch and place, G major found, 5 extra notes (an octave above a played note, or a held note struck again). Middle C in the left hand goes to the right hand (split at C4).
 - Transcribed at 119 by mistake: right pitches, unreadable rhythm. The tempo has to be right, which is what beat tracking is for.
 - The clean render, without the room, gives more extra notes (25) than the microphone take: held bass notes are heard again on each new note above them.
+
+## Whistling, measured 2026-12-24 (not fixed)
+
+- Today's nine simulator takes, during some of which someone whistled: no detected note comes from a whistle. The extra notes are octave ghosts: a C5 on top of the first C4, a G5 on top of a G4, where the tone an octave below is 5 to 14 dB stronger than the note itself.
+- A synthetic whistled tune (steady tones E5 to G6 with vibrato) over the minuet: 6 to 9 of its notes are written. Synthetic bird chirps (short glides, 2.4 to 3.6 kHz) are all removed already.
+- Two simple signs do not tell a whistle from the piano's high notes: overtone strength (whistle -31 to -40 dB, piano F sharp 5 and G5 -39 dB) and decay over the first 300 ms (both -1 to -5 dB). `removeUnstruckNotes` only looks at C6 and above, and cannot go lower as it is: a held note gets louder at its own frequency when the octave below is struck.
+- Next: a real take with whistling over playing, then try pitch that wanders or sits off the tuned pitch, and the missing hammer noise at the start.
+
+## Test with a phone recording, 2026-12-24
+
+A 50 s recording of real playing (mp3 from a phone), played over a speaker into the simulator at the measured settings (116, 3/4; Music Understanding says 115.9, bars of three beats, E flat major).
+
+- E flat major found, 37 bars written, nothing hangs.
+- Sounds in the room before the playing became notes, and since the first note is put on beat 1 of bar 1, four nearly empty bars come first and every bar after is shifted.
+- The rhythm is not readable: sixteenths and ties everywhere. The playing is not metronomic (beats 0.48 to 0.66 s apart), and a fixed tempo cannot follow it. Quantizing against the tracked beats is the fix; it is the next thing to build.
+- "Writing the bars" showed an empty staff for more than ten seconds on this one-minute take before the bars appeared. Not looked into.
