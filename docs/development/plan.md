@@ -123,7 +123,9 @@ records as before, for listening and Compare.
   cable may be played with headphones. It can be turned on in the transcription settings.
 - The simulator allows no MIDI source of the app's own (`MIDISourceCreateWithProtocol` gives -10844).
   The launch argument `-pianoDemo` (DEBUG) feeds a scale to the same receive code instead.
-- Not done: the sustain pedal (notes end when the key is released), a real piano (only the demo and the
+- The right and the middle pedal hold the notes (`KeyNotes.notes`); the soft pedal does nothing to them.
+- The key notes are kept in `keys.json`. **Notes from the piano keys** in the transcription settings (`usesKeys`) chooses between them and listening to the recording.
+- Not done: a real piano (only the demo and the
   unit tests so far), choosing between several MIDI sources (all are heard), Bluetooth MIDI.
 
 **Landscape.** A phone on its side has compact height. `RootView` then gives compact width to everything
@@ -131,3 +133,8 @@ below it, so the large phones do not get the iPad layouts. The recording screen 
 the metronome and button right; the editor puts the tools beside the score over lower keys; the
 transport of the score is one row; Compare moves its presets into the bar. Checked in the simulator
 (iPhone 18 Pro): library, recording, score, editor, Compare. Not checked: welcome, sheets, iPad.
+
+**Import.** More → Import from Files (sound or film, `fileImporter`) or Import a video from Photos
+(`PhotosPicker`). `Library.add(file:title:)` exports the sound to `recording.m4a` with
+`AVAssetExportSession` and makes the entry; opening it writes it down. Checked in the simulator with an
+m4a from Files and a mov (video and sound) from Photos and Files.

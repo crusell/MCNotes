@@ -407,12 +407,12 @@
       "comment": "Only in an Xcode preview.",
       "shouldTranslate": false
     },
-    "A digital piano can be connected with a USB cable. Then the notes come from its keys, exactly as played, and noise in the room does not matter. The recording screen says when a piano is connected. Such a take is written at the tempo you set; Follow the beat can be turned on in the transcription settings if the microphone heard the piano.": {
+    "A digital piano can be connected with a USB cable. Then the notes come from its keys, exactly as played, and noise in the room does not matter. The right and the middle pedal hold the notes as on the piano. The recording screen says when a piano is connected. Such a take is written at the tempo you set; Follow the beat can be turned on in the transcription settings if the microphone heard the piano. There, Notes from the piano keys can also be turned off, and the recording is listened to instead.": {
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ett digitalpiano kan anslutas med USB-kabel. Då kommer tonerna från tangenterna, precis som de spelades, och ljud i rummet spelar ingen roll. Inspelningsskärmen visar när ett piano är anslutet. En sådan tagning skrivs i det tempo du ställt in; Följ pulsen kan slås på i transkriberingsinställningarna om mikrofonen hörde pianot."
+            "value": "Ett digitalpiano kan anslutas med USB-kabel. Då kommer tonerna från tangenterna, precis som de spelades, och ljud i rummet spelar ingen roll. Höger- och mittenpedalen håller tonerna som på pianot. Inspelningsskärmen visar när ett piano är anslutet. En sådan tagning skrivs i det tempo du ställt in; Följ pulsen kan slås på i transkriberingsinställningarna om mikrofonen hörde pianot. Där kan också Toner från pianots tangenter slås av, och då lyssnar appen på inspelningen i stället."
           }
         }
       }
@@ -435,6 +435,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aiss"
+          }
+        }
+      }
+    },
+    "A sound file or a video can be brought in from the More menu: from Files, or a video from Photos. Its sound is written down like a recording.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ljudfil eller en film kan hämtas in från menyn Mer: från Filer, eller en film från Bilder. Ljudet skrivs ner som en inspelning."
           }
         }
       }
@@ -1293,6 +1303,46 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importera"
+          }
+        }
+      }
+    },
+    "Import a video from Photos": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importera en film från Bilder"
+          }
+        }
+      }
+    },
+    "Import from Files": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importera från Filer"
+          }
+        }
+      }
+    },
+    "Importing…": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importerar…"
+          }
+        }
+      }
+    },
     "Input": {
       "localizations": {
         "sv": {
@@ -1657,6 +1707,16 @@
         }
       }
     },
+    "Notes from the piano keys": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toner från pianots tangenter"
+          }
+        }
+      }
+    },
     "Nothing is uploaded or shared": {
       "localizations": {
         "sv": {
@@ -1683,6 +1743,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Off: listens to the recording instead": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Av: lyssnar på inspelningen i stället"
           }
         }
       }
@@ -2577,6 +2647,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noterna till ”%@” kunde inte läsas."
+          }
+        }
+      }
+    },
+    "The video could not be fetched from Photos.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmen kunde inte hämtas från Bilder."
+          }
+        }
+      }
+    },
+    "There is no sound in this file that MCNotes can read.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns inget ljud i filen som MCNotes kan läsa."
           }
         }
       }

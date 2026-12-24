@@ -20,8 +20,12 @@ struct HeardNotes: Codable, Sendable {
     var notes: [Note]
     var duration: Double  // seconds of audio
 
-    /// They are the notes to write with this noise filter setting.
-    func fits(filter: Bool) -> Bool { self.filter == nil || self.filter == filter }
+}
+
+enum ImportError: LocalizedError {
+    case noSound
+
+    var errorDescription: String? { String(localized: "There is no sound in this file that MCNotes can read.") }
 }
 
 /// The pieces on disk. Each entry is a folder in Documents named by its id, with
@@ -55,6 +59,7 @@ final class Library {
         static let piece = "piece.json"
         static let unreadablePiece = "piece-unreadable.json"
         static let heard = "heard.json"
+        static let keys = "keys.json"
         static let activations = "activations.plist"
     }
 
@@ -93,13 +98,33 @@ final class Library {
     }
 
     /// Makes the entry for a finished recording. The title is the date and time.
-    func add(recording id: UUID, duration: Double, settings: TranscriptionSettings = TranscriptionSettings()) {
+    func add(recording id: UUID, duration: Double, title: String? = nil, settings: TranscriptionSettings = TranscriptionSettings()) {
         let created = Date()
         let entry = LibraryEntry(
-            id: id, title: Self.defaultTitle(created), created: created, duration: duration,
+            id: id, title: title ?? Self.defaultTitle(created), created: created, duration: duration,
             recording: folder(id).appending(path: FileName.recording), piece: nil, settings: settings)
         entries.insert(entry, at: 0)
         writeMeta(entry)
+    }
+
+    /// Makes an entry from a sound file or a film: its sound becomes the recording. Without a title it gets
+    /// the date and time. Nil, with the reason in `errorMessage`, when the file has no sound that can be read.
+    func add(file: URL, title: String?) async -> UUID? {
+        let (id, recording) = newRecordingURL()
+        do {
+            let asset = AVURLAsset(url: file)
+            guard try await !asset.loadTracks(withMediaType: .audio).isEmpty,
+                let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A)
+            else { throw ImportError.noSound }
+            try await export.export(to: recording, as: .m4a)
+            let duration = try await asset.load(.duration).seconds
+            add(recording: id, duration: duration, title: title)
+            return id
+        } catch {
+            try? files.removeItem(at: folder(id))
+            errorMessage = error.localizedDescription
+            return nil
+        }
     }
 
     /// Stores the piece, also on disk, and the settings the piece was written with when they are given.
@@ -153,10 +178,35 @@ final class Library {
         if let problem { errorMessage = problem }
     }
 
-    /// Caches the notes a connected piano sent while it was recorded, in place of what the model would hear.
+    /// Keeps the notes a connected piano sent while it was recorded, and makes them what was heard.
     func saveKeys(_ notes: [Note], duration: Double, for id: UUID) async {
-        let played = MCNotesCore.Transcription(notes: notes, activations: NoteActivations(notes: notes, duration: duration), duration: duration)
+        let keys = HeardNotes(filter: nil, notes: notes, duration: duration)
+        attempt { try JSONEncoder().encode(keys).write(to: folder(id).appending(path: FileName.keys), options: .atomic) }
+        await useKeys(keys, for: id)
+    }
+
+    /// Makes the notes from the keys what was heard, in place of what the model hears.
+    func useKeys(_ keys: HeardNotes, for id: UUID) async {
+        let played = MCNotesCore.Transcription(
+            notes: keys.notes, activations: NoteActivations(notes: keys.notes, duration: keys.duration), duration: keys.duration)
         await saveTranscription(played, filter: nil, for: id)
+    }
+
+    /// Whether a piano's keys were recorded with this take.
+    func hasKeys(_ id: UUID) -> Bool {
+        files.fileExists(atPath: folder(id).appending(path: FileName.keys).path)
+    }
+
+    /// The notes from the keys of a connected piano. Nil for a take without them.
+    func keys(for id: UUID) async -> HeardNotes? {
+        let file = folder(id).appending(path: FileName.keys)
+        let kept = await Task.detached(priority: .userInitiated) {
+            if case .value(let keys) = Self.load(HeardNotes.self, from: file) { keys } else { HeardNotes?.none }
+        }.value
+        if let kept { return kept }
+        // A take from before the keys had a file of their own: they are what was heard.
+        if let heard = await heardNotes(for: id), heard.filter == nil { return heard }
+        return nil
     }
 
     /// The cached notes. Nil before the first transcription.

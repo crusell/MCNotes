@@ -1,29 +1,44 @@
 import Foundation
 
-/// A key of a connected piano going down or up. `time`: seconds from the start of the take.
+/// A key or a pedal of a connected piano going down or up. `time`: seconds from the start of the take.
 public struct KeyEvent: Equatable, Sendable {
     public var time: Double
     public var pitch: Int
-    /// 1...127 for a key that goes down, 0 for one that is released.
+    /// 1...127 for a key that goes down, 0 for one that is released. For a pedal: down from 64.
     public var velocity: Int
+    /// Nil for a key. For a pedal its controller number, and `pitch` is 0.
+    public var pedal: Int?
 
-    public init(time: Double, pitch: Int, velocity: Int) {
+    /// The right pedal: every note sounds on until it is let up.
+    public static let sustain = 64
+    /// The middle pedal: the keys that are down when it is pressed sound on until it is let up.
+    public static let sostenuto = 66
+
+    public init(time: Double, pitch: Int, velocity: Int, pedal: Int? = nil) {
         self.time = time
         self.pitch = pitch
         self.velocity = velocity
+        self.pedal = pedal
     }
 }
 
 /// The notes a piano sends over MIDI: exact, so nothing has to be listened for.
 public enum KeyNotes {
-    /// The key event in one word of a MIDI 1.0 message, as Core MIDI delivers it (Universal MIDI Packet,
-    /// message type 2). Nil for everything else: pedals, other controls, keys outside the piano, and the
-    /// drum channel (10) of a keyboard that plays an accompaniment.
+    /// The key or pedal event in one word of a MIDI 1.0 message, as Core MIDI delivers it (Universal MIDI
+    /// Packet, message type 2). Nil for everything else: the soft pedal and other controls, keys outside
+    /// the piano, and the drum channel (10) of a keyboard that plays an accompaniment.
     public static func event(word: UInt32, time: Double) -> KeyEvent? {
         guard word >> 28 == 2, (word >> 16) & 0xF != 9 else { return nil }
-        let status = (word >> 20) & 0xF, pitch = Int((word >> 8) & 0x7F), velocity = Int(word & 0x7F)
-        guard status == 0x9 || status == 0x8, (21..<21 + BasicPitch.pitchCount).contains(pitch) else { return nil }
-        return KeyEvent(time: time, pitch: pitch, velocity: status == 0x9 ? velocity : 0)
+        let status = (word >> 20) & 0xF, number = Int((word >> 8) & 0x7F), value = Int(word & 0x7F)
+        switch status {
+        case 0x9, 0x8:
+            guard (21..<21 + BasicPitch.pitchCount).contains(number) else { return nil }
+            return KeyEvent(time: time, pitch: number, velocity: status == 0x9 ? value : 0)
+        case 0xB where number == KeyEvent.sustain || number == KeyEvent.sostenuto:
+            return KeyEvent(time: time, pitch: 0, velocity: value, pedal: number)
+        default:
+            return nil
+        }
     }
 
     /// The key events in the words of one packet. Longer messages (system exclusive, MIDI 2.0) are
@@ -42,20 +57,47 @@ public enum KeyNotes {
         return events
     }
 
-    /// Pairs every key that went down with its release. A key still down at `end` is released there,
-    /// and one struck again before its release ends where it is struck.
+    /// The notes as they sounded: from the key going down to its release, or to the pedal that held it
+    /// being let up. A note still sounding at `end` stops there, and a key struck again while its note
+    /// sounds ends that note where it is struck.
     public static func notes(_ events: [KeyEvent], end: Double) -> [Note] {
-        var down: [Int: KeyEvent] = [:]
+        var sounding: [Int: KeyEvent] = [:]
+        /// Sounding notes whose key is up: a pedal holds them.
+        var held: Set<Int> = []
+        /// The notes the middle pedal holds.
+        var caught: Set<Int> = []
+        var sustain = false
+        var sostenuto = false
         var notes: [Note] = []
-        func release(_ pitch: Int, at time: Double) {
-            guard let key = down.removeValue(forKey: pitch), time > key.time else { return }
+        func stop(_ pitch: Int, at time: Double) {
+            held.remove(pitch)
+            guard let key = sounding.removeValue(forKey: pitch), time > key.time else { return }
             notes.append(Note(start: max(key.time, 0), end: time, pitch: pitch, amplitude: Float(key.velocity) / 127))
         }
         for event in events.sorted(by: { $0.time < $1.time }) where event.time < end {
-            release(event.pitch, at: event.time)
-            if event.velocity > 0 { down[event.pitch] = event }
+            switch event.pedal {
+            case nil where event.velocity > 0:
+                stop(event.pitch, at: event.time)
+                sounding[event.pitch] = event
+            case nil:
+                if sustain || caught.contains(event.pitch) { held.insert(event.pitch) } else { stop(event.pitch, at: event.time) }
+            case KeyEvent.sustain:
+                sustain = event.velocity >= 64
+                if !sustain { for pitch in held.subtracting(caught) { stop(pitch, at: event.time) } }
+            default:
+                let down = event.velocity >= 64
+                defer { sostenuto = down }
+                if down {
+                    // Only as it goes down: a pedal may send its value many times.
+                    if !sostenuto { caught = Set(sounding.keys).subtracting(held) }
+                } else {
+                    let free = caught
+                    caught = []
+                    if !sustain { for pitch in held.intersection(free) { stop(pitch, at: event.time) } }
+                }
+            }
         }
-        for pitch in Array(down.keys) { release(pitch, at: end) }
+        for pitch in Array(sounding.keys) { stop(pitch, at: end) }
         return notes.sorted { ($0.start, $0.pitch) < ($1.start, $1.pitch) }
     }
 }

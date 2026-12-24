@@ -1,4 +1,5 @@
 import MCNotesCore
+import PhotosUI
 import SwiftUI
 
 /// The recordings, each as its opening bars, grouped by date (design section 01).
@@ -16,6 +17,11 @@ struct LibraryView: View {
     @State private var isSearching = false
     @State private var query = ""
     @State private var showsHelp = false
+    @State private var picksFile = false
+    @State private var picksFilm = false
+    @State private var film: PhotosPickerItem?
+    /// A file is being brought in.
+    @State private var importing = false
     @State private var renaming: UUID?
     @State private var deleting: UUID?
     @FocusState private var searchFocused: Bool
@@ -46,6 +52,8 @@ struct LibraryView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
+                        importButtons
+                        Divider()
                         Button("Help", systemImage: "questionmark.circle") { showsHelp = true }
                     }
                     .tint(.ink)
@@ -53,6 +61,32 @@ struct LibraryView: View {
             }
         }
         .sheet(isPresented: $showsHelp) { HelpView(regularWidth: isSidebar) }
+        .fileImporter(isPresented: $picksFile, allowedContentTypes: [.audio, .movie]) { result in
+            if case .success(let url) = result { add(url, scoped: true) }
+        }
+        .photosPicker(isPresented: $picksFilm, selection: $film, matching: .videos)
+        .onChange(of: film) {
+            guard let item = film else { return }
+            film = nil
+            importing = true
+            Task {
+                // Photos hands over a copy, which is removed once its sound is taken.
+                if let copy = try? await item.loadTransferable(type: PickedFilm.self) {
+                    add(copy.url, scoped: false)
+                } else {
+                    importing = false
+                    library.errorMessage = String(localized: "The video could not be fetched from Photos.")
+                }
+            }
+        }
+        .overlay {
+            if importing {
+                ProgressView("Importing…")
+                    .padding(Spacing.s24)
+                    .glassEffect(.regular, in: .rect(cornerRadius: 20, style: .continuous))
+            }
+        }
+        .disabled(importing)
         .fullScreenCover(isPresented: $isRecording) {
             RecordingView(
                 onFinish: { id in
@@ -62,6 +96,28 @@ struct LibraryView: View {
                 onCancel: { isRecording = false })
         }
         .modifier(EntryActions(renaming: $renaming, deleting: $deleting))
+    }
+
+    // MARK: Import
+
+    @ViewBuilder private var importButtons: some View {
+        Button("Import from Files", systemImage: "folder") { picksFile = true }
+        Button("Import a video from Photos", systemImage: "film") { picksFilm = true }
+    }
+
+    /// Brings in a sound file or a film and opens it, which writes it down.
+    /// `scoped`: a file somewhere else, read with permission. Otherwise a copy of ours, removed afterwards.
+    private func add(_ url: URL, scoped: Bool) {
+        importing = true
+        Task {
+            let allowed = scoped && url.startAccessingSecurityScopedResource()
+            // A file has a name. A film from Photos has none to show, and gets the date.
+            let id = await library.add(file: url, title: scoped ? url.deletingPathExtension().lastPathComponent : nil)
+            if allowed { url.stopAccessingSecurityScopedResource() }
+            if !scoped { try? FileManager.default.removeItem(at: url) }
+            importing = false
+            if let id { selection = id }
+        }
     }
 
     // MARK: List
@@ -134,6 +190,11 @@ struct LibraryView: View {
                 // mockup: it is here because the sidebar has no menu.
                 GlassEffectContainer(spacing: Spacing.s8) {
                     HStack(spacing: Spacing.s8) {
+                        Menu { importButtons } label: {
+                            GlassButton(systemImage: "square.and.arrow.down", label: "Import", diameter: 40) {}
+                                .padding(-2)
+                                .allowsHitTesting(false)
+                        }
                         GlassButton(systemImage: "questionmark", label: "Help", diameter: 40) { showsHelp = true }
                             .padding(-2)
                         if !library.entries.isEmpty {
@@ -304,3 +365,16 @@ private extension View {
         .environment(PlaybackEngine())
 }
 #endif
+
+/// A film chosen in Photos, as a file of ours in the temporary folder.
+private struct PickedFilm: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .movie) { received in
+            let copy = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + "." + received.file.pathExtension)
+            try FileManager.default.copyItem(at: received.file, to: copy)
+            return PickedFilm(url: copy)
+        }
+    }
+}

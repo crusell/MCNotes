@@ -13,6 +13,8 @@ public struct TranscriptionSettings: Codable, Equatable, Sendable {
     public var followsBeats = true
     /// Sixteenths in one measured beat: 2 an eighth, 4 a quarter, 6 a dotted quarter, 8 a half. Nil = `usualBeatValue`.
     public var unitsPerBeat: Int?
+    /// A take with notes from the keys of a connected piano is written from them. Off: the recording is listened to.
+    public var usesKeys = true
 
     /// The beats to place the notes by, and what one of them is worth; nil = by the fixed tempo.
     public var beatsToFollow: (track: BeatTrack, unitsPerBeat: Int)? {
@@ -39,6 +41,7 @@ public struct TranscriptionSettings: Codable, Equatable, Sendable {
         beatTrack = try container.decodeIfPresent(BeatTrack.self, forKey: .beatTrack)
         followsBeats = try container.decodeIfPresent(Bool.self, forKey: .followsBeats) ?? true
         unitsPerBeat = try container.decodeIfPresent(Int.self, forKey: .unitsPerBeat)
+        usesKeys = try container.decodeIfPresent(Bool.self, forKey: .usesKeys) ?? true
     }
 
     public init(

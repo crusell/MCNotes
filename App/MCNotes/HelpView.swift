@@ -15,7 +15,8 @@ struct HelpView: View {
             "With headphones connected, Headphone click lets you hear the metronome without it ending up in the recording.",
             "Input shows how loud the piano is. Aim for Good.",
             "Cancel throws the recording away.",
-            "A digital piano can be connected with a USB cable. Then the notes come from its keys, exactly as played, and noise in the room does not matter. The recording screen says when a piano is connected. Such a take is written at the tempo you set; Follow the beat can be turned on in the transcription settings if the microphone heard the piano.",
+            "A sound file or a video can be brought in from the More menu: from Files, or a video from Photos. Its sound is written down like a recording.",
+            "A digital piano can be connected with a USB cable. Then the notes come from its keys, exactly as played, and noise in the room does not matter. The right and the middle pedal hold the notes as on the piano. The recording screen says when a piano is connected. Such a take is written at the tempo you set; Follow the beat can be turned on in the transcription settings if the microphone heard the piano. There, Notes from the piano keys can also be turned off, and the recording is listened to instead.",
         ]),
         ("Transcribe", [
             "When you stop, MCNotes listens to the recording and writes the bars. A minute of piano takes a few seconds.",

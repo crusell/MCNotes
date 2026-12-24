@@ -11,7 +11,8 @@ The app works standing and lying on its side, on iPhone and iPad.
 1. Put the device on or near the piano and press the red button. Allow the microphone the first time. The recording screen opens ready: set the tempo and the time if you like, then press the red button again and play.
 2. Press the button again to stop. **Cancel** throws the recording away.
 
-- A digital piano can be connected with a USB cable (USB MIDI). Then the notes come from its keys, exactly as played, and noise in the room does not matter. The recording screen says when a piano is connected. Such a take is written at the tempo you set; **Follow the beat** can be turned on in the transcription settings if the microphone heard the piano. The microphone still records, for listening and for Compare.
+- A digital piano can be connected with a USB cable (USB MIDI). Then the notes come from its keys, exactly as played, and noise in the room does not matter. The right and the middle pedal hold the notes as on the piano. The recording screen says when a piano is connected. Such a take is written at the tempo you set; **Follow the beat** can be turned on in the transcription settings if the microphone heard the piano. There, **Notes from the piano keys** can also be turned off, and the recording is listened to instead. The microphone still records, for listening and for Compare.
+- A sound file or a video can be brought in instead of recording: **More → Import from Files**, or **Import a video from Photos**. Its sound is written down like a recording, and its name becomes the title.
 - The dots are a silent metronome. Set its tempo with minus and plus or **Tap tempo**, and choose the time. Playing to it makes the rhythm easier to write down. Start on beat 1.
 - With headphones connected, **Headphone click** lets you hear the metronome without it ending up in the recording.
 - **Input** shows how loud the piano is. Aim for *Good*.

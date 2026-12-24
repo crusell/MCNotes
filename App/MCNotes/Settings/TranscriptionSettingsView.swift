@@ -31,6 +31,8 @@ private struct SettingsSheet: View {
     /// The choices on screen. They are saved by "Transcribe again", not before.
     @State private var settings: TranscriptionSettings
     @State private var cached: HeardNotes?
+    /// A piano's keys were recorded with the take.
+    @State private var hasKeys = false
     /// How many notes of the score differ from what the transcription wrote.
     @State private var edits = 0
 
@@ -41,9 +43,9 @@ private struct SettingsSheet: View {
         _settings = State(initialValue: entry.settings)
     }
 
-    /// The cached notes fit the chosen noise filter, so nothing has to be listened to.
+    /// The cached notes fit what is chosen (the keys, or the sound with this noise filter), so nothing has to be listened to.
     private var heard: [Note]? {
-        cached.flatMap { $0.fits(filter: settings.filter) ? $0.notes : nil }
+        cached.flatMap { $0.filter == (hasKeys && settings.usesKeys ? nil : settings.filter) ? $0.notes : nil }
     }
 
     var body: some View {
@@ -51,6 +53,12 @@ private struct SettingsSheet: View {
             VStack(spacing: 14) {
                 Card {
                     VStack(spacing: 0) {
+                        if hasKeys {
+                            SettingsRow(title: "Notes from the piano keys", detail: "Off: listens to the recording instead") {
+                                Toggle("Notes from the piano keys", isOn: $settings.usesKeys).labelsHidden()
+                            }
+                            RowSeparator()
+                        }
                         if settings.beatTrack != nil {
                             SettingsRow(title: "Follow the beat", detail: "The bars follow how it was played") {
                                 Toggle("Follow the beat", isOn: $settings.followsBeats).labelsHidden()
@@ -131,6 +139,7 @@ private struct SettingsSheet: View {
         .presentationSizing(.form)
         .task {
             // Read and compared off the main actor: a long take has many notes.
+            hasKeys = library.hasKeys(entry.id)
             let heard = await library.heardNotes(for: entry.id)
             cached = heard
             edits = await Task.detached { [entry] in Self.editCount(entry, heard: heard?.notes) }.value
