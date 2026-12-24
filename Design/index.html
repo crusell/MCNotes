@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCNotes — design</title>
+<style>
+:root{
+  --snow:#F6F7F5; --paper:#FFFFFF; --fog:#EDEFEC; --mist:#DFE3DF; --stone:#8B949B; --slate:#55606A; --ink:#161B20;
+  --fjord:#235F7A; --fjord-2:#6E9FB2; --fjord-wash:#E6EFF3;
+  --lingon:#D5492F; --lingon-wash:#FBE9E4;
+  --sans:-apple-system,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style","Charter",Georgia,serif;
+  --hair:rgba(22,27,32,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);color:var(--ink);background:#E9EBE8;font-size:17px;line-height:22px}
+button{font:inherit;color:inherit;border:0;background:none}
+
+/* ---------- gallery ---------- */
+.wrap{max-width:1340px;margin:0 auto;padding:72px 40px 120px}
+.intro{max-width:720px;margin-bottom:88px}
+.intro h1{font:600 56px/60px var(--serif);letter-spacing:-.02em;margin:14px 0 20px}
+.intro p{font-size:19px;line-height:29px;color:var(--slate)}
+.swatches{display:flex;gap:10px;margin-top:32px}
+.swatches i{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 .5px var(--hair)}
+.block{margin-bottom:104px}
+.block-head{display:flex;gap:20px;align-items:baseline;margin-bottom:28px;max-width:860px}
+.block-head .num{font:500 13px/20px var(--sans);letter-spacing:.08em;color:var(--stone);min-width:28px}
+.block-head h2{font:600 28px/34px var(--serif);letter-spacing:-.01em}
+.block-head p{font-size:15px;line-height:22px;color:var(--slate);margin-top:6px}
+.frames{display:flex;flex-wrap:wrap;gap:48px 44px;align-items:flex-start}
+figure figcaption{font-size:13px;line-height:18px;color:var(--slate);margin-top:16px;padding-left:6px}
+figure figcaption b{color:var(--ink);font-weight:600}
+.fit{transform-origin:0 0}
+
+/* ---------- device ---------- */
+.phone,.pad{position:relative;overflow:hidden;background:var(--snow);flex:none;
+  box-shadow:0 0 0 1px rgba(22,27,32,.10),0 0 0 9px #FBFBFA,0 0 0 10px rgba(22,27,32,.10),0 30px 60px -20px rgba(22,27,32,.22)}
+.phone{width:393px;height:852px;border-radius:55px;margin:10px}
+.pad{width:1180px;height:820px;border-radius:28px;margin:10px}
+.paper{background:var(--paper)}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#0B0D0F;z-index:50}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;z-index:49;font:600 16px/54px var(--sans);letter-spacing:-.01em;pointer-events:none}
+.sb .time{position:absolute;left:0;width:134px;text-align:center;padding-top:2px}
+.sb .ind{position:absolute;right:0;width:134px;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;padding-top:2px}
+.pad .sb{height:26px;font:600 12px/26px var(--sans)}
+.pad .sb .time{width:auto;left:22px;padding:0}.pad .sb .ind{width:auto;right:20px;height:26px;padding:0}
+.home{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--ink);z-index:60}
+.pad .home{width:220px;margin-left:-110px;bottom:7px;opacity:.85}
+.abs{position:absolute}
+.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
+.sp{flex:1}.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}
+.center{text-align:center}
+
+/* ---------- type ---------- */
+.serif{font-family:var(--serif)}
+.t-display{font:600 34px/40px var(--serif);letter-spacing:-.015em}
+.t-title{font:600 24px/30px var(--serif);letter-spacing:-.01em}
+.t-head{font:600 17px/22px var(--sans);letter-spacing:-.01em}
+.t-body{font:400 17px/24px var(--sans);letter-spacing:-.01em}
+.t-call{font:400 15px/20px var(--sans)}
+.t-foot{font:400 13px/18px var(--sans);color:var(--stone)}
+.eyebrow{font:600 11px/14px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--stone)}
+.num{font-variant-numeric:tabular-nums}
+.stone{color:var(--stone)}.slate{color:var(--slate)}.fjord{color:var(--fjord)}.lingon{color:var(--lingon)}
+
+/* ---------- controls ---------- */
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+.glass{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  box-shadow:0 0 0 .5px rgba(22,27,32,.07),0 10px 28px -6px rgba(22,27,32,.14),0 2px 6px rgba(22,27,32,.04),inset 0 .5px 0 rgba(255,255,255,.9)}
+.gbtn{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.gcap{height:44px;border-radius:22px;display:flex;align-items:center;padding:0 16px;font:600 17px/22px var(--sans);letter-spacing:-.01em;flex:none}
+.nav{position:absolute;top:56px;left:16px;right:16px;height:44px;display:flex;align-items:center;justify-content:space-between;z-index:40}
+.btn{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px/22px var(--sans);letter-spacing:-.01em;width:100%}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.quiet{color:var(--fjord)}
+.btn.fog{background:var(--fog)}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;font:600 13px/18px var(--sans)}
+.pill.fj{background:var(--fjord-wash);color:var(--fjord)}
+.seg{display:flex;padding:3px;border-radius:12px;background:var(--fog)}
+.seg span{flex:1;text-align:center;font:500 14px/30px var(--sans);border-radius:9px;color:var(--slate);padding:0 10px;white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 .5px var(--hair),0 2px 6px rgba(22,27,32,.08)}
+.toggle{width:51px;height:31px;border-radius:16px;background:var(--mist);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 2px 5px rgba(22,27,32,.18)}
+.toggle.on{background:var(--fjord)}.toggle.on::after{left:22px}
+.card{background:var(--paper);border-radius:22px;box-shadow:0 0 0 .5px rgba(22,27,32,.07),0 1px 2px rgba(22,27,32,.03)}
+.rec{width:84px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center}
+.rec i{display:block;width:64px;height:64px;border-radius:32px;background:var(--lingon);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 6px 16px -4px rgba(213,73,47,.55)}
+.rec.stop i{width:30px;height:30px;border-radius:8px;box-shadow:none}
+.fadeb{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(rgba(246,247,245,0),var(--snow) 62%);z-index:20;pointer-events:none}
+.paper .fadeb,.fadeb.w{background:linear-gradient(rgba(255,255,255,0),#fff 70%)}
+.hairline{height:.5px;background:rgba(22,27,32,.12)}
+.stepper{display:flex;align-items:center;height:36px;border-radius:18px;background:var(--fog)}
+.stepper b{width:44px;height:36px;display:flex;align-items:center;justify-content:center;font:400 22px/1 var(--sans);color:var(--ink)}
+.stepper b+b{box-shadow:-0.5px 0 0 rgba(22,27,32,.14)}
+
+/* list rows in sheets */
+.group{background:var(--paper);border-radius:22px;box-shadow:0 0 0 .5px rgba(22,27,32,.06)}
+.grow{display:flex;align-items:center;min-height:56px;padding:10px 16px;gap:12px}
+.grow+.grow{box-shadow:inset 0 .5px 0 rgba(22,27,32,.1)}
+.grow .l{flex:1}
+.grow small{display:block;font:400 13px/17px var(--sans);color:var(--stone);margin-top:1px}
+.val{font:400 17px/22px var(--sans);color:var(--slate);display:flex;align-items:center;gap:4px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--snow);border-radius:36px 36px 55px 55px;box-shadow:0 -10px 40px rgba(22,27,32,.16);z-index:30}
+.pad .sheet{border-radius:30px}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(22,27,32,.18);margin:8px auto 0}
+.dim{position:absolute;inset:0;background:rgba(22,27,32,.28);z-index:25}
+.tile{width:40px;height:40px;border-radius:12px;background:var(--fog);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.radio{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--mist);flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.radio.on{background:var(--fjord);box-shadow:none}
+.radio .ic{width:15px;height:15px;stroke-width:2.4}
+
+/* editor palettes */
+.pal{display:flex;border-radius:18px;background:var(--paper);box-shadow:0 0 0 .5px rgba(22,27,32,.07),0 1px 2px rgba(22,27,32,.03);padding:4px;gap:2px}
+.pal .k{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--ink);font:500 20px/1 var(--sans)}
+.pal .k.on{background:var(--ink);color:#fff}
+.pal .k.sep{flex:none;width:.5px;height:28px;align-self:center;background:rgba(22,27,32,.14);border-radius:0}
+.pal .k.red{color:var(--lingon)}
+.pal .k small{font:600 12px/1 var(--sans);letter-spacing:.04em}
+.dimmed{opacity:.32}
+.mini{display:flex;gap:3px}.mini i{width:18px;height:4px;border-radius:2px;background:var(--mist)}.mini i.on{background:var(--fjord)}
+.kbwrap{position:absolute;left:0;right:0;bottom:0;background:var(--fog);box-shadow:inset 0 .5px 0 rgba(22,27,32,.12);overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="intro">
+  <div class="eyebrow">MCNotes · Design v1 · December 2026</div>
+  <h1>Play it.<br>Read it back.</h1>
+  <p>An iPhone and iPad app that listens to a piano and writes down what it hears. The score is the interface: paper white, ink black, one fjord blue for everything you can touch or that is moving, one lingon red for recording and deleting.</p>
+  <div class="swatches"><i style="background:#F6F7F5"></i><i style="background:#fff"></i><i style="background:#EDEFEC"></i><i style="background:#8B949B"></i><i style="background:#161B20"></i><i style="background:#235F7A"></i><i style="background:#6E9FB2"></i><i style="background:#D5492F"></i></div>
+</header>
+
+<!-- ================= 01 LIBRARY ================= -->
+<section class="block" id="s01">
+  <div class="block-head"><span class="num">01</span><div><h2>Library</h2><p>Every recording shows its opening bars, like a thematic catalogue. You recognise a piece by its music, not by a file name. Record is the only coloured thing on the screen.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone">
+        <div class="nav"><span></span><div class="row g8"><button class="gbtn glass"><i data-ic="search"></i></button><button class="gbtn glass"><i data-ic="more"></i></button></div></div>
+        <div class="abs" style="top:104px;left:0;right:0">
+          <h1 class="t-display" style="margin:0 20px">Recordings</h1>
+          <p class="t-foot" style="margin:2px 20px 18px">5 pieces · 11 minutes of piano</p>
+          <div class="eyebrow" style="margin:0 20px 8px">Today</div>
+          <div class="card" style="margin:0 16px 10px;padding:14px 16px">
+            <div style="height:46px;display:flex;align-items:center" data-wave data-o='{"height":38,"live":true,"col":"#B9C0C2","step":4}'></div>
+            <div class="row" style="margin-top:10px"><div class="sp"><div class="t-head">24 December, 16:12</div><div class="t-foot">0:48 · Not written down yet</div></div><span class="pill fj">Transcribe</span></div>
+          </div>
+          <div class="card" style="margin:0 16px 10px;padding:14px 16px">
+            <div style="height:46px" data-score="snow" data-o='{"single":true,"sp":5,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:10px"><div class="sp"><div class="t-head">First Snow</div><div class="t-foot">G major · 4/4 · ♩ 72 · 8 bars</div></div><span class="t-foot num">0:27</span></div>
+          </div>
+          <div class="eyebrow" style="margin:18px 20px 8px">Earlier this week</div>
+          <div class="card" style="margin:0 16px 10px;padding:14px 16px">
+            <div style="height:46px" data-score="waltz" data-o='{"final":false,"single":true,"sp":5,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:10px"><div class="sp"><div class="t-head">Waltz in A minor</div><div class="t-foot">A minor · 3/4 · ♩ 132 · 56 bars</div></div><span class="t-foot num">1:42</span></div>
+          </div>
+          <div class="card" style="margin:0 16px 10px;padding:14px 16px">
+            <div style="height:46px" data-score="lullaby" data-o='{"final":false,"single":true,"sp":5,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:10px"><div class="sp"><div class="t-head">Lullaby for Elsa</div><div class="t-foot">D major · 4/4 · ♩ 60 · 30 bars</div></div><span class="t-foot num">2:05</span></div>
+          </div>
+          <div class="card" style="margin:0 16px 10px;padding:14px 16px">
+            <div style="height:46px" data-score="improv" data-o='{"final":false,"single":true,"sp":5,"time":true,"top":2.6,"bottom":2}'></div>
+          </div>
+        </div>
+        <div class="fadeb"></div>
+        <div class="rec glass abs" style="bottom:34px;left:50%;margin-left:-42px;z-index:30"><i></i></div>
+      </div>
+      <figcaption><b>Library.</b> Incipit cards, grouped by time.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="abs" style="top:104px;left:0;right:0"><h1 class="t-display" style="margin:0 20px">Recordings</h1></div>
+        <div class="abs center" style="top:262px;left:36px;right:36px">
+          <div style="opacity:.55;margin:0 4px" data-score="empty" data-o='{"sp":6.4,"time":true,"top":1,"bottom":1}'></div>
+          <h2 class="t-title" style="margin-top:36px">Nothing written yet</h2>
+          <p class="t-body slate" style="margin-top:8px">Put your iPhone on the piano, press record and play. MCNotes writes it down.</p>
+        </div>
+        <div class="abs center eyebrow" style="bottom:134px;left:0;right:0">Record your first piece</div>
+        <div class="rec glass abs" style="bottom:34px;left:50%;margin-left:-42px;z-index:30"><i></i></div>
+      </div>
+      <figcaption><b>Empty state.</b> An empty grand staff, waiting.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 02 RECORDING ================= -->
+<section class="block" id="s02">
+  <div class="block-head"><span class="num">02</span><div><h2>Recording</h2><p>One number, one waveform, one button. The metronome is visual by default, because a click from the speaker would end up in the recording; sound is offered only with headphones.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone">
+        <div class="nav"><button class="gcap glass" style="font-weight:500">Cancel</button><span></span></div>
+        <div class="abs center" style="top:150px;left:0;right:0">
+          <div class="row g8 eyebrow lingon" style="justify-content:center"><span style="width:8px;height:8px;border-radius:4px;background:var(--lingon)"></span>Recording</div>
+          <div class="num" style="font:200 92px/100px var(--sans);letter-spacing:-.03em;margin-top:10px">1:07<span class="stone" style="font-size:44px;letter-spacing:-.02em">.4</span></div>
+        </div>
+        <div class="abs" style="top:316px;left:0;right:56px;height:120px" data-wave data-o='{"height":120,"live":true,"col":"#161B20","step":5,"bar":2.5,"fade":true,"last":"#D5492F"}'></div>
+        <div class="abs" style="top:306px;right:55px;width:1.5px;height:140px;border-radius:1px;background:var(--lingon)"></div>
+        <div class="abs row g8" style="top:462px;left:20px;right:20px">
+          <span class="eyebrow">Input</span>
+          <div class="sp" style="height:4px;border-radius:2px;background:var(--mist);position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:2px;background:var(--ink)"></div><div style="position:absolute;left:78%;top:-3px;width:1.5px;height:10px;background:var(--slate)"></div></div>
+          <span class="eyebrow fjord">Good</span>
+        </div>
+        <div class="card abs" style="top:508px;left:16px;right:16px;padding:16px">
+          <div class="row">
+            <div class="sp">
+              <div class="row g8"><span style="width:14px;height:14px;border-radius:7px;background:var(--mist)"></span><span style="width:14px;height:14px;border-radius:7px;background:var(--mist)"></span><span style="width:14px;height:14px;border-radius:7px;background:var(--fjord);box-shadow:0 0 0 5px var(--fjord-wash)"></span><span style="width:14px;height:14px;border-radius:7px;background:var(--mist)"></span></div>
+              <div class="t-foot" style="margin-top:10px">Silent metronome</div>
+            </div>
+            <div class="row g12"><div class="stepper"><b>−</b></div><div class="center"><div class="num" style="font:600 28px/30px var(--sans);letter-spacing:-.02em">72</div><div class="eyebrow" style="font-size:10px">BPM</div></div><div class="stepper"><b>+</b></div></div>
+          </div>
+          <div class="hairline" style="margin:14px 0 12px"></div>
+          <div class="row g8"><span class="pill" style="background:var(--fog)">Tap tempo</span><span class="pill" style="background:var(--fog)">4/4</span><span class="sp"></span><span class="t-foot">Headphone click</span><span class="toggle" style="transform:scale(.8);margin-right:-5px"></span></div>
+        </div>
+        <div class="rec stop glass abs" style="bottom:44px;left:50%;margin-left:-42px"><i></i></div>
+      </div>
+      <figcaption><b>Recording.</b> Elapsed time, level, tempo, stop.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 03 TRANSCRIBING ================= -->
+<section class="block" id="s03">
+  <div class="block-head"><span class="num">03</span><div><h2>Transcribing</h2><p>Progress is shown as the thing itself: sound on top, turning into notation below, bar by bar. No spinner.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone paper">
+        <div class="nav"><button class="gbtn glass"><i data-ic="back"></i></button><span></span></div>
+        <div class="abs" style="top:128px;left:24px;right:24px">
+          <div class="eyebrow fjord">Writing it down</div>
+          <h1 class="t-display" style="margin-top:6px">24 December, 16:12</h1>
+        </div>
+        <div class="abs" style="top:250px;left:24px;right:24px">
+          <div data-wave data-o='{"height":72,"progress":0.66,"from":4,"count":4,"step":4}'></div>
+          <div class="row" style="margin-top:8px"><span class="t-foot num">0:32</span><span class="sp"></span><span class="t-foot num">0:48</span></div>
+          <div style="margin-top:30px" data-score="snow" data-o='{"from":4,"count":2,"sp":6.2,"top":3,"bottom":3,"barNumbers":true,"final":false,"reveal":{"bar":5,"t":6},"cursor":{"bar":5,"t":6}}'></div>
+        </div>
+        <div class="abs" style="top:568px;left:24px;right:24px">
+          <div class="row g12" style="height:40px"><span class="radio on"><i data-ic="check"></i></span><span class="t-body">Cleaned up hum and hiss</span></div>
+          <div class="row g12" style="height:40px"><span class="radio on"><i data-ic="check"></i></span><span class="t-body">Found 212 notes</span></div>
+          <div class="row g12" style="height:40px"><span class="radio" style="box-shadow:inset 0 0 0 1.5px var(--fjord)"><span style="width:8px;height:8px;border-radius:4px;background:var(--fjord)"></span></span><span class="t-head">Writing bar 6 of 8</span></div>
+        </div>
+        <div class="abs center t-foot" style="bottom:112px;left:40px;right:40px">Everything happens on this iPhone.<br>Nothing is uploaded.</div>
+        <div class="abs" style="bottom:42px;left:24px;right:24px"><button class="btn fog">Cancel</button></div>
+      </div>
+      <figcaption><b>Transcribing.</b> Waveform fills, bars appear.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 04 SCORE ================= -->
+<section class="block" id="s04">
+  <div class="block-head"><span class="num">04</span><div><h2>Score</h2><p>Full-bleed paper. Tempo, key and metre are stated once, in the notation, where a musician looks for them. Controls float on glass and get out of the way. The cursor is a single fjord line; sounding notes turn fjord.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone paper">
+        <div class="nav"><button class="gbtn glass"><i data-ic="back"></i></button><div class="row g8"><button class="gbtn glass"><i data-ic="pencil"></i></button><button class="gbtn glass"><i data-ic="share"></i></button><button class="gbtn glass"><i data-ic="more"></i></button></div></div>
+        <div class="abs center" style="top:118px;left:0;right:0">
+          <h1 class="serif" style="font:600 30px/36px var(--serif);letter-spacing:-.01em">First Snow</h1>
+          <div class="eyebrow" style="margin-top:6px">G major · 4/4 · 8 bars</div>
+        </div>
+        <div class="abs" style="top:186px;left:14px;right:14px">
+          <div data-score="snow" data-o='{"from":0,"count":2,"sp":6.5,"time":true,"tempo":true,"top":4.6,"bottom":3}'></div>
+          <div data-score="snow" data-o='{"from":2,"count":2,"sp":6.5,"top":3.4,"bottom":3,"barNumbers":true,"cursor":{"bar":2,"t":6}}'></div>
+          <div data-score="snow" data-o='{"from":4,"count":2,"sp":6.5,"top":3.4,"bottom":3,"barNumbers":true}'></div>
+          <div data-score="snow" data-o='{"from":6,"count":2,"sp":6.5,"top":3.4,"bottom":3,"barNumbers":true}'></div>
+        </div>
+        <div class="glass abs" style="left:12px;right:12px;bottom:24px;height:112px;border-radius:34px;padding:16px 18px 0;z-index:30">
+          <div class="row g8"><span class="t-foot num" style="color:var(--ink);font-weight:500">0:08</span>
+            <div class="sp" style="height:20px;position:relative">
+              <div style="position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:rgba(22,27,32,.12)"></div>
+              <div style="position:absolute;left:0;width:30%;top:8px;height:4px;border-radius:2px;background:var(--fjord)"></div>
+              <div style="position:absolute;left:30%;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:#fff;box-shadow:0 0 0 .5px rgba(22,27,32,.12),0 2px 6px rgba(22,27,32,.2)"></div>
+            </div>
+            <span class="t-foot num">0:27</span></div>
+          <div class="row" style="margin-top:6px;justify-content:space-between">
+            <span class="pill" style="background:rgba(22,27,32,.06);width:64px;justify-content:center">♩ 72</span>
+            <div class="row g16"><i data-ic="skipb" class="fill"></i><span style="width:52px;height:52px;border-radius:26px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center"><i data-ic="pause" class="fill"></i></span><i data-ic="skipf" class="fill"></i></div>
+            <span class="pill" style="background:rgba(22,27,32,.06);width:64px;justify-content:center"><i data-ic="wave" style="width:18px;height:18px"></i></span>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Score, playing.</b> Cursor in bar 3. Right pill opens Compare.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 05 EDITOR ================= -->
+<section class="block" id="s05">
+  <div class="block-head"><span class="num">05</span><div><h2>Editor</h2><p>Three ways to change a pitch, all direct: drag the note, tap a key, or nudge. The staff zooms to one system so a fingertip can hit a notehead; the selected note gets a column that shows its place in time across both hands. Palettes fade while you drag.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone">
+        <div class="nav"><button class="gcap glass fjord">Done</button>
+          <div class="row glass" style="height:44px;border-radius:22px;padding:0 6px"><span class="gbtn" style="width:40px"><i data-ic="undo"></i></span><span class="gbtn stone" style="width:40px;opacity:.5"><i data-ic="redo"></i></span></div>
+          <button class="gbtn glass"><i data-ic="play" class="fill"></i></button></div>
+        <div class="abs paper" style="top:112px;left:0;right:0;height:300px;box-shadow:0 .5px 0 rgba(22,27,32,.1),0 -.5px 0 rgba(22,27,32,.1);overflow:hidden">
+          <div class="row" style="padding:14px 20px 0"><span class="eyebrow">Bar 2 of 8</span><span class="sp"></span><div class="mini"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="abs" style="top:50px;left:14px;width:540px" data-score="snow" data-o='{"from":1,"count":2,"sp":9.6,"top":3.6,"bottom":3,"final":false,"selected":"rh-1-1","width":540}'></div>
+        </div>
+        <div class="abs row" style="top:426px;left:20px;right:16px">
+          <div class="sp"><div class="serif" style="font:600 30px/34px var(--serif)">E5</div><div class="t-foot">Quarter note · beat 2 · right hand</div></div>
+          <div class="stepper" style="background:var(--paper);box-shadow:0 0 0 .5px rgba(22,27,32,.07);height:44px;border-radius:22px"><b style="height:44px"><i data-ic="down"></i></b><b style="height:44px"><i data-ic="up"></i></b></div>
+        </div>
+        <div class="pal abs" style="top:494px;left:16px;right:16px">
+          <span class="k" data-note="16"></span><span class="k" data-note="8"></span><span class="k on" data-note="4"></span><span class="k" data-note="2"></span><span class="k" data-note="1"></span><span class="k sep"></span><span class="k" data-note="dot"></span><span class="k" data-note="rest"></span>
+        </div>
+        <div class="pal abs" style="top:560px;left:16px;right:16px">
+          <span class="k">♯</span><span class="k">♭</span><span class="k">♮</span><span class="k sep"></span><span class="k"><i data-ic="tie"></i></span><span class="k"><small>RH</small></span><span class="k"><i data-ic="plus"></i></span><span class="k sep"></span><span class="k red"><i data-ic="trash"></i></span>
+        </div>
+        <div class="kbwrap" style="height:216px">
+          <div class="row" style="height:32px;padding:0 20px"><span class="eyebrow">C4 – C6</span><span class="sp"></span><div style="width:120px;height:4px;border-radius:2px;background:var(--mist);position:relative"><div style="position:absolute;left:44%;width:28%;top:0;bottom:0;border-radius:2px;background:var(--slate)"></div></div></div>
+          <div data-kb data-o='{"from":60,"to":84,"height":184,"pad":30,"active":[76]}'></div>
+        </div>
+      </div>
+      <figcaption><b>Note selected.</b> E5 in bar 2: halo, time column, lit key, duration and tools.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="nav"><button class="gcap glass fjord">Done</button>
+          <div class="row glass" style="height:44px;border-radius:22px;padding:0 6px"><span class="gbtn" style="width:40px"><i data-ic="undo"></i></span><span class="gbtn stone" style="width:40px;opacity:.5"><i data-ic="redo"></i></span></div>
+          <button class="gbtn glass"><i data-ic="play" class="fill"></i></button></div>
+        <div class="abs paper" style="top:112px;left:0;right:0;height:300px;box-shadow:0 .5px 0 rgba(22,27,32,.1),0 -.5px 0 rgba(22,27,32,.1);overflow:hidden">
+          <div class="row" style="padding:14px 20px 0"><span class="eyebrow">Bar 2 of 8</span><span class="sp"></span><div class="mini"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="abs" style="top:50px;left:14px;width:540px" data-score="snow" data-o='{"from":1,"count":2,"sp":9.6,"top":3.6,"bottom":3,"final":false,"drag":{"id":"rh-1-1","to":"G5"},"width":540}'></div>
+        </div>
+        <div class="abs row" style="top:426px;left:20px;right:16px">
+          <div class="sp"><div class="serif fjord" style="font:600 30px/34px var(--serif)">G5 <span class="stone" style="font:400 17px/22px var(--sans)">from E5</span></div><div class="t-foot">Up a minor third · snaps to G major</div></div>
+        </div>
+        <div class="pal abs dimmed" style="top:494px;left:16px;right:16px">
+          <span class="k" data-note="16"></span><span class="k" data-note="8"></span><span class="k on" data-note="4"></span><span class="k" data-note="2"></span><span class="k" data-note="1"></span><span class="k sep"></span><span class="k" data-note="dot"></span><span class="k" data-note="rest"></span>
+        </div>
+        <div class="pal abs dimmed" style="top:560px;left:16px;right:16px">
+          <span class="k">♯</span><span class="k">♭</span><span class="k">♮</span><span class="k sep"></span><span class="k"><i data-ic="tie"></i></span><span class="k"><small>RH</small></span><span class="k"><i data-ic="plus"></i></span><span class="k sep"></span><span class="k red"><i data-ic="trash"></i></span>
+        </div>
+        <div class="kbwrap" style="height:216px">
+          <div class="row" style="height:32px;padding:0 20px"><span class="eyebrow">C4 – C6</span><span class="sp"></span><div style="width:120px;height:4px;border-radius:2px;background:var(--mist);position:relative"><div style="position:absolute;left:44%;width:28%;top:0;bottom:0;border-radius:2px;background:var(--slate)"></div></div></div>
+          <div data-kb data-o='{"from":60,"to":84,"height":184,"pad":30,"active":[79],"ghost":[76]}'></div>
+        </div>
+      </div>
+      <figcaption><b>Dragging a pitch.</b> Ghost stays at E5, label follows the finger, the key lights and sounds, tools recede.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 06 COMPARE ================= -->
+<section class="block" id="s06">
+  <div class="block-head"><span class="num">06</span><div><h2>Compare</h2><p>Trust comes from hearing both. Grey smudges are what the model heard, crisp bars are what it wrote. Where there is a smudge and no bar, the app offers the note instead of hiding the doubt.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone">
+        <div class="nav"><button class="gbtn glass"><i data-ic="back"></i></button><span class="t-head">Compare</span><button class="gbtn glass"><i data-ic="pencil"></i></button></div>
+        <div class="abs" style="top:118px;left:16px;right:16px"><div class="seg"><span>Recording</span><span class="on">Both</span><span>Score</span></div></div>
+        <div class="card abs" style="top:172px;left:16px;right:16px;height:496px;overflow:hidden">
+          <div class="row eyebrow" style="height:28px;padding:0 0 0 40px;font-size:10px"><span style="width:50%">Bar 1</span><span>Bar 2</span></div>
+          <div class="abs" style="top:28px;left:0;width:28px;height:64px;display:flex;align-items:center;justify-content:center"><i data-ic="mic" style="width:16px;height:16px;color:var(--stone)"></i></div>
+          <div class="abs" style="top:28px;left:28px;right:0" data-wave data-o='{"height":64,"from":0,"count":2,"step":3,"bar":1.5,"col":"#8B949B"}'></div>
+          <div class="abs hairline" style="top:100px;left:0;right:0"></div>
+          <div class="abs eyebrow" style="top:101px;left:0;width:28px;height:394px;font-size:9px;letter-spacing:0;text-align:center"><span class="abs" style="left:0;right:0;top:106px">C5</span><span class="abs" style="left:0;right:0;top:207px">C4</span><span class="abs" style="left:0;right:0;top:308px">C3</span></div>
+          <div class="abs" style="top:101px;left:28px;right:0" data-roll data-o='{"height":395,"from":0,"count":2,"missed":{"t":20,"midi":67}}'></div>
+          <div class="abs" style="top:0;bottom:0;left:171px;width:1.5px;background:var(--fjord)"></div>
+          <div class="abs glass row g8" style="top:276px;left:142px;height:34px;border-radius:17px;padding:0 6px 0 12px;font:500 12px/16px var(--sans);white-space:nowrap">Heard, not written<span class="pill fj" style="height:24px;padding:0 10px;font-size:12px">Add</span></div>
+        </div>
+        <div class="abs row g12" style="top:690px;left:20px;right:20px">
+          <i data-ic="mic" style="color:var(--slate)"></i>
+          <div class="sp" style="height:20px;position:relative">
+            <div style="position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:var(--mist)"></div>
+            <div style="position:absolute;left:50%;top:5px;width:1.5px;height:10px;background:var(--stone)"></div>
+            <div style="position:absolute;left:62%;top:-2px;width:24px;height:24px;margin-left:-12px;border-radius:12px;background:#fff;box-shadow:0 0 0 .5px rgba(22,27,32,.12),0 2px 6px rgba(22,27,32,.2)"></div>
+          </div>
+          <i data-ic="notes" style="color:var(--fjord)"></i>
+        </div>
+        <div class="abs row" style="bottom:36px;left:20px;right:20px;justify-content:space-between">
+          <span class="pill" style="background:var(--paper);box-shadow:0 0 0 .5px var(--hair);width:72px;justify-content:center;height:36px;border-radius:18px"><i data-ic="loop" style="width:18px;height:18px"></i></span>
+          <div class="row g16"><i data-ic="skipb" class="fill"></i><span style="width:60px;height:60px;border-radius:30px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center"><i data-ic="pause" class="fill" style="width:26px;height:26px"></i></span><i data-ic="skipf" class="fill"></i></div>
+          <span class="pill num" style="background:var(--paper);box-shadow:0 0 0 .5px var(--hair);width:72px;justify-content:center;height:36px;border-radius:18px">0.75×</span>
+        </div>
+      </div>
+      <figcaption><b>Compare.</b> Recording above, transcription below, one playhead. Slider balances the two.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 07 SETTINGS ================= -->
+<section class="block" id="s07">
+  <div class="block-head"><span class="num">07</span><div><h2>Transcription settings</h2><p>A sheet over the score, because the settings belong to this piece. The hand split is set on a keyboard, not with a number. Changing anything asks for a new pass and says what it costs.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone paper">
+        <div class="abs center" style="top:70px;left:0;right:0"><h1 class="serif" style="font:600 22px/28px var(--serif)">First Snow</h1></div>
+        <div class="dim"></div>
+        <div class="sheet" style="top:66px">
+          <div class="grab"></div>
+          <div class="row" style="padding:14px 16px 6px 20px"><h2 class="t-title sp">Transcription</h2><button class="gbtn" style="background:var(--fog);width:36px;height:36px"><i data-ic="close" style="width:16px;height:16px;stroke-width:2.2"></i></button></div>
+          <div class="group" style="margin:10px 16px 0">
+            <div class="grow"><div class="l t-body">Tempo<small>Detected 71.6</small></div><div class="stepper"><b>−</b></div><div class="num t-head" style="width:38px;text-align:center">72</div><div class="stepper"><b>+</b></div></div>
+            <div class="grow"><div class="l t-body">Time</div><div class="seg" style="width:196px"><span>2/4</span><span>3/4</span><span class="on">4/4</span><span>6/8</span></div></div>
+            <div class="grow"><div class="l t-body">Key<small>Detected</small></div><span class="val">G major <i data-ic="updown" style="width:16px;height:16px"></i></span></div>
+            <div class="grow"><div class="l t-body">Shortest note</div><div class="seg" style="width:150px"><span>♪</span><span class="on">16th</span><span>32nd</span></div></div>
+          </div>
+          <div class="group" style="margin:14px 16px 0;padding-bottom:0;overflow:hidden">
+            <div class="grow" style="min-height:48px"><div class="l t-body">Hand split<small>Notes below go to the left hand</small></div><span class="val">Middle C</span></div>
+            <div data-kb data-o='{"from":48,"to":76,"height":92,"split":60,"labels":false}'></div>
+          </div>
+          <div class="group" style="margin:14px 16px 0">
+            <div class="grow"><div class="l t-body">Noise filter<small>Removes hum, hiss and birdsong</small></div><span class="toggle on"></span></div>
+          </div>
+          <div class="abs" style="bottom:34px;left:16px;right:16px"><p class="t-foot center" style="margin-bottom:12px">Replaces the score. Your 3 edits will be kept where the notes still match.</p><button class="btn ink">Transcribe again</button></div>
+        </div>
+      </div>
+      <figcaption><b>Settings sheet.</b> Tempo and noise filter today; time, key, shortest note and hand split later.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 08 EXPORT ================= -->
+<section class="block" id="s08">
+  <div class="block-head"><span class="num">08</span><div><h2>Export and share</h2><p>You see the page you are about to send. Four formats, each described by what it is for, not by its file extension.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone paper">
+        <div class="abs center" style="top:70px;left:0;right:0"><h1 class="serif" style="font:600 22px/28px var(--serif)">First Snow</h1></div>
+        <div class="dim"></div>
+        <div class="sheet" style="top:66px">
+          <div class="grab"></div>
+          <div class="row" style="padding:14px 16px 6px 20px"><h2 class="t-title sp">Share</h2><button class="gbtn" style="background:var(--fog);width:36px;height:36px"><i data-ic="close" style="width:16px;height:16px;stroke-width:2.2"></i></button></div>
+          <div style="display:flex;justify-content:center;gap:14px;margin-top:10px">
+            <div class="paper" style="width:170px;height:240px;border-radius:4px;box-shadow:0 0 0 .5px rgba(22,27,32,.1),0 14px 30px -10px rgba(22,27,32,.25);padding:16px 16px 0">
+              <div class="center serif" style="font:600 10px/12px var(--serif);margin-bottom:6px">First Snow</div>
+              <div data-score="snow" data-o='{"from":0,"count":2,"sp":2.5,"width":138,"time":true,"top":2.2,"bottom":2.6,"gap":5}'></div>
+              <div data-score="snow" data-o='{"from":2,"count":2,"sp":2.5,"width":138,"top":2.2,"bottom":2.6,"gap":5}'></div>
+              <div data-score="snow" data-o='{"from":4,"count":2,"sp":2.5,"width":138,"top":2.2,"bottom":2.6,"gap":5}'></div>
+              <div data-score="snow" data-o='{"from":6,"count":2,"sp":2.5,"width":138,"top":2.2,"bottom":2.6,"gap":5}'></div>
+            </div>
+          </div>
+          <div class="center t-foot" style="margin-top:12px">A4 · 1 page</div>
+          <div class="group" style="margin:16px 16px 0">
+            <div class="grow"><span class="tile"><i data-ic="doc"></i></span><div class="l t-head">Sheet music<small>PDF, ready to print</small></div><span class="radio on"><i data-ic="check"></i></span></div>
+            <div class="grow"><span class="tile"><i data-ic="notes"></i></span><div class="l t-head">Editable score<small>MusicXML for MuseScore or Dorico</small></div><span class="radio"></span></div>
+            <div class="grow"><span class="tile"><i data-ic="roll"></i></span><div class="l t-head">MIDI<small>For GarageBand, Logic and keyboards</small></div><span class="radio"></span></div>
+            <div class="grow"><span class="tile"><i data-ic="wave"></i></span><div class="l t-head">Recording<small>The original audio, M4A · 0:27</small></div><span class="radio"></span></div>
+          </div>
+          <div class="abs" style="bottom:34px;left:16px;right:16px"><button class="btn ink"><i data-ic="share" style="width:20px;height:20px"></i>Share PDF</button></div>
+        </div>
+      </div>
+      <figcaption><b>Share sheet.</b> Live page preview, one format at a time, then the system share sheet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 09 FIRST RUN ================= -->
+<section class="block" id="s09">
+  <div class="block-head"><span class="num">09</span><div><h2>First run and microphone</h2><p>Two screens, then you are playing. The first shows the result before asking for anything. The second says why the microphone is needed and what does not happen with the sound.</p></div></div>
+  <div class="frames">
+    <figure>
+      <div class="phone paper">
+        <div class="abs" style="top:120px;left:20px;width:520px" data-score="snow" data-o='{"from":0,"count":2,"sp":8.4,"time":true,"top":3,"bottom":3,"width":520,"final":false,"cursor":{"bar":0,"t":12}}'></div>
+        <div class="abs" style="top:100px;right:0;width:120px;height:240px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)"></div>
+        <div class="abs" style="top:372px;left:28px;right:28px">
+          <div class="eyebrow">MCNotes</div>
+          <h1 style="font:600 44px/48px var(--serif);letter-spacing:-.02em;margin-top:10px">Play it.<br>Read it back.</h1>
+          <p class="t-body slate" style="margin-top:14px">Record your piano. Get sheet music you can correct, play back and share.</p>
+        </div>
+        <div class="abs" style="top:612px;left:28px;right:28px">
+          <div class="row g12" style="height:34px"><i data-ic="lock" class="fjord"></i><span class="t-call">Offline. Nothing leaves your iPhone.</span></div>
+          <div class="row g12" style="height:34px"><i data-ic="doc" class="fjord"></i><span class="t-call">Exports PDF, MusicXML and MIDI.</span></div>
+        </div>
+        <div class="abs" style="bottom:42px;left:24px;right:24px"><button class="btn ink">Continue</button></div>
+      </div>
+      <figcaption><b>Welcome.</b> The product, shown, in one sentence.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone">
+        <div class="abs" style="top:150px;left:50%;margin-left:-110px;width:220px;height:220px">
+          <div class="abs" style="inset:0;border-radius:50%;background:var(--fjord-wash);opacity:.45"></div>
+          <div class="abs" style="inset:30px;border-radius:50%;background:var(--fjord-wash);opacity:.8"></div>
+          <div class="abs" style="inset:62px;border-radius:50%;background:var(--fjord);color:#fff;display:flex;align-items:center;justify-content:center"><i data-ic="mic" style="width:40px;height:40px;stroke-width:1.5"></i></div>
+        </div>
+        <div class="abs center" style="top:414px;left:32px;right:32px">
+          <h1 class="t-display" style="font-size:30px;line-height:36px">Let MCNotes hear<br>your piano</h1>
+          <p class="t-body slate" style="margin-top:12px">The microphone is used only while you record, and only to write down the notes.</p>
+        </div>
+        <div class="group abs" style="top:590px;left:24px;right:24px">
+          <div class="grow" style="min-height:48px"><i data-ic="check" class="fjord"></i><span class="t-call">Sound is analysed on this iPhone</span></div>
+          <div class="grow" style="min-height:48px"><i data-ic="check" class="fjord"></i><span class="t-call">Nothing is uploaded or shared</span></div>
+        </div>
+        <div class="abs" style="bottom:28px;left:24px;right:24px"><button class="btn ink">Allow microphone</button><button class="btn quiet" style="height:44px;margin-top:4px">Not now</button></div>
+      </div>
+      <figcaption><b>Microphone.</b> Shown before the system prompt, on first tap of Record.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 10 IPAD ================= -->
+<section class="block" id="s10">
+  <div class="block-head"><span class="num">10</span><div><h2>iPad</h2><p>Same parts, more of them on screen at once. The library becomes a sidebar, the score gets four bars per system, the editor keeps a full-width keyboard and moves the palettes into an inspector, so nothing covers the music.</p></div></div>
+
+  <figure style="margin-bottom:56px"><div class="fitbox"><div class="fit">
+    <div class="pad paper">
+      <!-- sidebar -->
+      <div class="abs" style="top:0;bottom:0;left:0;width:344px;background:var(--snow);box-shadow:inset -.5px 0 0 rgba(22,27,32,.12)">
+        <div class="abs row" style="top:38px;left:20px;right:16px"><h1 class="t-display sp" style="font-size:30px">Recordings</h1><button class="gbtn glass" style="width:40px;height:40px"><i data-ic="search"></i></button></div>
+        <div class="abs" style="top:100px;left:12px;right:12px">
+          <div class="eyebrow" style="margin:0 8px 8px">Today</div>
+          <div style="padding:12px 14px;border-radius:18px;margin-bottom:6px">
+            <div style="height:40px;display:flex;align-items:center" data-wave data-o='{"height":32,"live":true,"col":"#B9C0C2","step":4}'></div>
+            <div class="row" style="margin-top:8px"><div class="sp"><div class="t-head" style="font-size:15px">24 December, 16:12</div><div class="t-foot">0:48 · Not written down yet</div></div></div>
+          </div>
+          <div class="card" style="padding:12px 14px;border-radius:18px;margin-bottom:6px;box-shadow:0 0 0 1.5px var(--fjord)">
+            <div style="height:42px" data-score="snow" data-o='{"single":true,"sp":4.6,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:8px"><div class="sp"><div class="t-head" style="font-size:15px">First Snow</div><div class="t-foot">G major · 4/4 · ♩ 72</div></div><span class="t-foot num">0:27</span></div>
+          </div>
+          <div class="eyebrow" style="margin:16px 8px 8px">Earlier this week</div>
+          <div style="padding:12px 14px;border-radius:18px;margin-bottom:6px">
+            <div style="height:42px" data-score="waltz" data-o='{"final":false,"single":true,"sp":4.6,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:8px"><div class="sp"><div class="t-head" style="font-size:15px">Waltz in A minor</div><div class="t-foot">A minor · 3/4 · ♩ 132</div></div><span class="t-foot num">1:42</span></div>
+          </div>
+          <div style="padding:12px 14px;border-radius:18px;margin-bottom:6px">
+            <div style="height:42px" data-score="lullaby" data-o='{"final":false,"single":true,"sp":4.6,"time":true,"top":2.6,"bottom":2}'></div>
+            <div class="row" style="margin-top:8px"><div class="sp"><div class="t-head" style="font-size:15px">Lullaby for Elsa</div><div class="t-foot">D major · 4/4 · ♩ 60</div></div><span class="t-foot num">2:05</span></div>
+          </div>
+        </div>
+        <div class="abs" style="left:0;right:.5px;bottom:0;height:150px;background:linear-gradient(rgba(246,247,245,0),var(--snow) 60%)"></div>
+        <div class="rec glass abs" style="bottom:28px;left:50%;margin-left:-36px;width:72px;height:72px"><i style="width:54px;height:54px"></i></div>
+      </div>
+      <!-- detail -->
+      <div class="abs row g8" style="top:38px;right:20px"><button class="gbtn glass"><i data-ic="wave"></i></button><button class="gbtn glass"><i data-ic="sliders"></i></button><button class="gbtn glass"><i data-ic="share"></i></button><button class="gcap glass fjord"><i data-ic="pencil" style="width:18px;height:18px;margin-right:6px"></i>Edit</button></div>
+      <div class="abs center" style="top:104px;left:344px;right:0">
+        <h1 style="font:600 38px/44px var(--serif);letter-spacing:-.015em">First Snow</h1>
+        <div class="eyebrow" style="margin-top:8px">Recorded 24 December 2026</div>
+      </div>
+      <div class="abs" style="top:196px;left:404px;right:60px">
+        <div data-score="snow" data-o='{"from":0,"count":4,"sp":7.4,"time":true,"tempo":true,"top":4.6,"bottom":3.4,"cursor":{"bar":2,"t":6}}'></div>
+        <div data-score="snow" data-o='{"from":4,"count":4,"sp":7.4,"top":4,"bottom":3.4,"barNumbers":true}'></div>
+      </div>
+      <div class="glass abs row g16" style="left:532px;right:188px;bottom:34px;height:72px;border-radius:36px;padding:0 22px 0 12px">
+        <span style="width:48px;height:48px;border-radius:24px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:none"><i data-ic="pause" class="fill"></i></span>
+        <span class="t-foot num" style="color:var(--ink);font-weight:500">0:08</span>
+        <div class="sp" style="height:20px;position:relative">
+          <div style="position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:rgba(22,27,32,.12)"></div>
+          <div style="position:absolute;left:0;width:30%;top:8px;height:4px;border-radius:2px;background:var(--fjord)"></div>
+          <div style="position:absolute;left:30%;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:#fff;box-shadow:0 0 0 .5px rgba(22,27,32,.12),0 2px 6px rgba(22,27,32,.2)"></div>
+        </div>
+        <span class="t-foot num">0:27</span>
+        <span class="pill" style="background:rgba(22,27,32,.06)">♩ 72</span>
+      </div>
+    </div>
+  </div></div><figcaption><b>iPad · Library and score.</b> NavigationSplitView. The whole piece fits on one page; transport floats.</figcaption></figure>
+
+  <figure style="margin-bottom:56px"><div class="fitbox"><div class="fit">
+    <div class="pad paper">
+      <div class="abs row" style="top:38px;left:20px;right:320px"><button class="gcap glass fjord">Done</button>
+        <span class="sp"></span>
+        <div class="seg glass" style="width:230px;border-radius:22px;padding:4px;height:44px"><span class="on" style="line-height:36px;border-radius:18px">Select</span><span style="line-height:36px">Add</span><span style="line-height:36px">Erase</span></div>
+        <span class="sp"></span>
+        <div class="row glass" style="height:44px;border-radius:22px;padding:0 6px;margin-right:8px"><span class="gbtn" style="width:40px"><i data-ic="undo"></i></span><span class="gbtn stone" style="width:40px;opacity:.5"><i data-ic="redo"></i></span></div>
+        <button class="gbtn glass"><i data-ic="play" class="fill"></i></button></div>
+      <div class="abs center" style="top:98px;left:0;right:300px"><h1 style="font:600 28px/34px var(--serif);letter-spacing:-.01em">First Snow</h1></div>
+      <div class="abs" style="top:142px;left:52px;width:776px">
+        <div data-score="snow" data-o='{"from":0,"count":4,"sp":8.6,"time":true,"tempo":true,"top":4.4,"bottom":3,"selected":"rh-1-1"}'></div>
+        <div data-score="snow" data-o='{"from":4,"count":4,"sp":8.6,"top":3.6,"bottom":3,"barNumbers":true}'></div>
+      </div>
+      <!-- inspector -->
+      <div class="abs" style="top:0;bottom:0;right:0;width:300px;background:var(--snow);box-shadow:inset .5px 0 0 rgba(22,27,32,.12);padding:44px 20px 0">
+        <div class="eyebrow">Note</div>
+        <div class="row" style="margin-top:6px"><div class="sp"><div style="font:600 40px/44px var(--serif)">E5</div></div>
+          <div class="stepper" style="background:var(--paper);box-shadow:0 0 0 .5px rgba(22,27,32,.07);height:40px;border-radius:20px"><b style="height:40px"><i data-ic="down"></i></b><b style="height:40px"><i data-ic="up"></i></b></div></div>
+        <div class="t-foot" style="margin-top:2px">Bar 2 · beat 2 · right hand</div>
+        <div class="eyebrow" style="margin-top:26px">Length</div>
+        <div class="pal" style="margin-top:8px"><span class="k" data-note="16"></span><span class="k" data-note="8"></span><span class="k on" data-note="4"></span><span class="k" data-note="2"></span><span class="k" data-note="1"></span></div>
+        <div class="pal" style="margin-top:8px"><span class="k" data-note="dot"></span><span class="k" data-note="rest"></span><span class="k"><i data-ic="tie"></i></span></div>
+        <div class="eyebrow" style="margin-top:26px">Accidental</div>
+        <div class="pal" style="margin-top:8px"><span class="k">♯</span><span class="k">♭</span><span class="k">♮</span></div>
+        <div class="eyebrow" style="margin-top:26px">Hand</div>
+        <div class="seg" style="margin-top:8px;background:var(--paper);box-shadow:0 0 0 .5px rgba(22,27,32,.07);padding:4px;border-radius:14px"><span style="line-height:36px;border-radius:10px">Left</span><span class="on" style="line-height:36px;border-radius:10px;background:var(--ink);color:#fff">Right</span></div>
+        <button class="btn" style="margin-top:28px;height:48px;background:var(--lingon-wash);color:var(--lingon)"><i data-ic="trash" style="width:20px;height:20px"></i>Delete note</button>
+      </div>
+      <div class="kbwrap" style="height:158px;right:300px">
+        <div data-kb data-o='{"from":36,"to":96,"height":158,"pad":26,"active":[76]}'></div>
+      </div>
+    </div>
+  </div></div><figcaption><b>iPad · Editor.</b> Two systems in view, inspector at the right, five-octave keyboard below. Pencil taps select; Pencil drags change pitch.</figcaption></figure>
+
+  <figure><div class="fitbox"><div class="fit">
+    <div class="pad">
+      <div class="abs row" style="top:38px;left:20px;right:20px"><button class="gbtn glass"><i data-ic="back"></i></button><span class="sp"></span><div class="seg" style="width:340px"><span>Recording</span><span class="on">Both</span><span>Score</span></div><span class="sp"></span><button class="gcap glass fjord"><i data-ic="pencil" style="width:18px;height:18px;margin-right:6px"></i>Edit</button></div>
+      <div class="card abs" style="top:102px;left:20px;right:20px;height:560px;overflow:hidden">
+        <div class="row eyebrow" style="height:30px;padding:0 0 0 52px;font-size:10px"><span style="width:25%">Bar 1</span><span style="width:25%">Bar 2</span><span style="width:25%">Bar 3</span><span>Bar 4</span></div>
+        <div class="abs" style="top:30px;left:0;width:40px;height:84px;display:flex;align-items:center;justify-content:center"><i data-ic="mic" style="width:18px;height:18px;color:var(--stone)"></i></div>
+        <div class="abs" style="top:30px;left:40px;right:0" data-wave data-o='{"height":84,"from":0,"count":4,"step":3,"bar":1.5,"col":"#8B949B"}'></div>
+        <div class="abs hairline" style="top:122px;left:0;right:0"></div>
+        <div class="abs eyebrow" style="top:123px;left:0;width:40px;height:436px;font-size:10px;letter-spacing:0;text-align:center"><span class="abs" style="left:0;right:0;top:118px">C5</span><span class="abs" style="left:0;right:0;top:229px">C4</span><span class="abs" style="left:0;right:0;top:341px">C3</span></div>
+        <div class="abs" style="top:123px;left:40px;right:0" data-roll data-o='{"height":437,"from":0,"count":4,"missed":{"t":20,"midi":67}}'></div>
+        <div class="abs" style="top:0;bottom:0;left:269px;width:1.5px;background:var(--fjord)"></div>
+        <div class="abs glass row g8" style="top:316px;left:396px;height:34px;border-radius:17px;padding:0 6px 0 12px;font:500 12px/16px var(--sans);white-space:nowrap">Heard, not written<span class="pill fj" style="height:24px;padding:0 10px;font-size:12px">Add</span></div>
+      </div>
+      <div class="abs row g16" style="bottom:44px;left:40px;right:40px">
+        <span class="pill" style="background:var(--paper);box-shadow:0 0 0 .5px var(--hair);height:36px;border-radius:18px;padding:0 16px"><i data-ic="loop" style="width:18px;height:18px"></i>Loop bars 1–4</span>
+        <span class="pill num" style="background:var(--paper);box-shadow:0 0 0 .5px var(--hair);height:36px;border-radius:18px;padding:0 16px">0.75×</span>
+        <span class="sp"></span>
+        <i data-ic="skipb" class="fill"></i><span style="width:60px;height:60px;border-radius:30px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center"><i data-ic="pause" class="fill" style="width:26px;height:26px"></i></span><i data-ic="skipf" class="fill"></i>
+        <span class="sp"></span>
+        <i data-ic="mic" style="color:var(--slate)"></i>
+        <div style="width:240px;height:20px;position:relative">
+          <div style="position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:var(--mist)"></div>
+          <div style="position:absolute;left:50%;top:5px;width:1.5px;height:10px;background:var(--stone)"></div>
+          <div style="position:absolute;left:62%;top:-2px;width:24px;height:24px;margin-left:-12px;border-radius:12px;background:#fff;box-shadow:0 0 0 .5px rgba(22,27,32,.12),0 2px 6px rgba(22,27,32,.2)"></div>
+        </div>
+        <i data-ic="notes" style="color:var(--fjord)"></i>
+      </div>
+    </div>
+  </div></div><figcaption><b>iPad · Compare.</b> Four bars across; the same lanes, wider.</figcaption></figure>
+</section>
+
+</div>
+
+<script>
+/* MCNotes design mockups — tiny notation engraver.
+   Draws grand-staff systems, keyboards, waveforms and piano rolls as inline SVG.
+   Mockup-only: the real app should engrave with a SMuFL font (Bravura or Leland). */
+(function () {
+  const INK = '#161B20', FJORD = '#235F7A', FJORD2 = '#6E9FB2', STONE = '#8B949B', MIST = '#DFE3DF';
+  const LET = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 }, SEMI = [0, 2, 4, 5, 7, 9, 11];
+  const SHARPS = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
+  const MUSIC_FONT = "'Apple Symbols','Noto Music','Bravura Text','Segoe UI Symbol',serif";
+  const NUM_FONT = "'Bodoni 72','Didot','Bodoni MT','Times New Roman',serif";
+  // Calibration of the system clef glyphs, in staff spaces.
+  const CLEF = { g: { fs: 9.7, dx: 0.3, dy: 0.82 }, f: { fs: 5.5, dx: 0.45, dy: -0.5 } };
+
+  const PIECES = {
+    snow: {
+      key: 1, time: [4, 4], tempo: 72, bars: [
+        ['D5:4 B4:2 D5:2 G5:8', 'G2:2 D3:2 B3:2 D3:2 G3:2 D3:2 B3:2 D3:2'],
+        ['F#5:4 E5:4 B4:8', 'E2:2 B2:2 G3:2 B2:2 E3:2 B2:2 G3:2 B2:2'],
+        ['E5:2 D5:2 C5:2 E5:2 G5:6 F#5:2', 'C3:2 G3:2 C4:2 G3:2 E3:2 G3:2 C4:2 G3:2'],
+        ['F#5:6 E5:2 D5:8', 'D3:2 A3:2 D4:2 A3:2 F#3:2 A3:2 D4:2 A3:2'],
+        ['B5:4 A5:2 G5:2 D5:4 B4:4', 'G2:2 D3:2 B3:2 D3:2 G3:2 D3:2 B3:2 D3:2'],
+        ['C5:2 E5:2 A5:4 G5:2 E5:2 C5:4', 'A2:2 E3:2 C4:2 E3:2 A3:2 E3:2 C4:2 E3:2'],
+        ['B4:4 A4:2 C5:2 F#4:6 A4:2', 'D3:2 A3:2 C4:2 A3:2 F#3:2 A3:2 C4:2 A3:2'],
+        ['D4+G4+B4:16', 'G2:2 D3:2 G3:2 B3:2 G2:8']
+      ]
+    },
+    waltz: { key: 0, time: [3, 4], tempo: 132, bars: [['A4:4 C5:2 E5:2 A5:4', ''], ['G#5:6 F5:2 E5:4', '']] },
+    lullaby: { key: 2, time: [4, 4], tempo: 60, bars: [['F#4:4 A4:4 D5:6 C#5:2', ''], ['B4:4 A4:4 F#4:8', '']] },
+    improv: { key: 0, time: [4, 4], tempo: 96, bars: [['E5:2 G5:2 C5:1 D5:1 E5:1 G5:1 A5:4 G5:4', ''], ['F5:2 E5:2 D5:2 C5:2 D5:8', '']] },
+    empty: { key: 0, time: [4, 4], tempo: 72, bars: [['r:16', 'r:16'], ['r:16', 'r:16']] }
+  };
+
+  function P(s) {
+    const m = /^([A-G])([#b]?)(\d)$/.exec(s), l = LET[m[1]], o = +m[3];
+    return { step: o * 7 + l, acc: m[2], letter: m[1], midi: 12 * (o + 1) + SEMI[l] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0), name: s };
+  }
+  function voice(str) {
+    if (!str) return [];
+    let t = 0;
+    return str.trim().split(/\s+/).map(tok => {
+      const [a, d] = tok.split(':'), dur = +d;
+      const ev = { t, dur, rest: a === 'r', ps: a === 'r' ? [] : a.split('+').map(P) };
+      t += dur; return ev;
+    });
+  }
+  const f = n => (Math.round(n * 100) / 100);
+  function ell(cx, cy, rx, ry, deg) {
+    const a = deg * Math.PI / 180, dx = rx * Math.cos(a), dy = rx * Math.sin(a);
+    return `M${f(cx - dx)} ${f(cy - dy)}A${f(rx)} ${f(ry)} ${deg} 1 0 ${f(cx + dx)} ${f(cy + dy)}A${f(rx)} ${f(ry)} ${deg} 1 0 ${f(cx - dx)} ${f(cy - dy)}Z`;
+  }
+  function headSvg(x, y, base, sp, col, op) {
+    const o = op != null ? ` opacity="${op}"` : '';
+    if (base >= 16) return `<path fill-rule="evenodd" fill="${col}"${o} d="${ell(x, y, 0.84 * sp, 0.47 * sp, 0)}${ell(x, y, 0.42 * sp, 0.27 * sp, 55)}"/>`;
+    if (base >= 8) return `<path fill-rule="evenodd" fill="${col}"${o} d="${ell(x, y, 0.64 * sp, 0.44 * sp, -20)}${ell(x, y, 0.47 * sp, 0.2 * sp, -34)}"/>`;
+    return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(0.64 * sp)}" ry="${f(0.43 * sp)}" transform="rotate(-20 ${f(x)} ${f(y)})" fill="${col}"${o}/>`;
+  }
+  const QREST = 'M-0.25,-1.5L0.5,-0.55C0.1,-0.15 0.1,0.25 0.55,0.8C0.05,0.6 -0.4,0.75 -0.1,1.5C-0.95,1.05 -0.75,0.15 0.05,0.3L-0.6,-0.5C-0.15,-0.8 -0.1,-1.15 -0.25,-1.5Z';
+  const FLAG = 'M0,0C0.12,1.15 1.5,1.55 0.85,3.3C1.05,2.2 0.5,1.6 0,1.2Z';
+  function flagSvg(x, y, sp, up, col, n) {
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      const yy = y + (up ? 1 : -1) * i * 0.85 * sp;
+      s += `<path d="${FLAG}" fill="${col}" transform="translate(${f(x)} ${f(yy)}) scale(${f(sp)} ${f(up ? sp : -sp)})"/>`;
+    }
+    return s;
+  }
+  function sharpSvg(x, y, sp, col) {
+    const bar = c => `M-0.62 ${c + 0.33}L0.62 ${c + 0.03}L0.62 ${c - 0.33}L-0.62 ${c - 0.03}Z`;
+    return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sp)})" fill="${col}"><rect x="-0.34" y="-1.25" width="0.11" height="2.75"/><rect x="0.23" y="-1.5" width="0.11" height="2.75"/><path d="${bar(-0.5)}${bar(0.5)}"/></g>`;
+  }
+
+  function render(piece, o) {
+    o = o || {};
+    const sp = o.sp || 7, W = o.width || 360, single = !!o.single, ink = o.ink || INK;
+    const mlen = piece.time[0] * 16 / piece.time[1];
+    const grp = piece.time[1] === 8 ? 6 : (piece.time[0] === 3 ? 12 : 8);
+    const from = o.from || 0, count = o.count || 2;
+    const nz = (v, d) => v == null ? d : v;
+    const tT = nz(o.top, 4) * sp, gap = nz(o.gap, 6.5) * sp, bT = tT + 4 * sp + gap;
+    const yBot = single ? tT + 4 * sp : bT + 4 * sp;
+    const H = yBot + nz(o.bottom, 3.5) * sp;
+    const x0 = single ? 0.5 : 1.8 * sp, x1 = W - 0.75;
+    const lw = sp < 4 ? sp * 0.13 : Math.max(0.55, sp * 0.1), sw = sp < 4 ? sp * 0.15 : Math.max(0.8, sp * 0.12), hw = 0.6 * sp;
+    const U = [], S = [], N = [], O = [];
+    const keyAlt = {}; SHARPS.slice(0, piece.key).forEach(l => keyAlt[l] = '#');
+    const Y = (st, step) => st === 'rh' ? tT + (38 - step) * sp / 2 : bT + (26 - step) * sp / 2;
+    const staves = single ? ['rh'] : ['rh', 'lh'];
+    const needAcc = p => p.acc !== (keyAlt[p.letter] || '');
+    const line = (xa, ya, xb, yb, w, col, extra) => `<path d="M${f(xa)} ${f(ya)}L${f(xb)} ${f(yb)}" stroke="${col || ink}" stroke-width="${f(w)}" ${extra || ''}/>`;
+
+    staves.forEach(st => {
+      const t = st === 'rh' ? tT : bT;
+      for (let i = 0; i < 5; i++) S.push(`<path d="M${f(x0)} ${f(t + i * sp)}H${f(x1)}" stroke="${ink}" stroke-opacity=".5" stroke-width="${f(lw)}"/>`);
+    });
+    S.push(line(x0, tT, x0, yBot, lw * 1.3, ink, 'stroke-opacity=".8"'));
+    if (!single) {
+      const bx = x0 - 0.4 * sp, hh = yBot - tT, s = 0.85 * sp, m = tT + hh / 2, y = k => f(tT + k * hh);
+      S.push(`<path fill="${ink}" d="M${f(bx)} ${f(tT)}C${f(bx - 1.1 * s)} ${y(.2)} ${f(bx + .25 * s)} ${y(.38)} ${f(bx - 1.05 * s)} ${f(m)}C${f(bx + .25 * s)} ${y(.62)} ${f(bx - 1.1 * s)} ${y(.8)} ${f(bx)} ${f(yBot)}C${f(bx - .3 * s)} ${y(.8)} ${f(bx + 1.05 * s)} ${y(.62)} ${f(bx - 1.05 * s)} ${f(m)}C${f(bx + 1.05 * s)} ${y(.38)} ${f(bx - .3 * s)} ${y(.2)} ${f(bx)} ${f(tT)}Z"/>`);
+    }
+    // clefs, key, time
+    const clef = (ch, c, base) => `<text x="${f(x0 + c.dx * sp)}" y="${f(base + c.dy * sp)}" font-family="${MUSIC_FONT}" font-size="${f(c.fs * sp)}" fill="${ink}">${ch}</text>`;
+    S.push(clef('\u{1D11E}', CLEF.g, tT + 4 * sp));
+    if (!single) S.push(clef('\u{1D122}', CLEF.f, bT + 4 * sp));
+    let px = x0 + 4.0 * sp;
+    const ks = [38, 35, 39, 36, 33, 37, 34];
+    for (let i = 0; i < piece.key; i++) {
+      S.push(sharpSvg(px + 0.6 * sp, Y('rh', ks[i]), sp, ink));
+      if (!single) S.push(sharpSvg(px + 0.6 * sp, Y('lh', ks[i] - 14), sp, ink));
+      px += 1.05 * sp;
+    }
+    if (piece.key) px += 0.4 * sp;
+    if (o.time) {
+      staves.forEach(st => {
+        const t = st === 'rh' ? tT : bT;
+        [0, 1].forEach(i => S.push(`<text x="${f(px + 1.0 * sp)}" y="${f(t + (i + 1) * 2 * sp - 0.06 * sp)}" text-anchor="middle" font-family="${NUM_FONT}" font-weight="700" font-size="${f(3.55 * sp)}" fill="${ink}">${piece.time[i]}</text>`));
+      });
+      px += 2.3 * sp;
+    }
+    px += 0.3 * sp;
+    if (o.tempo) {
+      const tx = x0 + 0.6 * sp, ty = tT - 2.6 * sp, q = Math.max(sp * 0.8, 6.4);
+      S.push(headSvg(tx, ty, 4, q, ink) + line(tx + 0.58 * q, ty - 0.1 * q, tx + 0.58 * q, ty - 3.2 * q, Math.max(0.8, q * 0.13), ink));
+      S.push(`<text x="${f(tx + 1.5 * q)}" y="${f(ty + 0.45 * q)}" font-family="-apple-system,'SF Pro Text',system-ui,sans-serif" font-weight="600" font-size="${f(Math.max(11.5, sp * 1.55))}" fill="${ink}">= ${piece.tempo}</text>`);
+    }
+    if (o.barNumbers && from > 0) S.push(`<text x="${f(x0)}" y="${f(tT - 2.1 * sp)}" font-family="ui-serif,'New York','Iowan Old Style',Georgia,serif" font-style="italic" font-size="${f(Math.max(9.5, sp * 1.3))}" fill="${STONE}">${from + 1}</text>`);
+
+    const mw = (x1 - px) / count;
+    for (let k = 0; k < count; k++) {
+      const bi = from + k, bar = piece.bars[bi]; if (!bar) break;
+      const mx = px + k * mw;
+      const vs = { rh: voice(bar[0]), lh: single ? [] : voice(bar[1]) };
+      const on = new Set([0]); staves.forEach(st => vs[st].forEach(e => on.add(e.t)));
+      const ts = [...on].sort((a, b) => a - b);
+      let accPad = 0; staves.forEach(st => vs[st].forEach(e => { if (e.t === 0 && e.ps.some(needAcc)) accPad = 0.9 * sp; }));
+      const lp = 1.5 * sp + accPad, rp = 0.5 * sp, inner = mw - lp - rp;
+      const cum = [0];
+      for (let i = 0; i < ts.length; i++) cum.push(cum[i] + Math.pow((i + 1 < ts.length ? ts[i + 1] : mlen) - ts[i], 0.55));
+      const tot = cum[cum.length - 1];
+      const xAt = t => {
+        let i = ts.length - 1; while (i > 0 && ts[i] > t) i--;
+        const nx = i + 1 < ts.length ? ts[i + 1] : mlen, fr = (t - ts[i]) / (nx - ts[i]);
+        return mx + lp + inner * (cum[i] + (cum[i + 1] - cum[i]) * fr) / tot;
+      };
+      // barline
+      const last = bi === piece.bars.length - 1 && o.final !== false;
+      if (last) { S.push(line(x1 - 0.85 * sp, tT, x1 - 0.85 * sp, yBot, lw * 1.3, ink)); S.push(`<rect x="${f(x1 - 0.45 * sp)}" y="${f(tT - lw / 2)}" width="${f(0.45 * sp + 0.75)}" height="${f(yBot - tT + lw)}" fill="${ink}"/>`); }
+      else S.push(line(mx + mw, tT, mx + mw, yBot, lw * 1.3, ink, 'stroke-opacity=".8"'));
+      // cursor
+      const cur = o.cursor && o.cursor.bar === bi ? o.cursor.t : null;
+      if (cur != null) {
+        const cx = xAt(cur), gid = 'g' + Math.random().toString(36).slice(2, 8);
+        U.push(`<defs><linearGradient id="${gid}"><stop offset="0" stop-color="${FJORD}" stop-opacity="0"/><stop offset="1" stop-color="${FJORD}" stop-opacity=".14"/></linearGradient></defs><rect x="${f(cx - 5 * sp)}" y="${f(tT - 1.2 * sp)}" width="${f(5 * sp)}" height="${f(yBot - tT + 2.4 * sp)}" fill="url(#${gid})"/>`);
+        O.push(line(cx, tT - 1.6 * sp, cx, yBot + 1.6 * sp, 1.75, FJORD, 'stroke-linecap="round"') + `<circle cx="${f(cx)}" cy="${f(tT - 1.6 * sp)}" r="3.2" fill="${FJORD}"/>`);
+      }
+      const rev = o.reveal;
+      staves.forEach(st => {
+        const evs = vs[st], mid = st === 'rh' ? 34 : 22, bottom = st === 'rh' ? 30 : 18, sT = st === 'rh' ? tT : bT;
+        const info = evs.map((e, i) => {
+          const id = `${st}-${bi}-${i}`;
+          const dot = [12, 6, 3].includes(e.dur), base = dot ? e.dur * 2 / 3 : e.dur;
+          const n = { e, id, dot, base, col: ink, ps: e.ps, hidden: rev && (bi > rev.bar || (bi === rev.bar && e.t >= rev.t)) };
+          n.x = xAt(e.t);
+          if (o.selected === id || (cur != null && !e.rest && e.t <= cur && cur < e.t + e.dur)) n.col = FJORD;
+          if (o.drag && o.drag.id === id) { n.orig = n.ps; n.ps = [P(o.drag.to)]; n.col = FJORD; }
+          n.steps = n.ps.map(p => p.step).sort((a, b) => a - b);
+          n.lo = n.steps[0]; n.hi = n.steps[n.steps.length - 1];
+          return n;
+        });
+        const beamable = n => !n.e.rest && n.base <= 2 && !n.hidden;
+        const stemX = (n, up) => up ? n.x + hw - sw / 2 : n.x - hw + sw / 2;
+        function heads(n) {
+          n.ps.forEach(p => {
+            const y = Y(st, p.step);
+            for (let l = bottom + 10; l <= p.step; l += 2) N.push(line(n.x - 1.0 * sp, Y(st, l), n.x + 1.0 * sp, Y(st, l), lw * 1.2, ink, 'stroke-opacity=".7"'));
+            for (let l = bottom - 2; l >= p.step; l -= 2) N.push(line(n.x - 1.0 * sp, Y(st, l), n.x + 1.0 * sp, Y(st, l), lw * 1.2, ink, 'stroke-opacity=".7"'));
+            N.push(headSvg(n.x, y, n.base, sp, n.col));
+            if (needAcc(p)) N.push(sharpSvg(n.x - 1.45 * sp, y, sp * 0.95, n.col));
+            if (n.dot) N.push(`<circle cx="${f(n.x + 1.15 * sp)}" cy="${f((p.step - bottom) % 2 === 0 ? y - sp / 2 : y)}" r="${f(0.2 * sp)}" fill="${n.col}"/>`);
+          });
+          const hy = Y(st, n.ps[0].step);
+          if (o.selected === n.id) {
+            U.push(`<rect x="${f(n.x - 1.5 * sp)}" y="${f(tT - 1.5 * sp)}" width="${f(3 * sp)}" height="${f(yBot - tT + 3 * sp)}" rx="${f(0.8 * sp)}" fill="${FJORD}" opacity=".07"/>`);
+            U.push(`<circle cx="${f(n.x)}" cy="${f(hy)}" r="${f(1.35 * sp)}" fill="${FJORD}" fill-opacity=".14" stroke="${FJORD}" stroke-width="1.25"/>`);
+          }
+          if (n.orig) {
+            const oy = Y(st, n.orig[0].step);
+            U.push(`<rect x="${f(n.x - 1.5 * sp)}" y="${f(tT - 1.5 * sp)}" width="${f(3 * sp)}" height="${f(yBot - tT + 3 * sp)}" rx="${f(0.8 * sp)}" fill="${FJORD}" opacity=".07"/>`);
+            U.push(headSvg(n.x, oy, n.base, sp, FJORD, 0.28));
+            U.push(line(n.x, oy - 0.6 * sp, n.x, hy + 0.6 * sp, 1, FJORD, 'stroke-dasharray="2 3" stroke-opacity=".7"'));
+            U.push(`<circle cx="${f(n.x)}" cy="${f(hy)}" r="${f(1.35 * sp)}" fill="${FJORD}" fill-opacity=".14" stroke="${FJORD}" stroke-width="1.25"/>`);
+            const lx = n.x - 22, ly = hy - 4.6 * sp;
+            O.push(`<rect x="${f(lx)}" y="${f(ly)}" width="44" height="26" rx="13" fill="${FJORD}"/><text x="${f(n.x)}" y="${f(ly + 17.5)}" text-anchor="middle" font-family="-apple-system,'SF Pro Text',system-ui,sans-serif" font-weight="600" font-size="13" fill="#fff">${o.drag.to.replace('#', '\u266F')}</text>`);
+            O.push(`<circle cx="${f(n.x + 6)}" cy="${f(hy + 20)}" r="21" fill="${INK}" fill-opacity=".10" stroke="${INK}" stroke-opacity=".22" stroke-width="1"/>`);
+          }
+        }
+        function single1(n) {
+          if (n.hidden) return;
+          if (n.e.rest) {
+            const rx = n.base >= 16 ? mx + lp / 2 + (mw - rp) / 2 : n.x;
+            if (n.base >= 16) N.push(`<rect x="${f(rx - 0.65 * sp)}" y="${f(sT + sp)}" width="${f(1.3 * sp)}" height="${f(0.55 * sp)}" fill="${ink}"/>`);
+            else if (n.base >= 8) N.push(`<rect x="${f(rx - 0.3 * sp)}" y="${f(sT + 1.45 * sp)}" width="${f(1.3 * sp)}" height="${f(0.55 * sp)}" fill="${ink}"/>`);
+            else N.push(`<path d="${QREST}" fill="${ink}" transform="translate(${f(rx)} ${f(sT + 2 * sp)}) scale(${f(sp)})"/>`);
+            return;
+          }
+          heads(n);
+          if (n.base >= 16) return;
+          const up = (n.hi - mid) < (mid - n.lo), sx = stemX(n, up), my = sT + 2 * sp;
+          const tip = up ? Math.min(Y(st, n.hi) - 3.5 * sp, my) : Math.max(Y(st, n.lo) + 3.5 * sp, my);
+          N.push(line(sx, up ? Y(st, n.lo) - 0.15 * sp : Y(st, n.hi) + 0.15 * sp, sx, tip, sw, n.col));
+          if (n.base <= 2) N.push(flagSvg(sx - (up ? sw / 2 : sw / 2), tip, sp, up, n.col, n.base <= 1 ? 2 : 1));
+        }
+        function beam(g) {
+          g.forEach(heads);
+          let bal = 0; g.forEach(n => bal += (n.hi + n.lo) / 2 - mid);
+          const up = bal < 0, a = g[0], b = g[g.length - 1];
+          const tipOf = n => up ? Y(st, n.hi) - 3.4 * sp : Y(st, n.lo) + 3.4 * sp;
+          const xa = stemX(a, up), xb = stemX(b, up);
+          let ya = tipOf(a), dy = Math.max(-sp, Math.min(sp, (tipOf(b) - ya) * 0.5));
+          const by = x => ya + dy * (x - xa) / (xb - xa);
+          let shift = 0;
+          g.forEach(n => { const need = up ? Y(st, n.hi) - 2.7 * sp : Y(st, n.lo) + 2.7 * sp, at = by(stemX(n, up)); shift = up ? Math.max(shift, at - need) : Math.max(shift, need - at); });
+          ya += up ? -shift : shift;
+          const bt = 0.5 * sp, d = up ? 1 : -1;
+          const seg = (x1b, x2b, off, col) => `<path fill="${col}" d="M${f(x1b - sw / 2)} ${f(by(x1b) + off)}L${f(x2b + sw / 2)} ${f(by(x2b) + off)}L${f(x2b + sw / 2)} ${f(by(x2b) + off + d * bt)}L${f(x1b - sw / 2)} ${f(by(x1b) + off + d * bt)}Z"/>`;
+          g.forEach(n => { const sx = stemX(n, up); N.push(line(sx, up ? Y(st, n.lo) - 0.15 * sp : Y(st, n.hi) + 0.15 * sp, sx, by(sx) + d * 0.1 * sp, sw, n.col)); });
+          N.push(seg(xa, xb, 0, ink));
+          for (let i = 0; i < g.length; i++) {
+            if (g[i].base > 1) continue;
+            if (i + 1 < g.length && g[i + 1].base <= 1) N.push(seg(stemX(g[i], up), stemX(g[i + 1], up), d * 0.78 * sp, ink));
+            else if (!(i > 0 && g[i - 1].base <= 1)) N.push(seg(stemX(g[i], up) - 0.9 * sp, stemX(g[i], up), d * 0.78 * sp, ink));
+          }
+        }
+        let i = 0;
+        while (i < info.length) {
+          const a = info[i];
+          if (beamable(a)) {
+            let j = i;
+            while (j + 1 < info.length && beamable(info[j + 1]) && Math.floor(info[j + 1].e.t / grp) === Math.floor(a.e.t / grp)) j++;
+            if (j > i) { beam(info.slice(i, j + 1)); i = j + 1; continue; }
+          }
+          single1(a); i++;
+        }
+      });
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" height="${f(H)}" style="display:block;overflow:visible">${U.join('')}${S.join('')}${N.join('')}${O.join('')}</svg>`;
+  }
+
+  /* ---------- keyboard ---------- */
+  function keyboard(o) {
+    const w = o.width, h = o.height || 150, from = o.from || 60, to = o.to || 84;
+    const isB = m => [1, 3, 6, 8, 10].includes(m % 12);
+    const whites = []; for (let m = from; m <= to; m++) if (!isB(m)) whites.push(m);
+    const ww = w / whites.length, act = o.active || [], ghost = o.ghost || [];
+    let s = '', b = '';
+    whites.forEach((m, i) => {
+      const x = i * ww, a = act.includes(m), left = o.split && m < o.split;
+      s += `<rect x="${f(x + 0.5)}" y="-8" width="${f(Math.max(0, ww - 1))}" height="${f(h + 7.5)}" rx="5" fill="${a ? FJORD : left ? '#E6EFF3' : '#fff'}" stroke="${a ? FJORD : MIST}" stroke-width="1"/>`;
+      if (ghost.includes(m)) s += `<circle cx="${f(x + ww / 2)}" cy="${f(h - 34)}" r="5" fill="none" stroke="${FJORD}" stroke-dasharray="2 2"/>`;
+      if (m % 12 === 0 && o.labels !== false) s += `<text x="${f(x + ww / 2)}" y="${f(h - (o.pad || 10))}" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="${ww < 16 ? 8 : 10}" font-weight="500" fill="${a ? '#fff' : STONE}">C${m / 12 - 1}</text>`;
+      else if (a) s += `<circle cx="${f(x + ww / 2)}" cy="${f(h - (o.pad || 10) - 4)}" r="3" fill="#fff"/>`;
+      if (isB(m + 1) && m + 1 <= to) {
+        const bw = ww * 0.6, bx = x + ww - bw / 2, ba = act.includes(m + 1), bg = ghost.includes(m + 1);
+        b += `<rect x="${f(bx)}" y="-8" width="${f(bw)}" height="${f(h * 0.6 + 8)}" rx="3.5" fill="${ba ? FJORD : INK}"${bg ? ` stroke="${FJORD2}" stroke-width="2" stroke-dasharray="3 2"` : ''}/>`;
+        if (ba) b += `<circle cx="${f(bx + bw / 2)}" cy="${f(h * 0.6 - 10)}" r="2.6" fill="#fff"/>`;
+      }
+    });
+    let extra = '';
+    if (o.split) {
+      const sx = whites.findIndex(m => m >= o.split) * ww;
+      extra = `<path d="M${f(sx)} 0V${h}" stroke="${FJORD}" stroke-width="2"/><rect x="${f(sx - 22)}" y="${f(h * 0.6 + 6)}" width="44" height="24" rx="12" fill="${FJORD}"/><text x="${f(sx)}" y="${f(h * 0.6 + 22.5)}" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="600" fill="#fff">C4</text>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w)} ${h}" width="${f(w)}" height="${h}" style="display:block">${s}${b}${extra}</svg>`;
+  }
+
+  /* ---------- waveform ---------- */
+  const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  function onsets(from, count) {
+    const out = [];
+    for (let k = 0; k < count; k++) {
+      const bar = PIECES.snow.bars[(from + k) % 8];
+      [0, 1].forEach(h => voice(bar[h]).forEach(e => { if (!e.rest) e.ps.forEach(p => out.push({ t: k * 16 + e.t, dur: e.dur, midi: p.midi, hand: h })); }));
+    }
+    return out;
+  }
+  function wave(o) {
+    const w = o.width, h = o.height || 64, step = o.step || 4, bw = o.bar || 2, n = Math.floor(w / step);
+    const from = o.from || 0, count = o.count || 4, ons = onsets(from, count), T = count * 16;
+    const amps = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n * T; let a = 0;
+      if (o.live) a = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.31) * Math.sin(i * 0.083 + 1)) * (0.6 + 0.4 * rnd(i));
+      else ons.forEach(q => { if (q.t <= t) a += (q.hand ? 0.45 : 1) * Math.exp(-(t - q.t) / 3.2); });
+      amps.push(a * (0.82 + 0.36 * rnd(i + (o.seed || 0))));
+    }
+    const mx = Math.max.apply(null, amps);
+    let s = '';
+    amps.forEach((a, i) => {
+      const hh = Math.max(2, a / mx * (h - 4)), x = i * step + (step - bw) / 2;
+      const done = o.progress != null && (i + 0.5) / n <= o.progress;
+      const col = o.progress != null ? (done ? (o.colDone || FJORD) : (o.col || '#C5CBCB')) : (o.col || STONE);
+      const fade = o.fade ? ` opacity="${f(Math.min(1, 0.15 + (i / n) * 1.1))}"` : '';
+      s += `<rect x="${f(x)}" y="${f((h - hh) / 2)}" width="${bw}" height="${f(hh)}" rx="${bw / 2}" fill="${o.last && i === n - 1 ? o.last : col}"${fade}/>`;
+    });
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w)} ${h}" width="${f(w)}" height="${h}" style="display:block">${s}</svg>`;
+  }
+
+  /* ---------- piano roll with "what the model heard" underlay ---------- */
+  function roll(o) {
+    const w = o.width, h = o.height || 300, from = o.from || 0, count = o.count || 4, T = count * 16;
+    const lo = 40, hi = 86, rh = h / (hi - lo + 1), ons = onsets(from, count);
+    const X = t => t / T * w, Yr = m => (hi - m) * rh;
+    let s = `<defs><filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3 2.2"/></filter></defs>`;
+    for (let m = lo; m <= hi; m++) if ([1, 3, 6, 8, 10].includes(m % 12)) s += `<rect x="0" y="${f(Yr(m))}" width="${w}" height="${f(rh)}" fill="#F3F5F2"/>`;
+    for (let m = lo; m <= hi; m++) if (m % 12 === 0) s += `<path d="M0 ${f(Yr(m) + rh)}H${w}" stroke="${MIST}" stroke-width="1"/>`;
+    for (let b = 0; b <= count * 4; b++) s += `<path d="M${f(X(b * 4))} 0V${h}" stroke="${b % 4 ? '#ECEFEC' : '#D3D8D4'}" stroke-width="1"/>`;
+    let heard = '', notes = '';
+    ons.forEach((q, i) => {
+      heard += `<rect x="${f(X(q.t) - 1)}" y="${f(Yr(q.midi) - 1)}" width="${f(X(q.dur) * 1.2 + 2)}" height="${f(rh + 2)}" rx="3" fill="#6F7B84" opacity="${f(0.14 + 0.2 * rnd(i))}"/>`;
+      notes += `<rect x="${f(X(q.t) + 0.75)}" y="${f(Yr(q.midi) + 0.75)}" width="${f(Math.max(3, X(q.dur) - 1.5))}" height="${f(rh - 1.5)}" rx="2" fill="${q.hand ? FJORD2 : FJORD}"/>`;
+    });
+    const mt = o.missed ? o.missed.t : 24, mm = o.missed ? o.missed.midi : 71;
+    heard += `<rect x="${f(X(mt))}" y="${f(Yr(mm) - 1)}" width="${f(X(3))}" height="${f(rh + 2)}" rx="3" fill="#6F7B84" opacity=".42"/>`;
+    notes += `<rect x="${f(X(mt) - 2)}" y="${f(Yr(mm) - 2.5)}" width="${f(X(3) + 4)}" height="${f(rh + 5)}" rx="4" fill="none" stroke="${FJORD}" stroke-width="1.25" stroke-dasharray="3 2.5"/>`;
+    let ph = '';
+    if (o.playhead != null) ph = `<path d="M${f(X(o.playhead))} 0V${h}" stroke="${INK}" stroke-width="1.5"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(w)} ${f(h)}" width="${f(w)}" height="${f(h)}" style="display:block"><g filter="url(#blur)">${heard}</g>${notes}${ph}</svg>`;
+  }
+
+  /* ---------- small note-value icons for palettes ---------- */
+  function noteIcon(kind, col) {
+    col = col || 'currentColor';
+    const sp = 6.2, x = 10, y = 24;
+    let s = '';
+    if (kind === 'dot') s = headSvg(x - 2, y, 4, sp, col) + `<path d="M${x - 2 + 0.58 * sp} ${y}V5" stroke="${col}" stroke-width="1.1"/><circle cx="${x + 7}" cy="${y}" r="1.8" fill="${col}"/>`;
+    else if (kind === 'rest') return `<svg viewBox="0 0 22 32" width="22" height="32"><path d="${QREST}" fill="${col}" transform="translate(11 16) scale(7.5)"/></svg>`;
+    else {
+      const b = +kind; s = headSvg(x, y, b, b >= 16 ? sp * 0.95 : sp, col);
+      if (b < 16) s += `<path d="M${f(x + 0.58 * sp)} ${y - 1}V5" stroke="${col}" stroke-width="1.1"/>`;
+      if (b <= 2) s += flagSvg(x + 0.58 * sp - 0.5, 5, sp * 0.95, true, col, b <= 1 ? 2 : 1);
+    }
+    return `<svg viewBox="0 0 22 32" width="22" height="32">${s}</svg>`;
+  }
+
+  function init(root) {
+    root = root || document;
+    const opt = el => JSON.parse(el.dataset.o || '{}');
+    root.querySelectorAll('[data-score]').forEach(el => { const o = opt(el); o.width = o.width || el.clientWidth; el.innerHTML = render(PIECES[el.dataset.score], o); });
+    root.querySelectorAll('[data-kb]').forEach(el => { const o = opt(el); o.width = o.width || el.clientWidth; el.innerHTML = keyboard(o); });
+    root.querySelectorAll('[data-wave]').forEach(el => { const o = opt(el); o.width = o.width || el.clientWidth; el.innerHTML = wave(o); });
+    root.querySelectorAll('[data-roll]').forEach(el => { const o = opt(el); o.width = o.width || el.clientWidth; el.innerHTML = roll(o); });
+    root.querySelectorAll('[data-note]').forEach(el => { el.innerHTML = noteIcon(el.dataset.note); });
+  }
+  window.MCNotation = { render, keyboard, wave, roll, noteIcon, init, PIECES, CLEF };
+})();
+</script>
+<script>
+(function(){
+  const IC={
+    back:'<path d="M15 5l-7 7 7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+    more:'<circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',
+    share:'<path d="M12 14.5V3.5M8 7.2l4-3.9 4 3.9M8.5 10.5H7A1.5 1.5 0 0 0 5.5 12v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/>',
+    pencil:'<path d="M4.5 19.5l.9-3.9L16.6 4.4a2 2 0 0 1 2.9 2.9L8.3 18.6z"/><path d="M14.8 6.2l2.9 2.9"/>',
+    play:'<path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/>',
+    pause:'<rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/>',
+    skipb:'<rect x="4.5" y="6" width="2" height="12" rx="1"/><path d="M19.5 6.6v10.8a.5.5 0 0 1-.8.4l-8.2-5.4a.5.5 0 0 1 0-.8l8.2-5.4a.5.5 0 0 1 .8.4z"/>',
+    skipf:'<rect x="17.5" y="6" width="2" height="12" rx="1"/><path d="M4.5 6.6v10.8a.5.5 0 0 0 .8.4l8.2-5.4a.5.5 0 0 0 0-.8L5.3 6.2a.5.5 0 0 0-.8.4z"/>',
+    undo:'<path d="M8.5 6.5L4.5 10.5l4 4"/><path d="M5 10.500h9.500a5 5 0 0 1 0 10H11"/>',
+    redo:'<path d="M15.5 6.5l4 4-4 4"/><path d="M19 10.500H9.500a5 5 0 0 0 0 10H13"/>',
+    trash:'<path d="M4.500 7h15M9.500 7V4.800h5V7M6.500 7l.9 12.500h9.200l.9-12.500M10.200 10.500v5.500M13.800 10.500v5.500"/>',
+    sliders:'<path d="M4 8h8M17 8h3M4 16h3M12 16h8"/><circle cx="14.500" cy="8" r="2.300"/><circle cx="9.500" cy="16" r="2.300"/>',
+    mic:'<rect x="9" y="3" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+    wave:'<path d="M4 10.500v3M8 7.500v9M12 4v16M16 8v8M20 10.500v3"/>',
+    check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+    up:'<path d="M6 14.500l6-6 6 6"/>',down:'<path d="M6 9.500l6 6 6-6"/>',updown:'<path d="M8 9.500l4-4 4 4M8 14.500l4 4 4-4"/>',
+    loop:'<path d="M17 3.500l3 3-3 3M4 11V9.500a3 3 0 0 1 3-3h13M7 20.500l-3-3 3-3M20 13v1.500a3 3 0 0 1-3 3H4"/>',
+    doc:'<path d="M7 3.500h7l4 4V20a.5.5 0 0 1-.5.500H7a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M13.500 3.500V8H18"/>',
+    notes:'<path d="M9 17.500V6l10-2v11.500"/><ellipse cx="6.700" cy="17.500" rx="2.400" ry="1.900"/><ellipse cx="16.700" cy="15.500" rx="2.400" ry="1.900"/>',
+    roll:'<path d="M4 7h7M9 12h9M6 17h6M15 17h5" stroke-width="2.6"/>',
+    tie:'<path d="M4 9.500c4 6.500 12 6.500 16 0"/>',
+    lock:'<rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>'
+  };
+  document.querySelectorAll('[data-ic]').forEach(el=>{
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic '+(el.className||''));
+    if(el.getAttribute('style'))s.setAttribute('style',el.getAttribute('style'));
+    s.innerHTML=IC[el.dataset.ic]||'';el.replaceWith(s);
+  });
+  const ind='<svg width="18" height="12" viewBox="0 0 18 12" fill="#161B20"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="#161B20" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.500" fill="#161B20"/><rect x="25" y="4.500" width="1.500" height="4" rx=".75" fill="#161B20" fill-opacity=".45"/></svg>';
+  document.querySelectorAll('.phone').forEach(p=>p.insertAdjacentHTML('afterbegin','<div class="island"></div><div class="sb"><span class="time">9:41</span><span class="ind">'+ind+'</span></div><div class="home"></div>'));
+  document.querySelectorAll('.pad').forEach(p=>p.insertAdjacentHTML('afterbegin','<div class="sb"><span class="time">9:41 &nbsp; Thu 24 Dec</span><span class="ind">'+ind+'</span></div><div class="home"></div>'));
+  const only=new URLSearchParams(location.search).get('only');
+  if(only){document.querySelectorAll('.block,.intro').forEach(b=>{if(b.id!==only)b.style.display='none'});document.querySelector('.wrap').style.paddingTop='16px';const h=document.querySelector('#'+only+' .block-head');if(h)h.style.display='none';}
+  MCNotation.init();
+  function fit(){document.querySelectorAll('.fitbox').forEach(b=>{const f=b.firstElementChild,s=Math.min(1,b.clientWidth/1200);f.style.transform='scale('+s+')';f.style.width='1200px';b.style.height=(840*s)+'px';});}
+  fit();addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>

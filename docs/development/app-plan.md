@@ -1,0 +1,161 @@
+# App implementation plan
+
+Builds the designed app (see [Design/README.md](../../Design/README.md) and `Design/index.html`) on top of the core package. The design is the specification: colours, type, spacing, components and screen structure must follow it. Where this plan and the design disagree, the design wins unless listed under "Decisions".
+
+## Decisions
+
+- **Notation font**: no font is bundled. Clefs, accidentals, rests and flags use the Musical Symbols block (U+1D100) of the system font "Apple Symbols"; noteheads, stems, beams, ledger lines, ties and braces are drawn as paths. A SMuFL font (Bravura) is a later step.
+- **Piano sound**: `AVAudioUnitSampler` default tone. A sound bank is a later step.
+- **Light mode only**, as in the design. Force `.preferredColorScheme(.light)`.
+- **iOS 17** deployment target stays. Glass = `.ultraThinMaterial` (use `glassEffect` only behind `if #available(iOS 26, *)`).
+- **Metronome**: visual only (design open question 2).
+- **Default title**: date and time of the recording (open question 3).
+- **Progress**: the core reports a fraction and a stage. Per-note confidence = the model's note activation, exposed for Compare.
+- Settings that the core supports after wave 0: tempo, time signature (2/4, 3/4, 4/4, 6/8), key (major keys by number of sharps or flats), shortest note (eighth or sixteenth), hand split pitch, noise filter. All are live.
+- Apple Pencil squeeze, and count-in, are left out.
+
+## Module layout
+
+```
+Sources/MCNotesCore/
+  Document/        Piece, PieceNote, editing operations, conversion, export   (wave 0)
+  Layout/          ScoreLayout: Piece -> systems of positioned drawing items  (wave 1)
+App/MCNotes/
+  Theme/           Colours, type styles, spacing, shared components           (wave 0)
+  Onboarding/      WelcomeView, MicrophoneExplainerView                       (wave 0)
+  Score/           ScoreSystemView (Canvas renderer of ScoreLayout)           (wave 1)
+  Store/           Library (pieces on disk), Recorder, PlaybackEngine         (wave 1)
+  Recording/       RecordingView, TranscribingView                            (wave 1)
+  Settings/        TranscriptionSettingsView                                  (wave 1)
+  Library/         LibraryView, incipit cards, root navigation                (wave 2)
+  ScoreScreen/     ScoreView, transport, ShareView, PDF export                (wave 2)
+  Editor/          ScoreEditorView, inspector, palettes, keyboard             (wave 2)
+  Compare/         CompareView                                                (wave 3)
+```
+
+The old test screens (`ContentView`, `TakeView`, `TakeStore`, `Playback`) are removed in wave 2 when the new root replaces them. `HelpView` stays, reachable from the library menu, and is rewritten in wave 3.
+
+## Core contracts (wave 0 defines them; later waves rely on these names)
+
+```swift
+public struct TimeSignature: Codable, Hashable { public var beats: Int; public var beatUnit: Int }  // 4/4 default
+public enum Hand: String, Codable { case right, left }
+
+public struct PieceNote: Codable, Hashable, Identifiable {
+    public var id: UUID
+    public var pitch: Int        // MIDI number
+    public var start: Int        // in grid units from the start of the piece; 1 unit = a sixteenth
+    public var duration: Int     // grid units, >= 1
+    public var hand: Hand
+    public var spelling: Int?    // nil = from key; -1 flat, 0 natural, 1 sharp: how to write a black key
+}
+
+public struct Piece: Codable, Equatable {
+    public var title: String
+    public var bpm: Double
+    public var time: TimeSignature
+    public var fifths: Int       // key signature: -7...7
+    public var notes: [PieceNote]   // kept sorted by start, then pitch
+    public var unitsPerBar: Int { get }
+    public var barCount: Int { get }
+    // editing; each keeps `notes` sorted and valid
+    public mutating func add(pitch: Int, start: Int, duration: Int, hand: Hand) -> PieceNote.ID
+    public mutating func remove(_ id: PieceNote.ID)
+    public mutating func setPitch(_ id: PieceNote.ID, to pitch: Int)
+    public mutating func move(_ id: PieceNote.ID, toStart start: Int)
+    public mutating func setDuration(_ id: PieceNote.ID, to duration: Int)
+    public mutating func setHand(_ id: PieceNote.ID, to hand: Hand)
+    public mutating func setSpelling(_ id: PieceNote.ID, to spelling: Int?)
+    // output
+    public func musicXML() -> String
+    public func midi() -> Data
+    public static func pitchName(_ pitch: Int, fifths: Int, spelling: Int?) -> String   // "E5", "F♯4"
+}
+
+public struct TranscriptionSettings: Codable, Equatable {
+    public var bpm: Double = 120
+    public var time = TimeSignature(beats: 4, beatUnit: 4)
+    public var fifths: Int? = nil        // nil = detect from the notes
+    public var shortestNote: Int = 1     // grid units: 1 sixteenth, 2 eighth
+    public var splitPitch: Int = 60
+    public var filter: Bool = true
+}
+
+public struct Transcription {            // result of listening, before quantizing
+    public var notes: [Note]
+    public var activations: NoteActivations   // time-by-pitch grid of model note activation, for Compare
+    public var duration: Double               // seconds of audio
+}
+public struct NoteActivations { public let framesPerSecond: Double; public let frameCount: Int; public func value(frame: Int, pitch: Int) -> Float }
+
+public enum TranscriptionStage: String { case loading, cleaning, listening, writing }
+
+extension Transcriber {
+    public static func transcribe(file: URL, filter: Bool, progress: @Sendable (Double, TranscriptionStage) -> Void) throws -> Transcription  // checks Task.isCancelled between windows, throws CancellationError
+    public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece
+}
+```
+
+Existing API (`Transcriber.notes`, `writeFiles`, `MusicXML.string`, `MIDIWriter.data`) keeps working; the command-line tool is unchanged.
+
+## Layout contract (wave 1)
+
+```swift
+public struct ScoreStyle { public var staffSpace: Double; public var singleStaff: Bool; public var showBarNumbers: Bool; public var showTempo: Bool }
+public struct ScoreLayout {
+    public init(piece: Piece, width: Double, barsPerSystem: Int, style: ScoreStyle, barRange: Range<Int>? = nil)
+    public let systems: [ScoreSystem]      // each: frame, items
+    public let size: CGSize
+    public func position(ofUnit unit: Double) -> (system: Int, x: Double)?       // for the playback cursor
+    public func frame(of note: PieceNote.ID) -> (system: Int, rect: CGRect)?     // for selection
+    public func hit(_ point: CGPoint, inSystem: Int) -> ScoreHit?                // nearest notehead, or staff position (unit, pitch)
+}
+public enum ScoreItem { case line(...), glyph(String, at: CGPoint, size: Double, note: PieceNote.ID?), notehead(...), path(...), text(...) }
+```
+
+The layout must handle: both clefs, key and time signature, rests of every length, notes split at barlines with ties, chords including seconds, accidentals remembered within a bar, stems, flags, beams within a beat, ledger lines, dotted values, bar numbers, tempo mark. One engine serves the score, incipits, the editor and PDF.
+
+## App contracts (wave 1)
+
+```swift
+@MainActor @Observable final class Library {            // Store/Library.swift
+    var entries: [LibraryEntry]                          // newest first
+    func entry(_ id: UUID) -> LibraryEntry?
+    func newRecordingURL() -> (id: UUID, url: URL)
+    func add(recording id: UUID, duration: Double)
+    func save(_ piece: Piece, for id: UUID)              // also writes
+    func saveTranscription(...)                          // notes + activations cache
+    func rename(_ id: UUID, to: String); func delete(_ id: UUID)
+}
+struct LibraryEntry: Identifiable { let id: UUID; var title: String; var created: Date; var duration: Double; var recording: URL; var piece: Piece?; var settings: TranscriptionSettings }
+
+@MainActor @Observable final class Recorder { var isRecording: Bool; var elapsed: TimeInterval; var levels: [Float]; func start(to: URL) async throws; func stop(); static var permission; static func requestPermission() async -> Bool; var headphonesConnected: Bool }
+
+@MainActor @Observable final class PlaybackEngine {      // one AVAudioEngine: recording player + sampler into a mixer
+    var isPlaying: Bool; var positionUnits: Double; var balance: Double  /* 0 recording ... 1 score */; var rate: Double; var loop: Range<Int>?
+    func load(piece: Piece, recording: URL?); func play(); func pause(); func seek(toUnit: Double); func sound(pitch: Int)   // sound(): short preview note for the editor
+}
+
+struct ScoreSystemView: View { init(layout: ScoreLayout, system: Int, cursorUnit: Double? = nil, selection: PieceNote.ID? = nil, sounding: Set<PieceNote.ID> = [], ghost: (pitch: Int, unit: Int)? = nil, revealFraction: Double = 1) }
+```
+
+Wave 2 view entry points: `LibraryView()`, `ScoreView(entryID: UUID)`, `ScoreEditorView(entryID: UUID)`, `ShareView(entryID: UUID)`. Wave 3: `CompareView(entryID: UUID)`.
+
+## Waves (two streams at a time)
+
+| Wave | Stream A | Stream B |
+|---|---|---|
+| 0 | Core document: `Piece`, editing, settings, progress, activations, key detection, export, tests | Theme, shared components, Welcome, Microphone explainer |
+| 1 | `ScoreLayout` in core with tests, `ScoreSystemView` renderer | Library store, Recorder, PlaybackEngine, RecordingView, TranscribingView, TranscriptionSettingsView |
+| 2 | LibraryView with incipits, root navigation (split view), ScoreView with transport, ShareView with PDF; remove old test screens | ScoreEditorView: selection, drag, inspector, palettes, keyboard, undo |
+| 3 | CompareView | iPad layouts, accessibility, HelpView, docs and README |
+
+After each wave: integrate (build, tests), then code review plus simplify review and a design verification against `Design/`, then fixes, then one commit.
+
+## Rules for every stream
+
+- Touch only the files of your stream. If another stream's unfinished file breaks the build, wait and retry; do not edit it.
+- Do not boot or use a simulator. Build with `xcodebuild -project App/MCNotes.xcodeproj -scheme MCNotes -destination 'generic/platform=iOS Simulator' -derivedDataPath <your own path> build`. Run `xcodegen` in `App/` after adding files.
+- Core changes need tests; `swift test` must pass.
+- No new dependencies, no downloads, no git worktrees. Only the integration step commits.
+- Minimum that fulfils the design. No speculative options.
