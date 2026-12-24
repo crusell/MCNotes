@@ -1,0 +1,15 @@
+{
+  // Static site for martincrusell.com/mcnotes. Assets only, no Worker code.
+  // The route runs before the Worker on the martincrusell.com custom domain,
+  // so only /mcnotes* is served from here.
+  "name": "mcnotes-site",
+  // Pinned so a wrangler login for another account cannot deploy this elsewhere.
+  "account_id": "23105a628fc313d0163f0b5cebfd1ec9",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "martincrusell.com/mcnotes*", "zone_name": "martincrusell.com" }
+  ]
+}

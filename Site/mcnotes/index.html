@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCNotes: play the piano, it writes the score</title>
+<meta name="description" content="MCNotes listens to your piano playing and writes it down as sheet music. Edit the score, compare it with the recording, play it back and export it. For iPhone and iPad.">
+<meta name="theme-color" content="#F6F7F5">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="MCNotes">
+<meta property="og:description" content="Play the piano. It writes the score. For iPhone and iPad.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --snow:#F6F7F5; --paper:#FFFFFF; --fog:#EDEFEC; --mist:#DFE3DF; --slate:#55606A; --ink:#161B20;
+  --fjord:#235F7A;
+  --sans:-apple-system,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style","Charter",Georgia,serif;
+  --margin:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;color-scheme:light}
+body{font:400 17px/24px var(--sans);color:var(--slate);background:var(--snow)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--fjord);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--fjord);outline-offset:4px;border-radius:4px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--margin)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:var(--margin);top:12px;background:var(--paper);padding:8px 12px;border-radius:12px;z-index:10}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink)}
+h1{font-size:44px;line-height:48px;letter-spacing:-.02em}
+h2{font-size:34px;line-height:40px;letter-spacing:-.015em}
+h3{font-size:24px;line-height:30px;letter-spacing:-.01em}
+.eyebrow{font:600 11px/14px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--slate)}
+.lede{font-size:19px;line-height:28px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font:600 20px/24px var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.top a{font-weight:500;font-size:15px;line-height:20px;padding:12px 0}
+
+/* hero */
+.hero{padding-top:48px;text-align:center}
+.hero h1{margin:16px auto 20px;max-width:12em}
+.hero .lede{max-width:34em;margin:0 auto}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin-top:32px}
+.primary{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--paper);font:600 17px/22px var(--sans);letter-spacing:-.01em}
+.primary:hover{text-decoration:none;background:#2A3138}
+.status{font-size:15px;line-height:20px;color:var(--slate)}
+.hero-art{position:relative;margin:48px auto 0;max-width:280px}
+.hero-art .pad{display:none}
+.hero-art .phone{width:100%}
+
+/* sections */
+section.wrap{padding-top:96px}
+.head{max-width:640px;margin-bottom:48px}
+.head h2{margin:12px 0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr;gap:64px 32px;list-style:none}
+.steps li{max-width:320px;margin:0 auto;width:100%}
+.steps img{width:100%;max-width:280px;margin:0 auto 24px}
+.steps h3{margin:8px 0}
+
+/* iPad */
+.pads{display:grid;gap:48px}
+.pads figcaption{margin-top:16px;font-size:15px;line-height:20px}
+.pads figcaption b{color:var(--ink);font-weight:600}
+
+/* facts */
+.facts{display:grid;grid-template-columns:1fr;border-top:1px solid var(--mist)}
+.facts > div{padding:32px 0;border-bottom:1px solid var(--mist)}
+.facts h3{margin:8px 0}
+
+/* footer */
+footer{margin-top:96px;padding:32px 0 48px;font-size:13px;line-height:18px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (min-width:700px){
+  :root{--margin:32px}
+  h1{font-size:56px;line-height:60px}
+  .hero{padding-top:64px}
+  .hero-art{max-width:880px;padding-bottom:6%}
+  .hero-art .pad{display:block;width:100%}
+  .hero-art .phone{position:absolute;right:-4%;bottom:0;width:20%}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr);column-gap:32px;border-top:0}
+  .facts > div{border-top:1px solid var(--mist);border-bottom:0}
+}
+@media (min-width:1000px){
+  :root{--margin:48px}
+  h1{font-size:64px;line-height:68px}
+  section.wrap{padding-top:128px}
+  .hero-art{max-width:1000px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:80px 48px}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  footer{margin-top:128px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .primary{transition:background-color .2s}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <span class="mark">MCNotes</span>
+  <a href="https://github.com/crusell/MCNotes">GitHub</a>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="eyebrow">For iPhone and iPad</p>
+    <h1>Play the piano. It writes the score.</h1>
+    <p class="lede">MCNotes listens while you play and writes down what it hears as sheet music. Edit it, check it against the recording, play it back and export it.</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/crusell/MCNotes">View on GitHub</a>
+      <span class="status">Coming to the App Store</span>
+    </div>
+    <div class="hero-art">
+      <img class="pad" src="img/ipad-score.png" width="2400" height="1680" alt="MCNotes on iPad: the library on the left, each recording shown by its opening bars, and the score of “First Snow” on the right with a playback cursor in bar 3.">
+      <img class="phone" src="img/library.png" width="826" height="1744" alt="MCNotes on iPhone: the library of recordings, each shown by its opening bars, with a red record button at the bottom.">
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="how">
+    <div class="head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how">From the keys to the page</h2>
+      <p>Six steps, one app. You play; the rest is reading and correcting.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <img src="img/recording.png" width="826" height="1744" loading="lazy" decoding="async" alt="Recording screen: a large elapsed-time counter, a live waveform, tempo and a red stop button.">
+        <p class="eyebrow">01</p>
+        <h3>Play</h3>
+        <p>Put the phone on the piano, tap record and play. That is all it asks of you.</p>
+      </li>
+      <li>
+        <img src="img/transcribing.png" width="826" height="1744" loading="lazy" decoding="async" alt="Transcribing screen: the waveform fills in while the first bars of the score appear on a grand staff.">
+        <p class="eyebrow">02</p>
+        <h3>It writes the score</h3>
+        <p>Bars appear as it works through the recording, on a proper grand staff.</p>
+      </li>
+      <li>
+        <img src="img/score.png" width="826" height="1744" loading="lazy" decoding="async" alt="Score screen: eight bars of “First Snow” in G major with a playback cursor and transport controls.">
+        <p class="eyebrow">03</p>
+        <h3>Play it back</h3>
+        <p>Hear what was written, at any tempo, with a cursor that follows the music.</p>
+      </li>
+      <li>
+        <img src="img/editor.png" width="826" height="1744" loading="lazy" decoding="async" alt="Editor: one note selected on the staff, with note lengths, accidentals and a piano keyboard below.">
+        <p class="eyebrow">04</p>
+        <h3>Edit</h3>
+        <p>Tap a note and drag it to the right pitch. Change its length, add what is missing, remove what is not.</p>
+      </li>
+      <li>
+        <img src="img/compare.png" width="826" height="1744" loading="lazy" decoding="async" alt="Compare screen: the recorded waveform above a piano roll of the transcription, sharing one playhead.">
+        <p class="eyebrow">05</p>
+        <h3>Compare</h3>
+        <p>See what it heard under what it wrote, and listen to both at once. It shows the notes it was unsure of.</p>
+      </li>
+      <li>
+        <img src="img/export.png" width="826" height="1744" loading="lazy" decoding="async" alt="Export sheet: a preview of the printed page and a choice of PDF, MusicXML, MIDI or audio.">
+        <p class="eyebrow">06</p>
+        <h3>Export</h3>
+        <p>PDF to print, MusicXML for your notation app, MIDI, or the audio itself.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="ipad">
+    <div class="head">
+      <p class="eyebrow">iPad</p>
+      <h2 id="ipad">The same app, with more of it in view</h2>
+      <p>The whole piece on one page, the library beside it, and a five-octave keyboard under the editor.</p>
+    </div>
+    <div class="pads">
+      <figure>
+        <img src="img/ipad-editor.png" width="2400" height="1680" loading="lazy" decoding="async" alt="iPad editor: two systems of the score, a note inspector on the right and a five-octave keyboard along the bottom.">
+        <figcaption><b>Editor.</b> Two systems, the inspector at the side, Apple Pencil for picking and moving notes.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ipad-compare.png" width="2400" height="1680" loading="lazy" decoding="async" alt="iPad compare view: four bars of recorded waveform above the transcription as a piano roll.">
+        <figcaption><b>Compare.</b> Four bars across, recording above, transcription below.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="facts">
+    <h2 id="facts" class="head">Good to know</h2>
+    <div class="facts">
+      <div>
+        <p class="eyebrow">Privacy</p>
+        <h3>Stays on your device</h3>
+        <p>Transcription runs on your iPhone or iPad. Your playing is not sent anywhere.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Price</p>
+        <h3>Free to use</h3>
+        <p>Record, transcribe, edit and play back for free. Export unlocks for about 50&nbsp;SEK, once. No subscription.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Source</p>
+        <h3>Open source</h3>
+        <p>Read the code, report a problem or help out on <a href="https://github.com/crusell/MCNotes">GitHub</a>.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Made by</p>
+        <h3>A family project</h3>
+        <p>Made by Martin Crusell and family.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MCNotes is coming to the App Store.</span>
+    <a href="https://github.com/crusell/MCNotes">github.com/crusell/MCNotes</a>
+  </div>
+</footer>
+</body>
+</html>
