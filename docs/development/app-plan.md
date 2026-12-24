@@ -4,8 +4,8 @@ Builds the designed app (see [Design/README.md](../../Design/README.md) and `Des
 
 ## Decisions
 
-- **Notation font**: no font is bundled. Clefs, accidentals, rests and flags use the Musical Symbols block (U+1D100) of the system font "Apple Symbols"; noteheads, stems, beams, ledger lines, ties and braces are drawn as paths. A SMuFL font (Bravura) is a later step.
-- **Piano sound**: `AVAudioUnitSampler` default tone. A sound bank is a later step.
+- **Notation font** (changed 2026-12-24, overrides any mention of "Apple Symbols" in a task brief): Bravura, the SMuFL reference font (SIL OFL 1.1), is bundled at `App/MCNotes/Resources/Fonts/Bravura.otf` with `bravura_metadata.json` (glyph bounding boxes and anchors) and `OFL.txt`. All notation glyphs (clefs, noteheads, accidentals, rests, flags, time signature digits, dots, brace) are SMuFL code points drawn with this font at size = 4 staff spaces; stems, beams, ledger and staff lines, ties and barlines are paths with the thicknesses from the metadata `engravingDefaults`. The core layout stays font-free: it emits SMuFL code points and takes glyph metrics through a small `GlyphMetrics` value that the app fills from the metadata file (tests use a fixed table). The app registers the font at launch with `CTFontManagerRegisterFontsForURL`. Font name: "Bravura".
+- **Piano sound** (changed 2026-12-24): a real grand piano. Samples from the Salamander Grand Piano (Yamaha C5, by Alexander Holm, CC BY 3.0) are bundled in `App/MCNotes/Resources/Piano/` as one audio file per key, 88 files A0 to C8, named with the note at the end (`piano-C4.m4a`, `piano-D#4.m4a`, ...; 14 MB, with `CREDITS.txt`). `PlaybackEngine` loads all 88 with `AVAudioUnitSampler.loadAudioFiles(at:)`, which maps each file to the single key in its name (verified on macOS: every key sounds at the right pitch; a key without a file is silent). One velocity layer. Output is quiet (peak about 0.05 at velocity 90), so raise `sampler.overallGain`. The Help screen and README carry the credit line required by the licence, and the font licence.
 - **Light mode only**, as in the design. Force `.preferredColorScheme(.light)`.
 - **iOS 26** is the minimum (set in `App/project.yml`, wave 0 stream B). Glass = the system `glassEffect`, no fallbacks and no availability checks. Use current SwiftUI API freely. iPhone and iPad are both first-class: every screen must work in compact and regular width.
 - **Metronome**: visual only (design open question 2).
@@ -151,6 +151,14 @@ Wave 2 view entry points: `LibraryView()`, `ScoreView(entryID: UUID)`, `ScoreEdi
 | 3 | CompareView | iPad layouts, accessibility, HelpView, docs and README |
 
 After each wave: integrate (build, tests), then code review plus simplify review and a design verification against `Design/`, then fixes, then one commit.
+
+## Carried over from the wave 0 review
+
+1. Design point to settle: the record disc has the Lingon glow of the mockup, but the README elevation rule allows no shadow besides the glass one. Either remove the glow or note the exception in `Design/README.md`.
+2. Wave 1, with `ScoreSystemView`: give `WelcomeView` its artwork (2 bars, `StaffSpace.welcome`, time signature, Fjord cursor in bar 1, 520 pt wide), then set the gaps against the mockup at 393 x 852 (text block at y 372, assurances at y 612).
+3. Wave 1, `RecordingView`: compare the timer in `.ultraLight` and `.thin` with the mockup; add `sensoryFeedback` on start and stop; show `MicrophoneExplainerView(denied:)` on Record when permission is undetermined or denied, and call `requestRecordPermission` only from its `onContinue`.
+4. Wave 2, root view: show `WelcomeView` while `@AppStorage(Onboarding.seenKey)` is false; the root sets the flag in `onContinue`.
+5. Numbers that change (tempo, bar counts, durations) take `.monospacedDigit()`. Pills that are controls use `PillButton` (44 pt touch area).
 
 ## Rules for every stream
 

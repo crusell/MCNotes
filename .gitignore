@@ -1,3 +1,6 @@
 .build/
 primer.md
 .DS_Store
+node-compile-cache/
+update-check/
+CLAUDE.md

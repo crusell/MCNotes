@@ -5,23 +5,25 @@ public struct QuantizedNote: Hashable {
     public var start: Int
     public var duration: Int
     public var pitch: Int
+    public var spelling: Int?  // how to write a black key: -1 flat, 1 sharp, nil from the key
 
-    public init(start: Int, duration: Int, pitch: Int) {
+    public init(start: Int, duration: Int, pitch: Int, spelling: Int? = nil) {
         self.start = start
         self.duration = duration
         self.pitch = pitch
+        self.spelling = spelling
     }
 }
 
 public enum Quantizer {
-    /// Snaps notes to sixteenths at a fixed tempo. The first note is placed on beat 1 of bar 1.
-    public static func quantize(_ notes: [Note], bpm: Double) -> [QuantizedNote] {
+    /// Snaps notes to every `grid` sixteenths at a fixed tempo. The first note is placed on beat 1 of bar 1.
+    public static func quantize(_ notes: [Note], bpm: Double, grid: Int = 1) -> [QuantizedNote] {
         guard let first = notes.map(\.start).min() else { return [] }
-        let step = 60 / bpm / 4
+        let step = 60 / bpm / 4 * Double(grid)
         var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
         for note in notes {
-            let start = Int(((note.start - first) / step).rounded())
-            let duration = max(1, Int(((note.end - note.start) / step).rounded()))
+            let start = Int(((note.start - first) / step).rounded()) * grid
+            let duration = max(1, Int(((note.end - note.start) / step).rounded())) * grid
             longest[[start, note.pitch]] = max(longest[[start, note.pitch]] ?? 0, duration)
         }
         return longest
@@ -30,39 +32,48 @@ public enum Quantizer {
     }
 }
 
-/// Writes a two-staff piano part in 4/4, C major. Each staff is one voice:
+/// Writes a two-staff piano part. Each staff is one voice:
 /// notes starting together form a chord, and a chord ends where the next one starts.
 public enum MusicXML {
     static let stepsPerBar = 16
-    // Sixteenths -> (type, dotted, grid the value must start on: its own length, or the dot's length if dotted)
+    // Sixteenths -> (type, dotted, grid the value must start on in 4/4: its own length, or the dot's length if dotted)
     static let values: [(steps: Int, type: String, dotted: Bool, align: Int)] = [
         (16, "whole", false, 16), (12, "half", true, 4), (8, "half", false, 8), (6, "quarter", true, 2),
         (4, "quarter", false, 4), (3, "eighth", true, 1), (2, "eighth", false, 2), (1, "16th", false, 1),
     ]
-    static let spelling: [(step: String, alter: Int)] = [
-        ("C", 0), ("C", 1), ("D", 0), ("D", 1), ("E", 0), ("F", 0),
-        ("F", 1), ("G", 0), ("G", 1), ("A", 0), ("A", 1), ("B", 0),
-    ]
-
-    struct Piece {
+    /// A chord or rest of one writable value.
+    struct Segment {
         var pitches: [Int]  // empty = rest
+        var spellings: [Int?] = []  // per pitch
         var value: Int  // index into `values`
         var tieStart = false
         var tieStop = false
     }
 
+    /// 4/4 in C major, hands split at `splitPitch`.
     public static func string(notes: [QuantizedNote], bpm: Double, splitPitch: Int = 60) -> String {
-        let end = notes.map { $0.start + $0.duration }.max() ?? 0
-        let barCount = max(1, (end + stepsPerBar - 1) / stepsPerBar)
-        let staves = [
-            bars(notes.filter { $0.pitch >= splitPitch }, barCount: barCount),
-            bars(notes.filter { $0.pitch < splitPitch }, barCount: barCount),
-        ]
+        string(
+            staves: [notes.filter { $0.pitch >= splitPitch }, notes.filter { $0.pitch < splitPitch }],
+            bpm: bpm, time: TimeSignature(), fifths: 0, title: nil)
+    }
+
+    /// `staves`: the notes of the upper and the lower staff.
+    static func string(staves: [[QuantizedNote]], bpm: Double, time: TimeSignature, fifths: Int, title: String?) -> String {
+        let unitsPerBar = time.unitsPerBar
+        let barCount = time.barCount(end: staves.joined().map { $0.start + $0.duration }.max() ?? 0)
+        let staves = staves.map { bars($0, barCount: barCount, unitsPerBar: unitsPerBar, group: time.unitsPerGroup) }
 
         var xml = """
             <?xml version="1.0" encoding="UTF-8"?>
             <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
             <score-partwise version="4.0">
+
+            """
+        if let title {
+            let escaped = title.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
+            xml += "<work><work-title>\(escaped)</work-title></work>\n"
+        }
+        xml += """
             <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
             <part id="P1">
 
@@ -72,8 +83,8 @@ public enum MusicXML {
             xml += "<measure number=\"\(bar + 1)\">\n"
             if bar == 0 {
                 xml += """
-                    <attributes><divisions>4</divisions><key><fifths>0</fifths></key>\
-                    <time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves>\
+                    <attributes><divisions>4</divisions><key><fifths>\(fifths)</fifths></key>\
+                    <time><beats>\(time.beats)</beats><beat-type>\(time.beatUnit)</beat-type></time><staves>2</staves>\
                     <clef number="1"><sign>G</sign><line>2</line></clef>\
                     <clef number="2"><sign>F</sign><line>4</line></clef></attributes>
                     <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit>\
@@ -83,8 +94,8 @@ public enum MusicXML {
                     """
             }
             for (index, staff) in staves.enumerated() {
-                if index == 1 { xml += "<backup><duration>\(stepsPerBar)</duration></backup>\n" }
-                for piece in staff[bar] { xml += noteXML(piece, staff: index + 1) }
+                if index == 1 { xml += "<backup><duration>\(unitsPerBar)</duration></backup>\n" }
+                for segment in staff[bar] { xml += noteXML(segment, staff: index + 1, fifths: fifths) }
             }
             xml += "</measure>\n"
         }
@@ -92,20 +103,29 @@ public enum MusicXML {
     }
 
     /// Turns one staff's notes into bars of chords and rests, split at barlines and into writable values.
-    static func bars(_ notes: [QuantizedNote], barCount: Int) -> [[Piece]] {
-        var result = [[Piece]](repeating: [], count: barCount)
+    /// `group`: values also split here inside a bar (the dotted-quarter beat of 6/8), unless they fill the bar.
+    static func bars(_ notes: [QuantizedNote], barCount: Int, unitsPerBar: Int = stepsPerBar, group: Int? = nil) -> [[Segment]] {
+        var result = [[Segment]](repeating: [], count: barCount)
+        let group = group ?? unitsPerBar
+        // Where the beat does not divide by a value's 4/4 grid, the value may start twice as often:
+        // a half note on any beat of 3/4, a quarter on the first or second eighth of a 6/8 beat.
+        let aligns = values.map { group % $0.align == 0 ? $0.align : $0.align / 2 }
 
-        func emit(_ pitches: [Int], from: Int, to: Int) {
+        func emit(_ chord: [QuantizedNote], from: Int, to: Int) {
             var position = from
             while position < to {
-                let inBar = position % stepsPerBar
-                let room = min(to - position, stepsPerBar - inBar)
-                let value = values.firstIndex { $0.steps <= room && inBar % $0.align == 0 }!
+                var offset = position % unitsPerBar
+                var room = min(to - position, unitsPerBar - offset)
+                if !(offset == 0 && room == unitsPerBar) {
+                    offset %= group
+                    room = min(room, group - offset)
+                }
+                let value = values.indices.first { values[$0].steps <= room && offset % aligns[$0] == 0 }!
                 let next = position + values[value].steps
-                result[position / stepsPerBar].append(Piece(
-                    pitches: pitches, value: value,
-                    tieStart: !pitches.isEmpty && next < to,
-                    tieStop: !pitches.isEmpty && position > from))
+                result[position / unitsPerBar].append(Segment(
+                    pitches: chord.map(\.pitch), spellings: chord.map(\.spelling), value: value,
+                    tieStart: !chord.isEmpty && next < to,
+                    tieStop: !chord.isEmpty && position > from))
                 position = next
             }
         }
@@ -117,29 +137,61 @@ public enum MusicXML {
             let nextStart = index + 1 < chords.count ? chords[index + 1].key : Int.max
             let end = min(start + chord.value.map(\.duration).max()!, nextStart)
             emit([], from: cursor, to: start)
-            emit(chord.value.map(\.pitch).sorted(), from: start, to: end)
+            emit(chord.value.sorted { $0.pitch < $1.pitch }, from: start, to: end)
             cursor = end
         }
-        emit([], from: cursor, to: barCount * stepsPerBar)
+        emit([], from: cursor, to: barCount * unitsPerBar)
         return result
     }
 
-    static func noteXML(_ piece: Piece, staff: Int) -> String {
-        let value = values[piece.value]
+    static func noteXML(_ segment: Segment, staff: Int, fifths: Int) -> String {
+        let value = values[segment.value]
         let tail = "<duration>\(value.steps)</duration>"
         let type = "<voice>\(staff)</voice><type>\(value.type)</type>\(value.dotted ? "<dot/>" : "")<staff>\(staff)</staff>"
-        if piece.pitches.isEmpty { return "<note><rest/>\(tail)\(type)</note>\n" }
+        if segment.pitches.isEmpty { return "<note><rest/>\(tail)\(type)</note>\n" }
 
-        let ties = (piece.tieStop ? "<tie type=\"stop\"/>" : "") + (piece.tieStart ? "<tie type=\"start\"/>" : "")
-        let tied = (piece.tieStop ? "<tied type=\"stop\"/>" : "") + (piece.tieStart ? "<tied type=\"start\"/>" : "")
+        let ties = (segment.tieStop ? "<tie type=\"stop\"/>" : "") + (segment.tieStart ? "<tie type=\"start\"/>" : "")
+        let tied = (segment.tieStop ? "<tied type=\"stop\"/>" : "") + (segment.tieStart ? "<tied type=\"start\"/>" : "")
         let notations = tied.isEmpty ? "" : "<notations>\(tied)</notations>"
         var xml = ""
-        for (index, pitch) in piece.pitches.enumerated() {
-            let name = spelling[pitch % 12]
+        for (index, pitch) in segment.pitches.enumerated() {
+            let name = spell(pitch, fifths: fifths, spelling: segment.spellings[index])
             let alter = name.alter == 0 ? "" : "<alter>\(name.alter)</alter>"
             xml += "<note>\(index > 0 ? "<chord/>" : "")<pitch><step>\(name.step)</step>\(alter)"
-            xml += "<octave>\(pitch / 12 - 1)</octave></pitch>\(tail)\(ties)\(type)\(notations)</note>\n"
+            xml += "<octave>\(name.octave)</octave></pitch>\(tail)\(ties)\(type)\(notations)</note>\n"
         }
         return xml
+    }
+
+    /// The written name of a pitch: notes of the key as the key writes them, other black keys
+    /// by `spelling` (-1 flat, 1 sharp) or else sharp in sharp keys and flat in flat keys.
+    static func spell(_ pitch: Int, fifths: Int, spelling: Int?) -> (step: String, alter: Int, octave: Int) {
+        let letters = ["C", "D", "E", "F", "G", "A", "B"]
+        let naturals = [0, 2, 4, 5, 7, 9, 11]
+        let sharpOrder = [3, 0, 4, 1, 5, 2, 6]  // F C G D A E B
+        func keyAlter(_ letter: Int) -> Int {
+            if fifths > 0, sharpOrder.prefix(fifths).contains(letter) { return 1 }
+            if fifths < 0, sharpOrder.suffix(-fifths).contains(letter) { return -1 }
+            return 0
+        }
+        let pitchClass = (pitch % 12 + 12) % 12
+        let natural = naturals.firstIndex(of: pitchClass)
+        let letter: Int
+        var alter = 0
+        if natural == nil, let spelling, spelling != 0 {
+            alter = spelling
+            letter = naturals.firstIndex(of: (pitchClass - alter + 12) % 12)!
+        } else if let natural, spelling == 0 {
+            letter = natural
+        } else if let inKey = (0..<7).first(where: { (naturals[$0] + keyAlter($0) + 12) % 12 == pitchClass }) {
+            letter = inKey
+            alter = keyAlter(inKey)
+        } else if let natural {
+            letter = natural
+        } else {
+            alter = fifths < 0 ? -1 : 1
+            letter = naturals.firstIndex(of: (pitchClass - alter + 12) % 12)!
+        }
+        return (letters[letter], alter, (pitch - alter) / 12 - 1)
     }
 }

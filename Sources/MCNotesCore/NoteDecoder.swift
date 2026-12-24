@@ -1,10 +1,17 @@
 import Foundation
 
-public struct Note: Equatable {
+public struct Note: Equatable, Codable, Sendable {
     public var start: Double  // seconds
     public var end: Double
     public var pitch: Int  // MIDI number
     public var amplitude: Float  // 0...1
+
+    public init(start: Double, end: Double, pitch: Int, amplitude: Float) {
+        self.start = start
+        self.end = end
+        self.pitch = pitch
+        self.amplitude = amplitude
+    }
 }
 
 /// Port of `output_to_notes_polyphonic` from `basic_pitch/note_creation.py`.

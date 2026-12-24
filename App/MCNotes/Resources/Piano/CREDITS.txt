@@ -1,0 +1,5 @@
+Piano samples: Salamander Grand Piano V3 (Yamaha C5) by Alexander Holm.
+Source: https://github.com/sfzinstruments/SalamanderGrandPiano
+Licence: Creative Commons Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/)
+Changes: one velocity layer (v10) kept; notes between the recorded ones made by
+resampling the nearest recorded note by one semitone; converted to AAC, 44.1 kHz.

@@ -4,9 +4,53 @@ import Foundation
 public enum Transcriber {
     /// Samples (22050 Hz mono) to notes. With `filter`, background sound is removed first.
     public static func notes(samples: [Float], filter: Bool = true) throws -> [Note] {
-        let audio = filter ? NoiseFilter.removeSteadyNoise(samples) : samples
-        let notes = NoteDecoder.decode(try BasicPitch.run(samples: audio))
-        return filter ? NoiseFilter.removeUnstruckNotes(notes, samples: audio) : notes
+        try listen(samples: samples, filter: filter) { _, _ in }.notes
+    }
+
+    /// Reads an audio file and finds the notes in it. `progress` gets a fraction 0...1 and the current stage.
+    /// Throws `CancellationError` when the surrounding task is cancelled
+    /// (checked between stages, stretches of the noise filter and model windows).
+    public static func transcribe(
+        file: URL, filter: Bool, progress: @Sendable (Double, TranscriptionStage) -> Void
+    ) throws -> Transcription {
+        progress(0, .loading)
+        let samples = try AudioLoader.load(file)
+        try Task.checkCancellation()
+        let (notes, activations) = try listen(samples: samples, filter: filter) { progress(0.05 + 0.95 * $0, $1) }
+        return Transcription(
+            notes: notes,
+            activations: NoteActivations(
+                framesPerSecond: BasicPitch.framesPerSecond, frameCount: activations.frameCount, values: activations.notes),
+            duration: Double(samples.count) / BasicPitch.sampleRate)
+    }
+
+    private static func listen(
+        samples: [Float], filter: Bool, progress: (Double, TranscriptionStage) -> Void
+    ) throws -> (notes: [Note], activations: Activations) {
+        // The model takes most of the time.
+        let listenStart = filter ? 0.2 : 0
+        if filter { progress(0, .cleaning) }
+        let audio = filter ? try NoiseFilter.removeSteadyNoise(samples) { progress(listenStart * $0, .cleaning) } : samples
+        try Task.checkCancellation()
+        progress(listenStart, .listening)
+        let activations = try BasicPitch.run(samples: audio) { progress(listenStart + (0.95 - listenStart) * $0, .listening) }
+        progress(0.95, .writing)
+        let notes = NoteDecoder.decode(activations)
+        let kept = filter ? try NoiseFilter.removeUnstruckNotes(notes, samples: audio) : notes
+        try Task.checkCancellation()
+        progress(1, .writing)
+        return (kept, activations)
+    }
+
+    /// Quantizes notes at the settings' tempo and grid, assigns hands by the split pitch,
+    /// and detects the key when the settings do not name one.
+    public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece {
+        let pieceNotes = Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote).map {
+            PieceNote(pitch: $0.pitch, start: $0.start, duration: $0.duration, hand: $0.pitch >= settings.splitPitch ? .right : .left)
+        }
+        return Piece(
+            title: title, bpm: settings.bpm, time: settings.time,
+            fifths: settings.fifths ?? Piece.detectKey(pieceNotes), notes: pieceNotes)
     }
 
     /// Writes `<base>.mid` (timing as played) and `<base>.musicxml` (quantized at `bpm`).

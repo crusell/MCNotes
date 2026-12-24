@@ -18,7 +18,8 @@ public enum BasicPitch {
     static let overlapFrames = 30
     static let pitchCount = 88
 
-    public static func run(samples: [Float]) throws -> Activations {
+    /// `progress` gets the fraction of windows done. Throws `CancellationError` if the task is cancelled between windows.
+    public static func run(samples: [Float], progress: (Double) -> Void = { _ in }) throws -> Activations {
         guard let url = Bundle.module.url(forResource: "nmp", withExtension: "mlmodelc") else {
             throw AudioError(description: "Basic Pitch model missing from bundle")
         }
@@ -31,6 +32,7 @@ public enum BasicPitch {
         var notes: [Float] = []
         var onsets: [Float] = []
         for start in stride(from: 0, to: padded.count, by: hopSamples) {
+            try Task.checkCancellation()
             var window = Array(padded[start..<min(start + windowSamples, padded.count)])
             window += [Float](repeating: 0, count: windowSamples - window.count)
             let input = MLMultiArray(MLShapedArray<Float>(scalars: window, shape: [1, windowSamples, 1]))
@@ -43,6 +45,7 @@ public enum BasicPitch {
                 // Drop the half-overlap at both ends of every window.
                 append(scalars[(half * pitchCount)..<((windowFrames - half) * pitchCount)])
             }
+            progress(min(1, Double(start + hopSamples) / Double(padded.count)))
         }
 
         let framesPerWindow = windowFrames - overlapFrames
@@ -55,9 +58,12 @@ public enum BasicPitch {
         )
     }
 
+    static let windowOffset = Double(hop) / sampleRate * (Double(windowFrames) - Double(windowSamples) / Double(hop)) + 0.0018
+    /// Average frame rate, matching `time(frame:)` over long stretches.
+    static let framesPerSecond = 1 / (Double(hop) / sampleRate - windowOffset / Double(windowFrames))
+
     /// Port of `model_frames_to_time`.
     static func time(frame: Int) -> Double {
-        let windowOffset = Double(hop) / sampleRate * (Double(windowFrames) - Double(windowSamples) / Double(hop)) + 0.0018
         return Double(frame * hop) / sampleRate - windowOffset * Double(frame / windowFrames)
     }
 }

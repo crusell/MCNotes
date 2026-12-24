@@ -74,7 +74,8 @@ struct Spectrogram {
 public enum NoiseFilter {
     /// Removes sound that is present all the time at a fixed pitch or level: mains hum, fans, hiss.
     /// Per frequency bin, the level that is exceeded 90% of the time is taken as noise and subtracted twice over.
-    public static func removeSteadyNoise(_ samples: [Float]) -> [Float] {
+    /// `progress` gets the fraction done. Throws `CancellationError` when the surrounding task is cancelled.
+    public static func removeSteadyNoise(_ samples: [Float], progress: (Double) -> Void = { _ in }) throws -> [Float] {
         // Worked through in stretches of about a minute, so memory stays flat for long recordings.
         let stretch = 60 * BasicPitch.sampleRate
         let parts = max(1, Int((Double(samples.count) / stretch).rounded()))
@@ -82,6 +83,8 @@ public enum NoiseFilter {
         var out: [Float] = []
         out.reserveCapacity(samples.count)
         for part in 0..<parts {
+            try Task.checkCancellation()
+            progress(Double(part) / Double(parts))
             out += denoise(Array(samples[(samples.count * part / parts)..<(samples.count * (part + 1) / parts)]))
         }
         return out
@@ -107,10 +110,12 @@ public enum NoiseFilter {
     /// Drops high notes (C6 and up) that are not struck: a piano note is loudest right at its start,
     /// while a whistle or bird call swells. Lower notes are left alone, because there a later bass
     /// note's overtone can legitimately make a held note's pitch grow louder.
-    public static func removeUnstruckNotes(_ notes: [Note], samples: [Float]) -> [Note] {
+    /// Throws `CancellationError` when the surrounding task is cancelled.
+    public static func removeUnstruckNotes(_ notes: [Note], samples: [Float]) throws -> [Note] {
         let rate = BasicPitch.sampleRate
-        return notes.filter { note in
+        return try notes.filter { note in
             guard note.pitch >= 84 else { return true }
+            try Task.checkCancellation()
             // Spectrum of this note only, from just before its start to its end.
             let from = max(0, Int((note.start - 0.05) * rate))
             let to = min(samples.count, Int(note.end * rate))
