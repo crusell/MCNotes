@@ -138,3 +138,9 @@ transport of the score is one row; Compare moves its presets into the bar. Check
 (`PhotosPicker`). `Library.add(file:title:)` exports the sound to `recording.m4a` with
 `AVAssetExportSession` and makes the entry; opening it writes it down. Checked in the simulator with an
 m4a from Files and a mov (video and sound) from Photos and Files.
+
+**iPad, 2026-12-24.** Checked on iPad Pro 11-inch in the simulator, upright and on its side: library,
+import from Photos, score, editor (select and drag a note), recording with the demo piano, Compare and
+the transcription settings. Fixed: upright, the app opened on an empty page; the library now shows from
+the start (`SplitColumns.visibility = .all`). Apple Pencil: the editor uses plain SwiftUI tap and drag
+gestures, which take the Pencil as a touch; the simulator cannot send Pencil touches, so not tried.

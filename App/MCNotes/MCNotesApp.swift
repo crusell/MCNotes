@@ -22,7 +22,8 @@ struct MCNotesApp: App {
 @MainActor
 @Observable
 final class SplitColumns {
-    var visibility = NavigationSplitViewVisibility.automatic
+    /// The library shows from the start: an iPad held upright would otherwise open on an empty page.
+    var visibility = NavigationSplitViewVisibility.all
     /// How many screens hide the library now.
     @ObservationIgnored private var hiders = 0
     /// What showed before the first of them.
