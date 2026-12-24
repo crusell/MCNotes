@@ -10,6 +10,7 @@ struct CompareView: View {
     @Environment(Library.self) private var library
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var height
     @State private var heard = HeardAudio()
     /// The piece and what was heard, sorted into bars. Made again only when one of them changes.
     @State private var content: CompareContent?
@@ -22,11 +23,13 @@ struct CompareView: View {
     @State private var bottomInset: CGFloat = 0
 
     private var regular: Bool { sizeClass == .regular }
+    /// A phone on its side: the presets go up in the bar and the rest stands closer, so the bars keep their height.
+    private var short: Bool { height == .compact }
 
     var body: some View {
         if let entry = library.entry(entryID), let piece = entry.piece {
             VStack(spacing: 0) {
-                if !regular {
+                if !regular && !short {
                     presets.padding(.horizontal, Spacing.cardMargin).padding(.bottom, 18)
                 }
                 Card {
@@ -37,17 +40,17 @@ struct CompareView: View {
                 }
                 .padding(.horizontal, regular ? Spacing.regularChromeMargin : Spacing.cardMargin)
                 if !regular {
-                    BalanceSlider(value: $balance).padding(.horizontal, Spacing.textMargin).padding(.top, 22)
+                    BalanceSlider(value: $balance).padding(.horizontal, Spacing.textMargin).padding(.top, short ? 6 : 22)
                 }
                 CompareTransport(
                     piece: piece, regular: regular, balance: $balance, rate: $rate, loop: $loop, visible: visible(piece)
                 )
                 .padding(.horizontal, regular ? 40 : Spacing.textMargin)
-                .padding(.top, regular ? 54 : 44)
+                .padding(.top, regular ? 54 : short ? 4 : 44)
                 // 36 pt from the edge of the screen in compact width, 44 pt in regular.
-                .padding(.bottom, max((regular ? 44 : 36) - bottomInset, Spacing.s12))
+                .padding(.bottom, short ? 4 : max((regular ? 44 : 36) - bottomInset, Spacing.s12))
             }
-            .padding(.top, regular ? Spacing.s20 : 18)
+            .padding(.top, regular ? Spacing.s20 : short ? 4 : 18)
             .background(Color.snow.ignoresSafeArea())
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomInset = $0 }
             .navigationTitle("Compare")
@@ -90,6 +93,7 @@ struct CompareView: View {
                 .tint(.fjord)
             }
         } else {
+            if short { ToolbarItem(placement: .principal) { presets.frame(width: 340) } }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Edit", systemImage: "pencil") { editing = true }.tint(.ink)
             }

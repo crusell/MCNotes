@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0493DECBDC12B2E4EEB0A513 /* piano-D4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9BBC9040FA631E48068B11EE /* piano-D4.m4a */; };
 		053259BDA0B11B05BB780FA8 /* piano-A3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8A715B9D1C9E7A80F71BE820 /* piano-A3.m4a */; };
+		09B53C3D0ABAD546E779DED7 /* PianoInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD6A0FF8E6F3F0975D303DDF /* PianoInput.swift */; };
 		09F71EC90B92F8E6E21CFD29 /* EntryActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4785F09CA65D4D716A70508E /* EntryActions.swift */; };
 		0E5244DBB8EEAB226D8159F2 /* piano-A7.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E2C6F1FFC7E626847685D6AA /* piano-A7.m4a */; };
 		0ECD5AB53783E6E1FDF959DB /* piano-C4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B07EDF14080941E7E5504307 /* piano-C4.m4a */; };
@@ -250,6 +251,7 @@
 		C4A0957572850DE650833F8B /* piano-F#1.m4a */ = {isa = PBXFileReference; path = "piano-F#1.m4a"; sourceTree = "<group>"; };
 		C748F1783C2E21C024BA116A /* MCNotesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCNotesApp.swift; sourceTree = "<group>"; };
 		CA266C5094AEBD213CFEC1F5 /* piano-B2.m4a */ = {isa = PBXFileReference; path = "piano-B2.m4a"; sourceTree = "<group>"; };
+		CD6A0FF8E6F3F0975D303DDF /* PianoInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoInput.swift; sourceTree = "<group>"; };
 		CE3084F1B24EBF0A2F805754 /* piano-D2.m4a */ = {isa = PBXFileReference; path = "piano-D2.m4a"; sourceTree = "<group>"; };
 		CF2B43B19569E37180703EBA /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		D1A3FAC6D515DFB9F677CF09 /* ScoreSystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreSystemView.swift; sourceTree = "<group>"; };
@@ -549,6 +551,7 @@
 				A8668402C556DB0D429931A7 /* AudioSetup.swift */,
 				137D59BA45846560C9F74159 /* BeatFinder.swift */,
 				CF2B43B19569E37180703EBA /* Library.swift */,
+				CD6A0FF8E6F3F0975D303DDF /* PianoInput.swift */,
 				9C76C6EC0DCAA59B6E0645F3 /* PlaybackEngine.swift */,
 				88D615BD166A5BFB512EED67 /* Recorder.swift */,
 				DE6158EDEA5F52BD8DE439FF /* TranscriptionRun.swift */,
@@ -754,6 +757,7 @@
 				1593BC3C11F6304DE17961C5 /* Metrics.swift in Sources */,
 				ED0713FD9F93819F6A7A2E3F /* MetronomeClick.swift in Sources */,
 				C946BB5CFB5D676D62C61539 /* MicrophoneExplainerView.swift in Sources */,
+				09B53C3D0ABAD546E779DED7 /* PianoInput.swift in Sources */,
 				852A5EEAFEC2155BEF6FAD5F /* PlaybackEngine.swift in Sources */,
 				72AFD304E847B4236228EBB2 /* Recorder.swift in Sources */,
 				0F5FFAE8DBF569B282712016 /* RecordingView.swift in Sources */,

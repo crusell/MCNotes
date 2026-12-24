@@ -17,6 +17,7 @@ struct ScoreEditorView: View {
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var height
     @Environment(\.scenePhase) private var scenePhase
     @State private var model: EditorModel?
     /// The piece as the library has it.
@@ -87,31 +88,45 @@ struct ScoreEditorView: View {
                 .padding(.top, 2)
                 .padding(.bottom, Spacing.s12)
 
-                ScrollView {
-                    VStack(spacing: 0) {
-                        EditorPagedScore(model: model)
-                        NoteInspector(model: model)
-                            .padding(.leading, Spacing.textMargin)
-                            .padding(.trailing, Spacing.cardMargin)
-                            .padding(.top, 14)
-                        VStack(spacing: 10) {
-                            DurationPalette(model: model)
-                            ToolPalette(model: model)
-                        }
-                        .padding(.horizontal, Spacing.cardMargin)
-                        .padding(.top, Spacing.s16)
-                        .padding(.bottom, Spacing.s20)
-                        .opacity(model.drag == nil ? 1 : 0.3)
-                        .animation(.easeOut(duration: 0.15), value: model.drag == nil)
+                if height == .compact {
+                    // A phone on its side: the score to the left, the tools beside it, lower keys.
+                    HStack(alignment: .top, spacing: 0) {
+                        ScrollView { EditorPagedScore(model: model) }
+                        ScrollView { tools(model) }.frame(width: 372)
                     }
-                }
-                .scrollBounceBehavior(.basedOnSize)
+                    .scrollBounceBehavior(.basedOnSize)
+                } else {
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            EditorPagedScore(model: model)
+                            tools(model)
+                        }
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
 
+                }
                 // The keys run to the bottom edge; on a short screen they give room to the palettes.
-                EditorKeyboard(model: model, keysHeight: min(184, max(120, room)))
+                EditorKeyboard(model: model, keysHeight: height == .compact ? 92 : min(184, max(120, room)))
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }
+    }
+
+    /// What is chosen, and the palettes of note values and tools.
+    @ViewBuilder private func tools(_ model: EditorModel) -> some View {
+        NoteInspector(model: model)
+            .padding(.leading, Spacing.textMargin)
+            .padding(.trailing, Spacing.cardMargin)
+            .padding(.top, 14)
+        VStack(spacing: 10) {
+            DurationPalette(model: model)
+            ToolPalette(model: model)
+        }
+        .padding(.horizontal, Spacing.cardMargin)
+        .padding(.top, Spacing.s16)
+        .padding(.bottom, Spacing.s20)
+        .opacity(model.drag == nil ? 1 : 0.3)
+        .animation(.easeOut(duration: 0.15), value: model.drag == nil)
     }
 
     private func regular(_ model: EditorModel) -> some View {

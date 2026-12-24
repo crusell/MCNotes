@@ -109,3 +109,25 @@ In the simulator the phone recording comes out as E flat major, 12/8, 9 bars, te
 
 Not done: the key still comes from the app's own detection, not from Music Understanding; the time signature
 is not guessed; 5/8 and 7/8 are beamed as one group; the key name "B-dur" in Swedish is the international B.
+
+## Piano keys over USB and landscape, 2026-12-24
+
+**Piano keys (USB MIDI).** `PianoInput` (app) opens a Core MIDI client and an input port in MIDI 1.0
+protocol and connects every online source. While a take runs, note-on and note-off words become
+`KeyEvent`s (`KeyNotes.event`), timed from the start of the take. At stop, `KeyNotes.notes` pairs them
+into `Note`s, and `Library.saveKeys` stores them as the heard-notes cache with `fromKeys`, so the
+transcription uses them and never runs the model, whatever the noise filter is set to. The microphone
+records as before, for listening and Compare.
+
+- A key take starts with **Follow the beat** off: beats are measured in the sound, and a piano with a
+  cable may be played with headphones. It can be turned on in the transcription settings.
+- The simulator allows no MIDI source of the app's own (`MIDISourceCreateWithProtocol` gives -10844).
+  The launch argument `-pianoDemo` (DEBUG) feeds a scale to the same receive code instead.
+- Not done: the sustain pedal (notes end when the key is released), a real piano (only the demo and the
+  unit tests so far), choosing between several MIDI sources (all are heard), Bluetooth MIDI.
+
+**Landscape.** A phone on its side has compact height. `RootView` then gives compact width to everything
+below it, so the large phones do not get the iPad layouts. The recording screen puts the clock left and
+the metronome and button right; the editor puts the tools beside the score over lower keys; the
+transport of the score is one row; Compare moves its presets into the bar. Checked in the simulator
+(iPhone 18 Pro): library, recording, score, editor, Compare. Not checked: welcome, sheets, iPad.

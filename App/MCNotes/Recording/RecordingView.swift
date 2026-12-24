@@ -15,6 +15,7 @@ struct RecordingView: View {
     @Environment(\.openURL) private var openURL
     @State private var recorder = Recorder()
     @State private var click = MetronomeClick()
+    @State private var piano = PianoInput()
     @State private var permission = Recorder.permission
     /// The take being recorded. Nil before the start and once it is finished or discarded.
     @State private var take: UUID?
@@ -51,7 +52,7 @@ struct RecordingView: View {
                 RecordingLayout(
                     isRecording: take != nil,
                     startedAt: recorder.startedAt, elapsed: recorder.elapsed, levels: recorder.levels,
-                    headphones: recorder.headphonesConnected, beatOrigin: beatOrigin,
+                    headphones: recorder.headphonesConnected, piano: piano.name, beatOrigin: beatOrigin,
                     bpm: $bpm, time: time, clicks: $clicks,
                     onTap: tapTempo, onStart: { Task { await start() } }, onStop: finish,
                     onCancel: {
@@ -103,6 +104,7 @@ struct RecordingView: View {
         let (id, url) = library.newRecordingURL()
         do {
             try await recorder.start(to: url)
+            piano.begin()
             take = id
             beatOrigin = Date()
         } catch {
@@ -117,8 +119,21 @@ struct RecordingView: View {
         // The click first: the recorder gives the audio session back when it stops.
         click.set(interval: nil)
         let duration = recorder.stop()
-        library.add(recording: id, duration: duration, settings: TranscriptionSettings(bpm: bpm, time: time.wrappedValue))
-        onFinish(id)
+        let keys = piano.end(duration: duration)
+        var settings = TranscriptionSettings(bpm: bpm, time: time.wrappedValue)
+        // The beats are measured in the sound, and the microphone may not have heard a piano with a cable
+        // (headphones): its take is written at the tempo that is set, until Follow the beat is turned on.
+        settings.followsBeats = keys.isEmpty
+        library.add(recording: id, duration: duration, settings: settings)
+        guard !keys.isEmpty else { return onFinish(id) }
+        // A piano was connected: its keys are the notes, kept before the take is written down.
+        // No new take while they are written.
+        starting = true
+        Task {
+            await library.saveKeys(keys, duration: duration, for: id)
+            starting = false
+            onFinish(id)
+        }
     }
 
     /// Stops without keeping the take. Does nothing after `finish`.
@@ -126,7 +141,7 @@ struct RecordingView: View {
         guard let id = take else { return }
         take = nil
         click.set(interval: nil)
-        recorder.stop()
+        _ = piano.end(duration: recorder.stop())
         library.delete(id)
         onCancel()
     }
@@ -167,6 +182,8 @@ private struct RecordingLayout: View {
     let elapsed: TimeInterval
     let levels: [Float]
     let headphones: Bool
+    /// The name of a piano connected with a cable.
+    var piano: String?
     let beatOrigin: Date
     @Binding var bpm: Double
     @Binding var time: TimeSignature
@@ -178,30 +195,51 @@ private struct RecordingLayout: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
 
+    @Environment(\.verticalSizeClass) private var height
+
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                HStack(spacing: Spacing.s8) {
-                    Circle().fill(isRecording ? .lingon : .mist).frame(width: 8, height: 8)
-                    if isRecording { Eyebrow("Recording", color: .lingon) } else { Eyebrow("Ready") }
+        Group {
+            if height == .compact {
+                // A phone on its side: the clock to the left, the metronome and the button to the right.
+                HStack(spacing: Spacing.s24) {
+                    VStack(spacing: 0) {
+                        status
+                        timer.padding(.top, 6)
+                        input.padding(.top, Spacing.s16)
+                        pianoNote
+                    }
+                    .frame(maxWidth: .infinity)
+                    VStack(spacing: Spacing.s16) {
+                        metronome
+                        recordButton
+                    }
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.top, 50)
-                timer.padding(.top, 10)
-                waveform.padding(.top, Spacing.s32)
-                input
-                    .padding(.top, Spacing.s16)
-                    .padding(.horizontal, Spacing.textMargin)
-                MetronomeCard(
-                    headphones: headphones, beatOrigin: beatOrigin, bpm: $bpm, time: $time, clicks: $clicks, onTap: onTap
-                )
-                .equatable()
-                    .padding(.top, Spacing.s32)
-                    .padding(.horizontal, Spacing.cardMargin)
+                .padding(.horizontal, Spacing.cardMargin)
+                .frame(maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        status.padding(.top, 50)
+                        timer.padding(.top, 10)
+                        waveform.padding(.top, Spacing.s32)
+                        input
+                            .padding(.top, Spacing.s16)
+                            .padding(.horizontal, Spacing.textMargin)
+                        pianoNote.padding(.horizontal, Spacing.textMargin)
+                        metronome
+                            .padding(.top, Spacing.s32)
+                            .padding(.horizontal, Spacing.cardMargin)
+                    }
+                    .padding(.bottom, Spacing.s24)
+                    .centredColumn()
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    recordButton.padding(.bottom, 10)
+                }
             }
-            .padding(.bottom, Spacing.s24)
-            .centredColumn()
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .top, spacing: 0) {
             HStack {
                 GlassButton("Cancel", weight: .medium, action: onCancel)
@@ -210,10 +248,34 @@ private struct RecordingLayout: View {
             .padding(.horizontal, sizeClass == .regular ? Spacing.regularChromeMargin : Spacing.cardMargin)
             .padding(.top, 2)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            RecordButton(isRecording: isRecording, action: isRecording ? onStop : onStart).padding(.bottom, 10)
-        }
         .background(.snow)
+    }
+
+    private var recordButton: some View {
+        RecordButton(isRecording: isRecording, action: isRecording ? onStop : onStart)
+    }
+
+    private var status: some View {
+        HStack(spacing: Spacing.s8) {
+            Circle().fill(isRecording ? .lingon : .mist).frame(width: 8, height: 8)
+            if isRecording { Eyebrow("Recording", color: .lingon) } else { Eyebrow("Ready") }
+        }
+    }
+
+    /// Says that a piano is connected with a cable.
+    @ViewBuilder private var pianoNote: some View {
+        if let piano {
+            Label("\(piano) connected: the notes come from its keys", systemImage: "pianokeys")
+                .textStyle(.footnote)
+                .foregroundStyle(.fjord)
+                .multilineTextAlignment(.center)
+                .padding(.top, Spacing.s12)
+        }
+    }
+
+    private var metronome: some View {
+        MetronomeCard(headphones: headphones, beatOrigin: beatOrigin, bpm: $bpm, time: $time, clicks: $clicks, onTap: onTap)
+            .equatable()
     }
 
     // MARK: Timer

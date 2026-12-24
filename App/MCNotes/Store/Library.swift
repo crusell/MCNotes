@@ -15,10 +15,13 @@ struct LibraryEntry: Identifiable, Equatable {
 
 /// The notes the model heard in a recording, kept so that notation settings can change without listening again.
 struct HeardNotes: Codable, Sendable {
-    /// The noise filter setting they were found with. The other settings do not affect them.
-    var filter: Bool
+    /// The noise filter setting they were heard with. Nil: the keys of a connected piano, exact whatever it is set to.
+    var filter: Bool?
     var notes: [Note]
     var duration: Double  // seconds of audio
+
+    /// They are the notes to write with this noise filter setting.
+    func fits(filter: Bool) -> Bool { self.filter == nil || self.filter == filter }
 }
 
 /// The pieces on disk. Each entry is a folder in Documents named by its id, with
@@ -131,7 +134,7 @@ final class Library {
     // MARK: What was heard
 
     /// Caches what the model heard: the notes and the activations. The files are written off the main actor.
-    func saveTranscription(_ transcription: MCNotesCore.Transcription, filter: Bool, for id: UUID) async {
+    func saveTranscription(_ transcription: MCNotesCore.Transcription, filter: Bool?, for id: UUID) async {
         let folder = folder(id)
         let problem = await Task.detached(priority: .utility) { () -> String? in
             do {
@@ -148,6 +151,12 @@ final class Library {
             }
         }.value
         if let problem { errorMessage = problem }
+    }
+
+    /// Caches the notes a connected piano sent while it was recorded, in place of what the model would hear.
+    func saveKeys(_ notes: [Note], duration: Double, for id: UUID) async {
+        let played = MCNotesCore.Transcription(notes: notes, activations: NoteActivations(notes: notes, duration: duration), duration: duration)
+        await saveTranscription(played, filter: nil, for: id)
     }
 
     /// The cached notes. Nil before the first transcription.

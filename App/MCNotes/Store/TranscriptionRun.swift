@@ -71,7 +71,7 @@ final class TranscriptionRun {
     /// The notes the model hears in the recording: from the cache, or by listening off the main actor.
     private func listen(to entry: LibraryEntry, library: Library) async throws -> [Note] {
         let filter = settings.filter
-        if let cached = await library.heardNotes(for: entry.id), cached.filter == filter {
+        if let cached = await library.heardNotes(for: entry.id), cached.fits(filter: filter) {
             try Task.checkCancellation()
             return cached.notes
         }

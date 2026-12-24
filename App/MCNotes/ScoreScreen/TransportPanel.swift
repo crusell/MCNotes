@@ -17,6 +17,9 @@ struct TransportPanel: View {
     private var unitsPerSecond: Double { piece.unitsPerSecond }
     private var bar: Double { Double(piece.unitsPerBar) }
 
+    @Environment(\.verticalSizeClass) private var height
+    private var short: Bool { height == .compact }
+
     var body: some View {
         Group {
             if regular {
@@ -32,6 +35,22 @@ struct TransportPanel: View {
                 .frame(maxWidth: 460)
                 .glassEffect(.regular, in: .capsule)
                 .padding(.bottom, 14)
+            } else if short {
+                // A phone on its side: one row, so that the score keeps the height.
+                HStack(spacing: Spacing.s12) {
+                    tempoPill
+                    HStack(spacing: 5) {
+                        BarStepButton(direction: -1, unitsPerBar: piece.unitsPerBar)
+                        PlayPauseButton(size: 44)
+                        BarStepButton(direction: 1, unitsPerBar: piece.unitsPerBar)
+                    }
+                    position
+                    compareButton
+                }
+                .padding(.horizontal, 18)
+                .frame(minHeight: 60)
+                .glassEffect(.regular, in: .capsule)
+                .padding(.horizontal, Spacing.s12)
             } else {
                 VStack(spacing: 6) {
                     position
@@ -45,11 +64,7 @@ struct TransportPanel: View {
                             BarStepButton(direction: 1, unitsPerBar: piece.unitsPerBar)
                         }
                         Spacer(minLength: 0)
-                        Button(action: onCompare) {
-                            pill { Image(systemName: "waveform").font(.system(size: 15, weight: .semibold)) }
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Compare with the recording")
+                        compareButton
                     }
                 }
                 .padding(.top, Spacing.s16)
@@ -63,6 +78,14 @@ struct TransportPanel: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.top, Spacing.s8)
+    }
+
+    private var compareButton: some View {
+        Button(action: onCompare) {
+            pill { Image(systemName: "waveform").font(.system(size: 15, weight: .semibold)) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Compare with the recording")
     }
 
     /// Elapsed time, scrubber, length.

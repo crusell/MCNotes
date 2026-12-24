@@ -76,13 +76,18 @@ extension View {
 struct RootView: View {
     @Environment(Library.self) private var library
     @Environment(PlaybackEngine.self) private var engine
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.verticalSizeClass) private var height
     @AppStorage(Onboarding.seenKey) private var seenWelcome = false
     @State private var selection: UUID?
     /// Regular width: the editor and Compare hide the library beside them.
     @State private var columns = SplitColumns()
     /// The failure of the piano sound has been shown once.
     @State private var engineFailureSeen = false
+
+    /// A phone on its side is wide on the large models, but it has no room for the layouts of the iPad:
+    /// with little height everything is laid out as for compact width.
+    private var sizeClass: UserInterfaceSizeClass? { height == .compact ? .compact : width }
 
     var body: some View {
         Group {
@@ -96,6 +101,7 @@ struct RootView: View {
                 }
                 .navigationSplitViewStyle(.balanced)
                 .environment(columns)
+                .environment(\.horizontalSizeClass, sizeClass)
             } else {
                 WelcomeView(onContinue: { seenWelcome = true }) { WelcomeArtwork() }
             }

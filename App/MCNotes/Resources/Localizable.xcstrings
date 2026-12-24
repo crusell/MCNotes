@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ connected: the notes come from its keys": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ anslutet: tonerna kommer från tangenterna"
+          }
+        }
+      }
+    },
     "%@ major": {
       "localizations": {
         "sv": {
@@ -396,6 +406,16 @@
     "1:07": {
       "comment": "Only in an Xcode preview.",
       "shouldTranslate": false
+    },
+    "A digital piano can be connected with a USB cable. Then the notes come from its keys, exactly as played, and noise in the room does not matter. The recording screen says when a piano is connected. Such a take is written at the tempo you set; Follow the beat can be turned on in the transcription settings if the microphone heard the piano.": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett digitalpiano kan anslutas med USB-kabel. Då kommer tonerna från tangenterna, precis som de spelades, och ljud i rummet spelar ingen roll. Inspelningsskärmen visar när ett piano är anslutet. En sådan tagning skrivs i det tempo du ställt in; Följ pulsen kan slås på i transkriberingsinställningarna om mikrofonen hörde pianot."
+          }
+        }
+      }
     },
     "A flat": {
       "extractionState": "manual",
@@ -1737,6 +1757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausa"
+          }
+        }
+      }
+    },
+    "Piano": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piano"
           }
         }
       }
