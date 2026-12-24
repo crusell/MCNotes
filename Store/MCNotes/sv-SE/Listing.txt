@@ -1,0 +1,31 @@
+Namn
+MCNotes
+
+Underrubrik
+Från pianospel till noter
+
+Marknadsföringstext
+Fånga melodin medan du har den i fingrarna. Spela in vid pianot, lyssna på noterna och rätta det som behövs.
+
+Beskrivning
+Spela några takter på pianot. MCNotes lyssnar genom mikrofonen på din iPhone eller iPad och skriver ut det du spelar som noter för båda händerna.
+
+Känn igen dina inspelningar på de första takterna. Följ markören i noterna under uppspelningen, sänk tempot eller lyssna på inspelningen och noterna samtidigt. MCNotes markerar toner som du kan behöva kontrollera.
+
+Dra en not för att ändra tonhöjd, justera notvärdet eller lägg till en ton som saknas. På iPad ser du både klaviaturen och noterna medan du redigerar.
+
+Musiken omvandlas till noter direkt på din enhet. Inspelningen stannar där tills du själv väljer att dela den.
+
+Du kan spela in, få noter, redigera och lyssna gratis. Ett engångsköp låser upp export. Skriv ut noter som PDF, arbeta vidare med MusicXML eller dela en MIDI-fil eller själva inspelningen. Ingen prenumeration.
+
+Nyckelord
+piano,musik,transkribering,inspelning,midi,musicxml,komponera,öva,melodi,ackord,notblad,pdf
+
+Köp i appen
+Lås upp export
+
+Beskrivning av köp
+Exportera PDF, MusicXML, MIDI och ljud med ett engångsköp.
+
+Mikrofon
+MCNotes använder mikrofonen för att spela in ditt pianospel och omvandla det till noter på enheten.

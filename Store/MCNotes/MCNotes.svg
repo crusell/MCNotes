@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="fjord" x2="0" y2="1"><stop stop-color="#206679"/><stop offset="1" stop-color="#051e34"/></linearGradient><filter id="depth" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy="12" dx="0" stdDeviation="14" flood-color="#031524" flood-opacity=".36"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#fjord)"/>
+<circle cx="233" cy="396" r="51" fill="#ff8567"/>
+<g fill="#fffaf0" filter="url(#depth)"><path d="M366 247V545 M485 325V467 M604 277V433 M723 205V633" stroke="#fffaf0" stroke-width="84" stroke-linecap="round"/><ellipse cx="571" cy="703" rx="203" ry="132" transform="rotate(-22 571 703)"/></g></svg>

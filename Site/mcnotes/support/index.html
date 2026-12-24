@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCNotes support</title>
+<meta name="description" content="Help with MCNotes: recording, editing, export and contact.">
+<meta name="theme-color" content="#F6F7F5">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --snow:#F6F7F5; --paper:#FFFFFF; --mist:#DFE3DF; --slate:#55606A; --ink:#161B20; --fjord:#235F7A;
+  --sans:-apple-system,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style","Charter",Georgia,serif;
+  --margin:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;color-scheme:light}
+body{font:400 17px/24px var(--sans);color:var(--slate);background:var(--snow)}
+a{color:var(--fjord);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--fjord);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--margin)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:var(--margin);top:12px;background:var(--paper);padding:8px 12px;border-radius:12px;z-index:10}
+h1,h2{font-family:var(--serif);font-weight:600;color:var(--ink)}
+h1{font-size:44px;line-height:48px;letter-spacing:-.02em;margin:12px 0 20px}
+h2{font-size:24px;line-height:30px;letter-spacing:-.01em;margin:40px 0 8px}
+.eyebrow{font:600 11px/14px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--slate)}
+.lede{font-size:19px;line-height:28px}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{font:600 20px/24px var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.top a{font-weight:500;font-size:15px;line-height:20px;padding:12px 0}
+.top a.mark{font:600 20px/24px var(--serif)}
+article{max-width:640px;padding-top:48px}
+article p + p{margin-top:12px}
+footer{margin-top:96px;padding:32px 0 48px;font-size:13px;line-height:18px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+@media (min-width:700px){:root{--margin:32px} h1{font-size:56px;line-height:60px} article{padding-top:64px}}
+@media (min-width:1000px){:root{--margin:48px} footer{margin-top:128px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="mark" href="../">MCNotes</a>
+  <a href="https://github.com/crusell/MCNotes">GitHub</a>
+</header>
+
+<main id="main" class="wrap">
+  <article>
+    <p class="eyebrow">Support</p>
+    <h1>Help with MCNotes</h1>
+    <p class="lede">Write to <a href="mailto:mcnotes@crusell.net">mcnotes@crusell.net</a>. Tell us your device model, your iOS or iPadOS version, the MCNotes version and what happened.</p>
+    <p>Please leave private recordings out of your message. Found a bug and comfortable with GitHub? <a href="https://github.com/crusell/MCNotes/issues">Open an issue</a>.</p>
+
+    <h2>No sound when recording?</h2>
+    <p>In Settings, open Privacy &amp; Security, then Microphone, and allow MCNotes. Then make a short test recording near the piano.</p>
+
+    <h2>A note sounds wrong?</h2>
+    <p>Open Compare and listen to the recording alongside the transcription. Then open the editor to change the pitch or the length.</p>
+
+    <h2>Already paid for export?</h2>
+    <p>Use the Apple Account that made the purchase and choose Restore Purchases on the export screen. Write to us if export stays locked.</p>
+
+    <h2>Your privacy</h2>
+    <p>Transcription runs on your device. Read the <a href="../privacy/">privacy policy</a>.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">MCNotes</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="https://github.com/crusell/MCNotes">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
