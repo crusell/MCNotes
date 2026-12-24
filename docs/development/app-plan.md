@@ -7,7 +7,7 @@ Builds the designed app (see [Design/README.md](../../Design/README.md) and `Des
 - **Notation font**: no font is bundled. Clefs, accidentals, rests and flags use the Musical Symbols block (U+1D100) of the system font "Apple Symbols"; noteheads, stems, beams, ledger lines, ties and braces are drawn as paths. A SMuFL font (Bravura) is a later step.
 - **Piano sound**: `AVAudioUnitSampler` default tone. A sound bank is a later step.
 - **Light mode only**, as in the design. Force `.preferredColorScheme(.light)`.
-- **iOS 17** deployment target stays. Glass = `.ultraThinMaterial` (use `glassEffect` only behind `if #available(iOS 26, *)`).
+- **iOS 26** is the minimum (set in `App/project.yml`, wave 0 stream B). Glass = the system `glassEffect`, no fallbacks and no availability checks. Use current SwiftUI API freely. iPhone and iPad are both first-class: every screen must work in compact and regular width.
 - **Metronome**: visual only (design open question 2).
 - **Default title**: date and time of the recording (open question 3).
 - **Progress**: the core reports a fraction and a stage. Per-note confidence = the model's note activation, exposed for Compare.
