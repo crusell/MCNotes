@@ -15,6 +15,8 @@ Pipeline, all in a Swift package (`MCNotesCore`) so the iOS app can reuse it:
 4. Quantize to a grid. Tempo given by the user (`--bpm`), 4/4, sixteenth-note grid.
 5. Split hands at middle C, write MusicXML (two staves) and a MIDI file.
 
+Added after the first version: noise filter between steps 1 and 3 (steady-noise removal on the audio, then a check that high notes are struck).
+
 Check: a test renders known notes to audio with the built-in macOS synth, transcribes them, and compares with the input.
 
 Deliberately left out of phase 1: tempo detection, key detection, triplets, voice separation, pedal, real-time, any UI.
