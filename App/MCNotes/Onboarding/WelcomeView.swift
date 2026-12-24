@@ -1,3 +1,4 @@
+import MCNotesCore
 import SwiftUI
 
 enum Onboarding {
@@ -69,11 +70,21 @@ struct WelcomeView<Artwork: View>: View {
     }
 }
 
-// The previews stand in for the score excerpt with an empty band until the notation view exists.
+/// The score excerpt of the Welcome screen: two empty bars in 4/4 with the cursor in the first.
+struct WelcomeArtwork: View {
+    var body: some View {
+        ScoreSystemView(
+            layout: ScoreLayout(
+                piece: Piece(title: ""), width: 520, barsPerSystem: 2,
+                style: ScoreStyle(staffSpace: StaffSpace.welcome), barRange: 0..<2),
+            system: 0, cursorUnit: 12)
+    }
+}
+
 #Preview("Welcome") {
-    WelcomeView(onContinue: {}) { Color.clear.frame(width: 520, height: 240) }
+    WelcomeView(onContinue: {}) { WelcomeArtwork() }
 }
 
 #Preview("Welcome, iPad", traits: .landscapeLeft) {
-    WelcomeView(onContinue: {}) { Color.clear.frame(width: 520, height: 240) }
+    WelcomeView(onContinue: {}) { WelcomeArtwork() }
 }

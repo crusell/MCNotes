@@ -1,0 +1,361 @@
+import AVFAudio
+import MCNotesCore
+import SwiftUI
+
+/// Records a take (design section 02). Present it with `fullScreenCover` from Record.
+/// It starts recording as soon as the microphone may be used; before that it explains why it is needed.
+struct RecordingView: View {
+    /// Stop was pressed and the take is in the library: the caller goes on to `TranscribingView`.
+    let onFinish: (UUID) -> Void
+    /// Nothing was kept.
+    let onCancel: () -> Void
+
+    @Environment(Library.self) private var library
+    @Environment(\.openURL) private var openURL
+    @State private var recorder = Recorder()
+    @State private var click = MetronomeClick()
+    @State private var permission = Recorder.permission
+    /// The take being recorded. Nil before the start and once it is finished or discarded.
+    @State private var take: UUID?
+    @State private var beatOrigin = Date()
+    @State private var taps: [Date] = []
+    @State private var failure: String?
+    @State private var confirmsDiscard = false
+    /// Counts the starts, for the haptic.
+    @State private var starts = 0
+    @AppStorage("metronome.bpm") private var bpm = 120.0
+    @AppStorage("metronome.beats") private var beats = 4
+    @AppStorage("metronome.beatUnit") private var beatUnit = 4
+    @AppStorage("metronome.click") private var clicks = false
+
+    private var time: Binding<TimeSignature> {
+        Binding {
+            TimeSignature(beats: beats, beatUnit: beatUnit)
+        } set: {
+            beats = $0.beats
+            beatUnit = $0.beatUnit
+        }
+    }
+
+    /// The beat of the click, or nil when it is silent. The sound needs headphones.
+    private var clickInterval: TimeInterval? {
+        clicks && recorder.headphonesConnected && recorder.isRecording ? time.wrappedValue.beatDuration(bpm: bpm) : nil
+    }
+
+    var body: some View {
+        Group {
+            if permission == .granted {
+                RecordingLayout(
+                    startedAt: recorder.startedAt, elapsed: recorder.elapsed, levels: recorder.levels,
+                    headphones: recorder.headphonesConnected, beatOrigin: beatOrigin,
+                    bpm: $bpm, time: time, clicks: $clicks,
+                    onTap: tapTempo, onStop: finish,
+                    onCancel: { if recorder.elapsed < 5 { discard() } else { confirmsDiscard = true } })
+            } else {
+                MicrophoneExplainerView(
+                    denied: permission == .denied,
+                    onContinue: {
+                        Task { permission = await Recorder.requestPermission() ? .granted : .denied }
+                    },
+                    onOpenSettings: {
+                        if let settings = URL(string: UIApplication.openSettingsURLString) { openURL(settings) }
+                    },
+                    onCancel: onCancel)
+            }
+        }
+        .task(id: permission) {
+            if permission == .granted { await start() }
+        }
+        .onChange(of: recorder.isRecording) { _, isRecording in
+            // The system ended the recording, for a call or the like. What was played is kept.
+            if !isRecording { finish() }
+        }
+        .onChange(of: clickInterval, initial: true) {
+            beatOrigin = Date()
+            click.set(interval: clickInterval)
+        }
+        .onChange(of: bpm) { beatOrigin = Date() }
+        .onDisappear(perform: discard)
+        .sensoryFeedback(.start, trigger: starts)
+        .sensoryFeedback(trigger: recorder.isRecording) { _, isRecording in isRecording ? nil : .stop }
+        .confirmationDialog("Discard this recording?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
+            Button("Discard", role: .destructive, action: discard)
+            Button("Keep recording", role: .cancel) {}
+        }
+        .alert("Recording could not start", isPresented: .constant(failure != nil)) {
+            Button("OK", action: onCancel)
+        } message: {
+            Text(failure ?? "")
+        }
+    }
+
+    private func start() async {
+        guard take == nil, !recorder.isRecording else { return }
+        // The start haptic comes before the microphone opens, or its thump is the first note of the take.
+        starts += 1
+        try? await Task.sleep(for: .milliseconds(150))
+        guard !Task.isCancelled, take == nil, !recorder.isRecording else { return }
+        let (id, url) = library.newRecordingURL()
+        do {
+            try await recorder.start(to: url)
+            take = id
+            beatOrigin = Date()
+        } catch {
+            library.delete(id)
+            failure = error.localizedDescription
+        }
+    }
+
+    private func finish() {
+        guard let id = take else { return }
+        take = nil
+        // The click first: the recorder gives the audio session back when it stops.
+        click.set(interval: nil)
+        let duration = recorder.stop()
+        library.add(recording: id, duration: duration, settings: TranscriptionSettings(bpm: bpm, time: time.wrappedValue))
+        onFinish(id)
+    }
+
+    /// Stops without keeping the take. Does nothing after `finish`.
+    private func discard() {
+        guard let id = take else { return }
+        take = nil
+        click.set(interval: nil)
+        recorder.stop()
+        library.delete(id)
+        onCancel()
+    }
+
+    /// The tempo of the last taps (up to four beats). A pause of two seconds starts over.
+    private func tapTempo() {
+        let now = Date()
+        if let last = taps.last, now.timeIntervalSince(last) > 2 { taps = [] }
+        taps = Array((taps + [now]).suffix(5))
+        beatOrigin = now
+        guard taps.count > 1 else { return }
+        let beat = now.timeIntervalSince(taps[0]) / Double(taps.count - 1)
+        // A tap is a beat of the metre; the tempo counts quarter notes.
+        let tapped = (240 / (beat * Double(beatUnit))).rounded()
+        bpm = Piece.clampedBPM(tapped)
+    }
+}
+
+extension TimeSignature {
+    /// Seconds from one beat of the metre to the next, at `bpm` quarter notes per minute.
+    func beatDuration(bpm: Double) -> TimeInterval {
+        240 / (bpm * Double(beatUnit))
+    }
+}
+
+extension TimeInterval {
+    /// "1:07"
+    var clockText: String {
+        let seconds = Int(max(self, 0))
+        return "\(seconds / 60):" + String(format: "%02d", seconds % 60)
+    }
+}
+
+/// The recording screen without the recorder: what it shows comes in as values.
+private struct RecordingLayout: View {
+    let startedAt: Date?
+    let elapsed: TimeInterval
+    let levels: [Float]
+    let headphones: Bool
+    let beatOrigin: Date
+    @Binding var bpm: Double
+    @Binding var time: TimeSignature
+    @Binding var clicks: Bool
+    let onTap: () -> Void
+    let onStop: () -> Void
+    let onCancel: () -> Void
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                HStack(spacing: Spacing.s8) {
+                    Circle().fill(.lingon).frame(width: 8, height: 8)
+                    Eyebrow("Recording", color: .lingon)
+                }
+                .padding(.top, 50)
+                timer.padding(.top, 10)
+                waveform.padding(.top, Spacing.s32)
+                input
+                    .padding(.top, Spacing.s16)
+                    .padding(.horizontal, Spacing.textMargin)
+                metronome
+                    .padding(.top, Spacing.s32)
+                    .padding(.horizontal, Spacing.cardMargin)
+            }
+            .padding(.bottom, Spacing.s24)
+            .centredColumn()
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                GlassButton("Cancel", weight: .medium, action: onCancel)
+                Spacer()
+            }
+            .padding(.horizontal, sizeClass == .regular ? Spacing.regularChromeMargin : Spacing.cardMargin)
+            .padding(.top, 2)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            RecordButton(isRecording: true, action: onStop).padding(.bottom, 10)
+        }
+        .background(.snow)
+    }
+
+    // MARK: Timer
+
+    private var timer: some View {
+        TimelineView(.animation(minimumInterval: 0.05, paused: startedAt == nil)) { context in
+            let seconds = startedAt.map { max(context.date.timeIntervalSince($0), 0) } ?? elapsed
+            let tenths = Text(".\(Int(seconds * 10) % 10)")
+                .font(.system(size: 44, weight: TextStyle.timer.weight).monospacedDigit())
+                .tracking(-0.02 * 44)
+                .foregroundStyle(.stone)
+            Text("\(Text(seconds.clockText))\(tenths)")
+                .textStyle(.timer)
+                .foregroundStyle(.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.horizontal, Spacing.textMargin)
+                .accessibilityLabel("Recorded")
+                .accessibilityValue(Duration.seconds(Int(seconds)).formatted(.units(width: .wide)))
+        }
+    }
+
+    // MARK: Sound
+
+    /// The last seconds of input, moving left from a Lingon line.
+    private var waveform: some View {
+        ZStack(alignment: .trailing) {
+            WaveformView(levels: levels, color: .ink, fit: .tail, step: 5, barWidth: 2.5)
+                .frame(height: 120)
+                .padding(.trailing, 56)
+            Capsule().fill(.lingon).frame(width: 1.5, height: 140).padding(.trailing, 55)
+        }
+        .frame(height: 140)
+        .accessibilityHidden(true)
+    }
+
+    /// The level now, the loudest of the last two seconds as a tick, and what to make of it.
+    private var input: some View {
+        let level = CGFloat(levels.last ?? 0)
+        let peak = CGFloat(levels.suffix(20).max() ?? 0)
+        let verdict: (text: String, color: Color) = peak < 0.3 ? ("Quiet", .stone) : peak > 0.9 ? ("Loud", .ink) : ("Good", .fjord)
+        return HStack(spacing: Spacing.s8) {
+            Eyebrow("Input")
+            Capsule().fill(.mist).frame(height: 4)
+                .overlay {
+                    GeometryReader { geometry in
+                        Capsule().fill(.ink).frame(width: geometry.size.width * level)
+                        Rectangle().fill(.slate)
+                            .frame(width: 1.5, height: 10)
+                            .offset(x: geometry.size.width * peak, y: -3)
+                    }
+                }
+            Eyebrow(verdict.text, color: verdict.color)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Input level")
+        .accessibilityValue(verdict.text)
+    }
+
+    // MARK: Metronome
+
+    private var metronome: some View {
+        Card {
+            VStack(spacing: 0) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 10) {
+                        beatDots
+                        Text(clicks && headphones ? "Metronome" : "Silent metronome")
+                            .textStyle(.footnote)
+                            .foregroundStyle(.stone)
+                    }
+                    Spacer()
+                    TempoStepper(bpm: $bpm, large: true)
+                }
+                Rectangle().fill(.ink.opacity(0.12)).frame(height: 0.5)
+                    .padding(.top, 14)
+                    .padding(.bottom, Spacing.s12)
+                HStack(spacing: Spacing.s8) {
+                    PillButton(pill: Pill("Tap tempo", foreground: .ink, background: .fog), action: onTap)
+                    Menu {
+                        Picker("Time", selection: $time) {
+                            ForEach(TimeSignature.choices, id: \.self) { Text($0.name) }
+                        }
+                    } label: {
+                        Pill(time.name, foreground: .ink, background: .fog)
+                            .frame(minWidth: Size.touchTarget, minHeight: Size.touchTarget)
+                            .contentShape(.rect)
+                    }
+                    .accessibilityLabel("Time, \(time.name)")
+                    Spacer(minLength: 0)
+                    // The switch is drawn small; its label and the 44 pt row around both take the touch too.
+                    HStack(spacing: Spacing.s8) {
+                        Text("Headphone click")
+                            .textStyle(.footnote)
+                            .foregroundStyle(.stone)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .accessibilityHidden(true)
+                        Toggle("Headphone click", isOn: $clicks)
+                            .labelsHidden()
+                            .tint(.fjord)
+                            .scaleEffect(0.8)
+                            .padding(.trailing, -5)
+                            .disabled(!headphones)
+                            .accessibilityHint(headphones ? "" : "Connect headphones to hear the metronome")
+                    }
+                    .frame(minHeight: Size.touchTarget)
+                    .contentShape(.rect)
+                    .onTapGesture { if headphones { clicks.toggle() } }
+                }
+                // The pills look 30 pt high and take touches over 44.
+                .padding(.vertical, -7)
+            }
+            .padding(Spacing.s16)
+        }
+    }
+
+    /// One dot for each beat of the bar; the beat that sounds now is Fjord.
+    private var beatDots: some View {
+        let beat = time.beatDuration(bpm: bpm)
+        return TimelineView(.periodic(from: beatOrigin, by: beat)) { context in
+            let count = Int((context.date.timeIntervalSince(beatOrigin) / beat).rounded())
+            let current = ((count % time.beats) + time.beats) % time.beats
+            HStack(spacing: Spacing.s8) {
+                ForEach(0..<time.beats, id: \.self) { index in
+                    Circle()
+                        .fill(index == current ? .fjord : .mist)
+                        .frame(width: 14, height: 14)
+                        .background {
+                            if index == current { Circle().fill(.fjordWash).padding(-5) }
+                        }
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+#Preview("Recording") {
+    @Previewable @State var bpm = 72.0
+    @Previewable @State var time = TimeSignature(beats: 4, beatUnit: 4)
+    @Previewable @State var clicks = false
+    let levels: [Float] = (0..<240).map { i in
+        let x = Double(i)
+        return Float(0.25 + 0.75 * abs(sin(x * 0.31) * sin(x * 0.083 + 1)))
+    }
+    RecordingLayout(
+        startedAt: Date().addingTimeInterval(-67.4), elapsed: 67.4, levels: levels, headphones: false, beatOrigin: Date(),
+        bpm: $bpm, time: $time, clicks: $clicks, onTap: {}, onStop: {}, onCancel: {})
+}
+
+#Preview("Recording, asking for the microphone") {
+    RecordingView(onFinish: { _ in }, onCancel: {})
+        .environment(Library(folder: .temporaryDirectory.appending(path: "preview-recording")))
+}

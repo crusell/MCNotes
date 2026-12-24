@@ -184,7 +184,7 @@ public struct Piece: Codable, Equatable, Sendable {
     /// The written name of a pitch, like "E5" or "F♯4".
     public static func pitchName(_ pitch: Int, fifths: Int, spelling: Int?) -> String {
         let name = MusicXML.spell(pitch, fifths: fifths, spelling: spelling)
-        return name.step + (name.alter > 0 ? "♯" : name.alter < 0 ? "♭" : "") + String(name.octave)
+        return MusicXML.letters[name.letter] + (name.alter > 0 ? "♯" : name.alter < 0 ? "♭" : "") + String(name.octave)
     }
 
     /// The major key (as sharps or flats, -6...6) whose profile fits the notes best, weighted by note length.

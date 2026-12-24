@@ -157,23 +157,28 @@ public enum MusicXML {
         for (index, pitch) in segment.pitches.enumerated() {
             let name = spell(pitch, fifths: fifths, spelling: segment.spellings[index])
             let alter = name.alter == 0 ? "" : "<alter>\(name.alter)</alter>"
-            xml += "<note>\(index > 0 ? "<chord/>" : "")<pitch><step>\(name.step)</step>\(alter)"
+            xml += "<note>\(index > 0 ? "<chord/>" : "")<pitch><step>\(letters[name.letter])</step>\(alter)"
             xml += "<octave>\(name.octave)</octave></pitch>\(tail)\(ties)\(type)\(notations)</note>\n"
         }
         return xml
     }
 
+    static let letters = ["C", "D", "E", "F", "G", "A", "B"]
+    /// The semitone of each letter above C.
+    static let naturals = [0, 2, 4, 5, 7, 9, 11]
+    private static let sharpOrder = [3, 0, 4, 1, 5, 2, 6]  // F C G D A E B
+
+    /// What the key signature does to a letter (C = 0): 1 sharp, -1 flat, 0 nothing.
+    static func keyAlter(_ letter: Int, fifths: Int) -> Int {
+        if fifths > 0, sharpOrder.prefix(fifths).contains(letter) { return 1 }
+        if fifths < 0, sharpOrder.suffix(-fifths).contains(letter) { return -1 }
+        return 0
+    }
+
     /// The written name of a pitch: notes of the key as the key writes them, other black keys
     /// by `spelling` (-1 flat, 1 sharp) or else sharp in sharp keys and flat in flat keys.
-    static func spell(_ pitch: Int, fifths: Int, spelling: Int?) -> (step: String, alter: Int, octave: Int) {
-        let letters = ["C", "D", "E", "F", "G", "A", "B"]
-        let naturals = [0, 2, 4, 5, 7, 9, 11]
-        let sharpOrder = [3, 0, 4, 1, 5, 2, 6]  // F C G D A E B
-        func keyAlter(_ letter: Int) -> Int {
-            if fifths > 0, sharpOrder.prefix(fifths).contains(letter) { return 1 }
-            if fifths < 0, sharpOrder.suffix(-fifths).contains(letter) { return -1 }
-            return 0
-        }
+    /// `letter` is an index into `letters`.
+    static func spell(_ pitch: Int, fifths: Int, spelling: Int?) -> (letter: Int, alter: Int, octave: Int) {
         let pitchClass = (pitch % 12 + 12) % 12
         let natural = naturals.firstIndex(of: pitchClass)
         let letter: Int
@@ -183,15 +188,15 @@ public enum MusicXML {
             letter = naturals.firstIndex(of: (pitchClass - alter + 12) % 12)!
         } else if let natural, spelling == 0 {
             letter = natural
-        } else if let inKey = (0..<7).first(where: { (naturals[$0] + keyAlter($0) + 12) % 12 == pitchClass }) {
+        } else if let inKey = (0..<7).first(where: { (naturals[$0] + keyAlter($0, fifths: fifths) + 12) % 12 == pitchClass }) {
             letter = inKey
-            alter = keyAlter(inKey)
+            alter = keyAlter(inKey, fifths: fifths)
         } else if let natural {
             letter = natural
         } else {
             alter = fifths < 0 ? -1 : 1
             letter = naturals.firstIndex(of: (pitchClass - alter + 12) % 12)!
         }
-        return (letters[letter], alter, (pitch - alter) / 12 - 1)
+        return (letter, alter, (pitch - alter) / 12 - 1)
     }
 }

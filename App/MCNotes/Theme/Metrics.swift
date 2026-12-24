@@ -42,6 +42,8 @@ enum StaffSpace {
     static let editingCompact: CGFloat = 9.6
     static let editingRegular: CGFloat = 8.6
     static let incipit: CGFloat = 5
+    /// The bars that appear while a recording is written down.
+    static let transcribing: CGFloat = 6.2
     static let welcome: CGFloat = 8.4
 }
 
@@ -56,6 +58,8 @@ enum Radius {
     static let palette: CGFloat = 18
     static let card: CGFloat = 22
     static let sheet: CGFloat = 36
+    /// A form sheet in regular width.
+    static let sheetRegular: CGFloat = 30
 }
 
 extension View {

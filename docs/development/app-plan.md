@@ -101,7 +101,7 @@ Existing API (`Transcriber.notes`, `writeFiles`, `MusicXML.string`, `MIDIWriter.
 ## Layout contract (wave 1)
 
 ```swift
-public struct ScoreStyle { public var staffSpace: Double; public var singleStaff: Bool; public var showBarNumbers: Bool; public var showTempo: Bool }
+public struct ScoreStyle { public var staffSpace: Double; public var singleStaff: Bool; public var showBarNumbers: Bool; public var showTempo: Bool; public var showFinalBarline: Bool }
 public struct ScoreLayout {
     public init(piece: Piece, width: Double, barsPerSystem: Int, style: ScoreStyle, barRange: Range<Int>? = nil)
     public let systems: [ScoreSystem]      // each: frame, items
@@ -109,6 +109,7 @@ public struct ScoreLayout {
     public func position(ofUnit unit: Double) -> (system: Int, x: Double)?       // for the playback cursor
     public func frame(of note: PieceNote.ID) -> (system: Int, rect: CGRect)?     // for selection
     public func hit(_ point: CGPoint, inSystem: Int) -> ScoreHit?                // nearest notehead, or staff position (unit, pitch)
+    public func notes(inSystem: Int) -> [PieceNote]                              // for VoiceOver; also `fifths`, `time`, and `id` (new for every layout)
 }
 public enum ScoreItem { case line(...), glyph(String, at: CGPoint, size: Double, note: PieceNote.ID?), notehead(...), path(...), text(...) }
 ```
@@ -123,8 +124,12 @@ The layout must handle: both clefs, key and time signature, rests of every lengt
     func entry(_ id: UUID) -> LibraryEntry?
     func newRecordingURL() -> (id: UUID, url: URL)
     func add(recording id: UUID, duration: Double)
-    func save(_ piece: Piece, for id: UUID)              // also writes
-    func saveTranscription(...)                          // notes + activations cache
+    func save(_ piece: Piece, settings: TranscriptionSettings? = nil, for id: UUID)   // also writes; settings = what the piece was written with
+    func saveSettings(_ settings: TranscriptionSettings, for id: UUID)
+    func saveTranscription(_:filter:for:) async          // cache, written off the main actor: heard.json (notes) + activations.plist
+    func heardNotes(for id: UUID) async -> HeardNotes?   // filter, notes, duration
+    func activations(for id: UUID) async -> NoteActivations?   // for Compare
+    var errorMessage: String?                            // a file could not be read or written; the root view shows it
     func rename(_ id: UUID, to: String); func delete(_ id: UUID)
 }
 struct LibraryEntry: Identifiable { let id: UUID; var title: String; var created: Date; var duration: Double; var recording: URL; var piece: Piece?; var settings: TranscriptionSettings }
@@ -134,7 +139,13 @@ struct LibraryEntry: Identifiable { let id: UUID; var title: String; var created
 @MainActor @Observable final class PlaybackEngine {      // one AVAudioEngine: recording player + sampler into a mixer
     var isPlaying: Bool; var positionUnits: Double; var balance: Double  /* 0 recording ... 1 score */; var rate: Double; var loop: Range<Int>?
     func load(piece: Piece, recording: URL?); func play(); func pause(); func seek(toUnit: Double); func sound(pitch: Int)   // sound(): short preview note for the editor
+    func stop()                                          // ends all sound and gives the audio session back
+    var isReady: Bool; var failure: String?              // the piano samples load in the background; play() waits for them
 }
+// One PlaybackEngine for the whole app, made by the root view and passed through the environment.
+
+struct TranscribingView: View { init(entryID: UUID, settings: TranscriptionSettings? = nil, onDone: () -> Void, onCancel: () -> Void) }   // saves piece and settings together, after the last bar
+struct TranscriptionSettingsView: View { init(entryID: UUID, regularWidth: Bool = false, onListenAgain: (TranscriptionSettings) -> Void) }  // pass the settings on to TranscribingView
 
 struct ScoreSystemView: View { init(layout: ScoreLayout, system: Int, cursorUnit: Double? = nil, selection: PieceNote.ID? = nil, sounding: Set<PieceNote.ID> = [], ghost: (pitch: Int, unit: Int)? = nil, revealFraction: Double = 1) }
 ```
@@ -167,3 +178,12 @@ After each wave: integrate (build, tests), then code review plus simplify review
 - Core changes need tests; `swift test` must pass.
 - No new dependencies, no downloads, no git worktrees. Only the integration step commits.
 - Minimum that fulfils the design. No speculative options.
+
+## Carried over from the wave 1 review
+
+1. Wave 2, root view: make the one `PlaybackEngine` and put it in the environment; show `library.errorMessage` and `engine.failure` in an alert (and set `errorMessage` back to nil); call `engine.stop()` when the screen that plays goes away.
+2. Wave 2, presenting `TranscriptionSettingsView`: pass `regularWidth` from the presenter's size class, and hand the settings of `onListenAgain` to `TranscribingView(settings:)`.
+3. Wave 2, with the editor: the design's footer of section 07 says "Your 3 edits will be kept where the notes still match". Today the edits are counted and lost ("Your 3 edits will be lost"). Keeping them needs the editor to record what an edit is.
+4. Not in the core, so left out of section 07: a 32nd as shortest note (the grid ends at the sixteenth, see Decisions) and the "Detected 71.6" line under Tempo (there is no tempo detection).
+5. Design points to settle: on screen 03 the waveform shows the whole take (0:00 to the end) and is all Fjord once the bars are being written, where the mockup shows a four-bar window around the bar being written; on screen 02 the verdicts "Quiet" and "Loud", the menu of metres on the 4/4 pill and the "Discard this recording?" question are not in the mockup.
+6. To check on a device: staff lines and stems use the Bravura thicknesses (0.13 and 0.12 staff spaces) where the mockup draws 0.1 and 0.12; the 22 pt minus and plus of the stepper; the custom segmented control against the mockup; whether the start haptic (150 ms before the microphone opens) stays out of the take.
