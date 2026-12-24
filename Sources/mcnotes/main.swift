@@ -40,17 +40,12 @@ do {
 
     let samples = try AudioLoader.load(input)
     let notes = try Transcriber.notes(samples: samples, filter: filter)
-    let quantized = Quantizer.quantize(notes, bpm: bpm)
-
-    let midi = base.appendingPathExtension("mid")
-    let score = base.appendingPathExtension("musicxml")
-    try MIDIWriter.data(notes: notes, bpm: bpm).write(to: midi)
-    try MusicXML.string(notes: quantized, bpm: bpm).write(to: score, atomically: true, encoding: .utf8)
+    let (midi, score) = try Transcriber.writeFiles(notes: notes, bpm: bpm, base: base)
 
     print(String(format: "%.1f s of audio, %d notes, tempo %g, noise filter %@", Double(samples.count) / BasicPitch.sampleRate, notes.count, bpm, filter ? "on" : "off"))
     print("MIDI (played timing):  \(midi.path)")
     print("Score (quantized):     \(score.path)")
 } catch {
-    FileHandle.standardError.write(Data("Error: \(error)\n".utf8))
+    FileHandle.standardError.write(Data("Error: \(error.localizedDescription)\n".utf8))
     exit(1)
 }

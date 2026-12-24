@@ -27,5 +27,6 @@ Decide from prototype results. Candidates: tempo and beat tracking, key signatur
 
 ## Phase 3: iOS app
 
-Design postponed. Record, transcribe, show score, edit (pitch, duration, add, delete), play back (`AVAudioUnitSampler`).
+A bare test app exists in `App/` (record, transcribe, piano roll, listen, export). Screen design is in progress in `Design/`.
+Still to build: rendered score, editing (pitch, duration, add, delete), playback with a real piano sound.
 Rendering choice (Verovio or own SwiftUI staff) decided then.

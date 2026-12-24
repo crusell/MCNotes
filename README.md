@@ -1,29 +1,24 @@
 # MCNotes
 
-Prototype: piano recording in, sheet music out. See [PLAN.md](PLAN.md).
+Listens to piano playing and writes it down as sheet music. Early prototype: an iPhone test app and a command-line tool, both built on the same transcription code.
 
-## Try a recording
+## Use it
+
+- [iPhone app](docs/usage/ios-app.md): record, transcribe, listen, export.
+- [Command-line tool](docs/usage/command-line.md): turn an audio file into MIDI and MusicXML on a Mac.
+- [Reading the results](docs/usage/results.md): what the output means, the noise filter, known limits.
+
+Quick start on a Mac:
 
 ```bash
 swift run mcnotes path/to/recording.m4a --bpm 96 --out out
 ```
 
-Accepts wav, m4a, mp3, aiff, caf. Writes two files:
+## Work on it
 
-- `recording.mid`: notes with the timing as played. Tells you how well the notes were heard.
-- `recording.musicxml`: quantized two-staff score. Open in MuseScore, Dorico, Sibelius or similar.
-
-`--bpm` is the tempo you played at (default 120). The score assumes 4/4 and that the first note is beat 1 of bar 1.
-
-A noise filter is on by default. It removes steady background sound (mains hum, fans, hiss) and drops high notes that swell instead of being struck (whistles, bird calls). Add `--no-filter` to compare without it.
-
-## Tests
-
-```bash
-swift test
-```
-
-Renders a short piano phrase with the built-in macOS synth, transcribes it and compares.
+- [Architecture](docs/development/architecture.md): how a recording becomes a score, file by file.
+- [Building and testing](docs/development/building.md): package, app, simulator, your own iPhone.
+- [Plan](docs/development/plan.md): phases and what is deliberately left out.
 
 ## Credits
 

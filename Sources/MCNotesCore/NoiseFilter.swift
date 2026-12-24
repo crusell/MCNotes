@@ -75,6 +75,19 @@ public enum NoiseFilter {
     /// Removes sound that is present all the time at a fixed pitch or level: mains hum, fans, hiss.
     /// Per frequency bin, the level that is exceeded 90% of the time is taken as noise and subtracted twice over.
     public static func removeSteadyNoise(_ samples: [Float]) -> [Float] {
+        // Worked through in stretches of about a minute, so memory stays flat for long recordings.
+        let stretch = 60 * BasicPitch.sampleRate
+        let parts = max(1, Int((Double(samples.count) / stretch).rounded()))
+        guard parts > 1 else { return denoise(samples) }
+        var out: [Float] = []
+        out.reserveCapacity(samples.count)
+        for part in 0..<parts {
+            out += denoise(Array(samples[(samples.count * part / parts)..<(samples.count * (part + 1) / parts)]))
+        }
+        return out
+    }
+
+    private static func denoise(_ samples: [Float]) -> [Float] {
         var spectrum = Spectrogram(samples)
         let frames = spectrum.frameCount
         guard frames >= 10 else { return samples }
@@ -95,16 +108,20 @@ public enum NoiseFilter {
     /// while a whistle or bird call swells. Lower notes are left alone, because there a later bass
     /// note's overtone can legitimately make a held note's pitch grow louder.
     public static func removeUnstruckNotes(_ notes: [Note], samples: [Float]) -> [Note] {
-        let spectrum = Spectrogram(samples)
+        let rate = BasicPitch.sampleRate
         return notes.filter { note in
             guard note.pitch >= 84 else { return true }
+            // Spectrum of this note only, from just before its start to its end.
+            let from = max(0, Int((note.start - 0.05) * rate))
+            let to = min(samples.count, Int(note.end * rate))
+            guard to > from else { return true }
+            let spectrum = Spectrogram(Array(samples[from..<to]))
+            let offset = Double(from) / rate
             let frequency = 440 * pow(2, Double(note.pitch - 69) / 12)
-            let bin = Int((frequency * Double(Spectrogram.size) / BasicPitch.sampleRate).rounded())
-            let first = spectrum.frame(at: note.start - 0.05)
-            let last = spectrum.frame(at: note.end)
-            var loudest = first
+            let bin = Int((frequency * Double(Spectrogram.size) / rate).rounded())
+            var loudest = 0
             var loudestEnergy: Float = 0
-            for frame in first...max(first, last) {
+            for frame in 0..<spectrum.frameCount {
                 var energy: Float = 0
                 for b in (bin - 1)...(bin + 1) where b < Spectrogram.bins {
                     let magnitude = spectrum.magnitude(frame: frame, bin: b)
@@ -115,16 +132,7 @@ public enum NoiseFilter {
                     loudest = frame
                 }
             }
-            return loudest <= spectrum.frame(at: note.start + 0.1)
+            return loudest <= spectrum.frame(at: note.start + 0.1 - offset)
         }
-    }
-}
-
-public enum Transcriber {
-    /// Samples (22050 Hz mono) to notes. With `filter`, background sound is removed first.
-    public static func notes(samples: [Float], filter: Bool = true) throws -> [Note] {
-        let audio = filter ? NoiseFilter.removeSteadyNoise(samples) : samples
-        let notes = NoteDecoder.decode(try BasicPitch.run(samples: audio))
-        return filter ? NoiseFilter.removeUnstruckNotes(notes, samples: audio) : notes
     }
 }
