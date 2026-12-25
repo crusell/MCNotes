@@ -144,3 +144,23 @@ import from Photos, score, editor (select and drag a note), recording with the d
 the transcription settings. Fixed: upright, the app opened on an empty page; the library now shows from
 the start (`SplitColumns.visibility = .all`). Apple Pencil: the editor uses plain SwiftUI tap and drag
 gestures, which take the Pencil as a touch; the simulator cannot send Pencil touches, so not tried.
+
+**Better listening, 2026-12-25.** The phone recording (Chopin, Nocturne op. 9 no. 2, first eight bars) was
+written badly: melody notes missing, held notes split, many short ghost notes, left-hand chords in the
+upper staff. Measured on the model's output: the melody notes have clear onsets (0.6 to 0.8) but their
+sound falls under the frame threshold within 0.1 s, so the decoder dropped them. Built: `NoteDecoder.heard`
+keeps clear strikes; `NoteCleanup.played` joins the halves of held notes, drops short notes that the sound
+does not confirm, and lets notes last as long as they sound; `Hands.splits` moves the hand split.
+
+| Take | Before | After |
+|---|---|---|
+| Phone recording: notes heard | 368, 81 shorter than 0.2 s | 297, 6 shorter than 0.2 s |
+| Phone recording: melody of bar 1 (7 notes) | 7 found, cut short, chords in the same staff | 7 found, alone in the upper staff |
+| Phone recording: melody of bar 2 (7 notes) | 2 found | 6 found, and a wrong C sharp |
+| Minuet in G, mic take: missing, extra | 0, 5 | 0, 2 |
+| Minuet in G, rendered: missing, extra | 0, 25 | 0, 12 |
+
+Not solved: from bar 2 on, the hands are still mixed where a bass note and a chord are heard together;
+melody notes held longer than they sound get a rest; overtone notes an octave above a bass note; wrong
+inner chord notes. The next step up is a model trained on piano only (it gives onsets, releases and pedal),
+which needs a licence check and a Core ML conversion.

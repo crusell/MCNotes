@@ -35,22 +35,25 @@ public enum Transcriber {
         progress(listenStart, .listening)
         let activations = try BasicPitch.run(samples: audio) { progress(listenStart + (0.95 - listenStart) * $0, .listening) }
         progress(0.95, .writing)
-        let notes = NoteDecoder.decode(activations)
-        let kept = filter ? NoiseFilter.removeFaintNotes(try NoiseFilter.removeUnstruckNotes(notes, samples: audio), samples: audio) : notes
+        let levels = KeyLevels(audio)
+        let played = NoteCleanup.played(NoteDecoder.heard(activations), levels: levels)
+        let struck = filter ? NoiseFilter.removeFaintNotes(try NoiseFilter.removeUnstruckNotes(played, samples: audio), samples: audio) : played
+        let kept = NoteCleanup.sustained(struck, levels: levels)
         try Task.checkCancellation()
         progress(1, .writing)
         return (kept, activations)
     }
 
-    /// Quantizes notes at the settings' tempo and grid, assigns hands by the split pitch, lets notes last
+    /// Quantizes notes at the settings' tempo and grid, assigns hands around the split pitch, lets notes last
     /// until the next one in their hand, and detects the key when the settings do not name one.
     public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece {
         let beats = settings.beatsToFollow
         let quantized = beats.map {
             Quantizer.quantize(notes, track: $0.track, unitsPerBeat: $0.unitsPerBeat, grid: settings.shortestNote)
         } ?? Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote)
+        let splits = Hands.splits(quantized, home: settings.splitPitch)
         var pieceNotes = quantized.map {
-            PieceNote(pitch: $0.pitch, start: $0.start, duration: $0.duration, hand: $0.pitch >= settings.splitPitch ? .right : .left)
+            PieceNote(pitch: $0.pitch, start: $0.start, duration: $0.duration, hand: $0.pitch >= splits[$0.start]! ? .right : .left)
         }
         // A key is usually released a little before the next one goes down. Write that as a note that
         // lasts until the next one in the same hand, when the silence is at most an eighth and no longer

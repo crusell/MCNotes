@@ -14,15 +14,26 @@ public struct Note: Equatable, Codable, Sendable {
     }
 }
 
-/// Port of `output_to_notes_polyphonic` from `basic_pitch/note_creation.py`.
+/// A note as the model heard it, with how sure the model was that a key went down at its start (0...1;
+/// 0 for a note found from its sound alone).
+struct HeardNote {
+    var note: Note
+    var onset: Float
+}
+
+/// Port of `output_to_notes_polyphonic` from `basic_pitch/note_creation.py`, with one addition:
+/// a clear key strike gives a note however short its sound is.
 public enum NoteDecoder {
-    public static func decode(
+    /// `strongOnset`: from this onset level a note is kept even when its sound fades at once, as the
+    /// treble of a piano does in a phone recording. `NoteCleanup` sorts out the short notes afterwards.
+    static func heard(
         _ activations: Activations,
         onsetThreshold: Float = 0.5,
+        strongOnset: Float = 0.6,
         frameThreshold: Float = 0.3,
         minNoteLength: Int = 11,
         energyTolerance: Int = 11
-    ) -> [Note] {
+    ) -> [HeardNote] {
         let n = activations.frameCount
         let p = BasicPitch.pitchCount
         guard n > 2 else { return [] }
@@ -41,7 +52,7 @@ public enum NoteDecoder {
         }
 
         var energy = frames
-        var found: [(start: Int, end: Int, f: Int)] = []
+        var found: [(start: Int, end: Int, f: Int, onset: Float)] = []
 
         func clear(_ t: Int, _ f: Int) {
             energy[t * p + f] = 0
@@ -57,9 +68,10 @@ public enum NoteDecoder {
                 i += 1
             }
             i -= k
-            if i - start <= minNoteLength { continue }
+            let onset = activations.onsets[start * p + f]
+            if i - start <= minNoteLength, onset < strongOnset { continue }
             for t in start..<i { clear(t, f) }
-            found.append((start, i, f))
+            found.append((start, i, f, onset))
         }
 
         // "Melodia trick": pick up notes whose onset was missed, starting from the strongest leftover energy.
@@ -94,20 +106,21 @@ public enum NoteDecoder {
             let start = i + 1 + k
 
             if end - start <= minNoteLength { continue }
-            found.append((start, end, f))
+            found.append((start, end, f, 0))
         }
 
         return found.map { note in
             var sum: Float = 0
             for t in note.start..<note.end { sum += frames[t * p + note.f] }
-            return Note(
-                start: BasicPitch.time(frame: note.start),
-                end: BasicPitch.time(frame: note.end),
-                pitch: note.f + 21,
-                amplitude: sum / Float(note.end - note.start)
-            )
+            return HeardNote(
+                note: Note(
+                    start: BasicPitch.time(frame: note.start),
+                    end: BasicPitch.time(frame: note.end),
+                    pitch: note.f + 21,
+                    amplitude: sum / Float(note.end - note.start)),
+                onset: note.onset)
         }
-        .sorted { ($0.start, $0.pitch) < ($1.start, $1.pitch) }
+        .sorted { ($0.note.start, $0.note.pitch) < ($1.note.start, $1.note.pitch) }
     }
 
     /// Port of `get_infered_onsets`: adds onsets where frame energy rises sharply.

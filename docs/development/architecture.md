@@ -15,20 +15,28 @@ Three parts in one repository:
 1. **`AudioLoader.load`**: any Core Audio file to mono `[Float]` at 22050 Hz, read in chunks.
 2. **`NoiseFilter.removeSteadyNoise`**: short-time spectrum (`Spectrogram`, 2048 frame, 512 hop). Per bin, the 10th-percentile magnitude is the noise floor; twice that is subtracted. Done in stretches of about a minute so memory does not grow with length.
 3. **`BasicPitch.run`**: Core ML model on overlapping 2-second windows (43844 samples, 30 frames overlap). Returns `Activations`: note and onset probability per frame (11.6 ms) and piano key (88).
-4. **`NoteDecoder.decode`** then **`NoiseFilter.removeUnstruckNotes`**: activations to `Note` (seconds, MIDI pitch, amplitude); then notes from C6 up whose loudest moment is more than 0.1 s after onset are dropped. **`NoiseFilter.removeFaintNotes`** then drops notes whose sound is neither 10 dB above the quietest moments of the take nor within 20 dB of the loud notes: what the model hears in room noise and in silence. `Transcriber.piece` lets a note last until the next one in its hand when the silence between them is at most an eighth and no longer than the note; `Piece.detectKey` counts notes outside a key's scale against that key.
+4. **`NoteDecoder.heard`** then **`NoteCleanup.played`**: activations to `Note` (seconds, MIDI pitch, amplitude), checked against the sound (see below). Then **`NoiseFilter.removeUnstruckNotes`**: notes from C6 up whose loudest moment is more than 0.1 s after onset are dropped. **`NoiseFilter.removeFaintNotes`** then drops notes whose sound is neither 10 dB above the quietest moments of the take nor within 20 dB of the loud notes: what the model hears in room noise and in silence. `Transcriber.piece` lets a note last until the next one in its hand when the silence between them is at most an eighth and no longer than the note; `Piece.detectKey` counts notes outside a key's scale against that key.
 5. **`Quantizer.quantize`**: `Note` to `QuantizedNote` on a sixteenth grid at a given tempo; first note becomes step 0.
 6. **`MusicXML.string`** and **`MIDIWriter.data`**: output. MIDI uses the unquantized notes.
 
 Steps 5 and 6 are the command-line tool's path. The app goes from step 4 to the document model below.
 
-`BasicPitch` and `NoteDecoder` are ports of `inference.py` and `note_creation.py` from Spotify's Basic Pitch; constants and thresholds match the Python defaults. When in doubt, compare with that source.
+`BasicPitch` and `NoteDecoder` are ports of `inference.py` and `note_creation.py` from Spotify's Basic Pitch; constants and thresholds match the Python defaults. When in doubt, compare with that source. One addition: an onset of 0.6 or more gives a note however short its sound is (the Python code drops notes under 11 frames), because the treble of a piano fades at once in a phone recording.
+
+`NoteCleanup.played` decides what was played, with `KeyLevels`: the power around every key's fundamental (2048 frame, 512 hop, the key's bin and its two neighbours).
+
+- **One strike, one note.** Two notes of a key that follow each other without silence are joined when the first is shorter than 0.11 s (the model heard the strike early) or when the second has an onset under 0.8 and the key is less than 1.5 times louder after it than before: the model starts a new note in a held one when other keys go down.
+- **Short notes** (under 0.2 s) stay only with an onset of 0.6 or more and a key at least twice as loud after as before. Faint ones (mean activation under 0.35) stay only from C5 up, and not an octave, a twelfth or two octaves above a key struck at the same moment with a stronger onset: that is an overtone.
+- **Length** (`NoteCleanup.sustained`, run last, after the noise filters, so they judge the notes as the model heard them). A note lasts until its key has stayed, for 0.1 s, under a thousandth of its loudest or under three times the quiet of the take at that pitch, or until the key is struck again; 0.1 s is taken off for the ringing after release. Overtones of lower keys keep a pitch sounding, so notes an octave above a held bass note come out long.
+
+The thresholds were set on one phone recording (Chopin, Nocturne op. 9 no. 2) and checked on the Minuet takes; see `plan.md`.
 
 ## Document model
 
 `Sources/MCNotesCore/Document`. A `Piece` is the score the app shows and edits: title, tempo, `TimeSignature`, key (`fifths`) and `PieceNote`s. A note has a MIDI pitch, a start and a duration in grid units (1 unit = a sixteenth), a `Hand` and an optional spelling for black keys.
 
 - `Transcriber.transcribe(file:filter:progress:)` listens and returns a `Transcription`: the notes in seconds, and the model's `NoteActivations` for Compare. It reports a fraction and a `TranscriptionStage`.
-- `Transcriber.piece(from:settings:title:)` writes the notes as a `Piece` with `TranscriptionSettings` (tempo, time, key or detect, shortest note, split pitch, filter). Listening is the slow part, so the app caches what was heard and only writes again when notation settings change.
+- `Transcriber.piece(from:settings:title:)` writes the notes as a `Piece` with `TranscriptionSettings` (tempo, time, key or detect, shortest note, split pitch, filter). `Hands.splits` gives the split for every start time: it stays at the split pitch unless notes struck together span more than a ninth; then it moves into their widest gap, and from there it moves at a cost per semitone (cheapest path through all chords). A chord of three or more notes within reach is rather kept in one hand. Listening is the slow part, so the app caches what was heard and only writes again when notation settings change.
 - Editing goes through `Piece`'s mutating functions (`add`, `remove`, `setPitch`, `move`, `setDuration`, `setHand`, `setSpelling`); each keeps the notes sorted and valid.
 - Output: `musicXML()` and `midi()`.
 

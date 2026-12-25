@@ -48,7 +48,7 @@ Compare shows the recording above the notes that were written, on the same time 
 
 ## Transcription settings
 
-Tempo, time, key, shortest note and the split between the hands decide how the notes are written. Change them if the score looks wrong: too many ties usually means the wrong tempo.
+Tempo, time, key, shortest note and the split between the hands decide how the notes are written. Change them if the score looks wrong: too many ties usually means the wrong tempo. The split is where the hands part when nothing else is known: when the left hand plays chords above it under a melody, the app keeps those chords in the left hand.
 
 On iOS 27 the app measures the beats of the recording and lets the bars follow them, so you do not have to play to the metronome. If the notes come out twice too long or too short, change **One beat is**. **Follow the beat** can be turned off: then the tempo you set is used. On iOS 26 the tempo you set is always used.
 

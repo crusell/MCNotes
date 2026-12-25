@@ -45,7 +45,7 @@ private struct SettingsSheet: View {
 
     /// The cached notes fit what is chosen (the keys, or the sound with this noise filter), so nothing has to be listened to.
     private var heard: [Note]? {
-        cached.flatMap { $0.filter == (hasKeys && settings.usesKeys ? nil : settings.filter) ? $0.notes : nil }
+        cached.flatMap { $0.fits(filter: hasKeys && settings.usesKeys ? nil : settings.filter) ? $0.notes : nil }
     }
 
     var body: some View {

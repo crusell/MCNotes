@@ -11,9 +11,17 @@ If the MIDI sounds right but the score looks wrong, the tempo setting is usually
 
 - Command-line tool: 4/4 time, C major, accidentals written as sharps. The app finds the key and lets you set time, key and shortest note (see [transcription settings](ios-app.md#transcription-settings)).
 - Your first note is beat 1 of bar 1. Pickup bars are not understood.
-- Notes at middle C and above go to the upper staff, the rest to the lower.
+- Command-line tool: notes at middle C and above go to the upper staff, the rest to the lower. The app moves the split when chords are too wide for one hand.
 - One voice per staff: notes that start together form a chord, and a chord ends where the next one starts.
 - No triplets.
+
+## What is heard
+
+- A clearly struck key is written even when its sound fades at once, as high notes do in a phone recording.
+- A held note is one note, also when other keys go down while it sounds.
+- A note is as long as it sounds in the recording. High notes fade within a second or two and are then written shorter than they were held; with the pedal down, notes last as long as the pedal holds them.
+- Overtones of loud bass notes are still sometimes written as notes an octave or more above.
+- The listening model (Basic Pitch) is a small general one. On a phone recording of a real piano, expect the melody and bass to be mostly right and inner chord notes to be less sure.
 
 ## Noise filter
 

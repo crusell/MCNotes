@@ -5,7 +5,8 @@ import MCNotesCore
 /// as it runs, so that a screen that is opened again shows the same run instead of starting another.
 /// It ends by saving the piece, by `cancel`, or with `failure`.
 ///
-/// What was heard is cached in the library; when the cache fits the noise filter setting, the listening
+/// What was heard is cached in the library; when the cache fits the noise filter setting
+/// and was heard by the current way of listening (`HeardNotes.fits`), the listening
 /// is skipped. Nothing else is saved before the last bar has appeared: until then `cancel` leaves the
 /// entry, its score and its settings as they were.
 @MainActor
@@ -78,7 +79,7 @@ final class TranscriptionRun {
             try Task.checkCancellation()
             return keys.notes
         }
-        if let cached, cached.filter == filter {
+        if let cached, cached.fits(filter: filter) {
             try Task.checkCancellation()
             return cached.notes
         }

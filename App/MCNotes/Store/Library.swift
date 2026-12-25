@@ -19,7 +19,17 @@ struct HeardNotes: Codable, Sendable {
     var filter: Bool?
     var notes: [Note]
     var duration: Double  // seconds of audio
+    /// Which way of listening heard them. Nil: the first one. Notes from an older one are heard again.
+    var listening: Int? = HeardNotes.currentListening
 
+    /// 2: clear strikes kept, held notes joined, lengths from the sound (December 2026).
+    static let currentListening = 2
+
+    /// Whether these notes are what listening with this noise filter would give now.
+    /// `filter` nil: the notes from the keys.
+    func fits(filter: Bool?) -> Bool {
+        self.filter == filter && (filter == nil || listening == Self.currentListening)
+    }
 }
 
 enum ImportError: LocalizedError {
