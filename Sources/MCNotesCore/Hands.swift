@@ -6,9 +6,9 @@ enum Hands {
     static let reach = 14
 
     /// For every start time in `notes`, the lowest pitch the right hand plays there. The split stays at
-    /// `home` unless notes struck together are too far apart for one hand; then it moves into their widest
-    /// gap, and moves on slowly from there, as a hand does. So a left hand that plays chords above
-    /// middle C keeps them, and the melody above stays alone in the right hand.
+    /// `home` unless a hand would have to stretch too far; then it moves to where neither has to, and
+    /// moves on slowly from there, as a hand does. So a left hand that plays chords above middle C keeps
+    /// them, with its bass note, and the melody above stays alone in the right hand.
     static func splits(_ notes: [QuantizedNote], home: Int) -> [Int: Int] {
         let struck = Dictionary(grouping: notes, by: \.start)
         let chords = struck.map { ($0.key, $0.value.map(\.pitch).sorted()) }.sorted { $0.0 < $1.0 }
@@ -36,20 +36,17 @@ enum Hands {
             let lowestRight = right.first
             let holding = held.map { $0 >= split } ?? false
             if holding { right.append(held!) }
-            func stretch(_ hand: [Int]) -> Double { Double(max(0, (hand.last ?? 0) - (hand.first ?? 0) - reach)) }
-            // A held melody note cannot be let go; a left hand can spread a wide chord.
-            var cost = 0.02 * Double(abs(split - home)) + stretch(left) + stretch(right) * (holding ? 2 : 1)
-            let excess = pitches.last! - pitches.first! - reach
-            if let low = left.last, let high = lowestRight {
-                if excess > 0 {
-                    // Too wide for one hand: the split belongs in the widest gap, the more so the wider the chord.
-                    cost -= Double(min(high - low, 12)) * min(1, Double(excess) / 6)
-                    // Between two gaps as good, the notes in the middle go with the bass: the top is the melody.
-                    cost += 0.1 * Double(right.count - 1)
-                } else if pitches.count > 2 {
-                    // A chord within reach is rather played by one hand.
-                    cost += 2
-                }
+            func stretch(_ hand: ArraySlice<Int>) -> Double { Double(max(0, (hand.last ?? 0) - (hand.first ?? 0) - reach)) }
+            // A bass note an octave or more under the rest of its hand is struck first and held by the pedal.
+            let bass = left.count > 1 && left[1] - left[0] >= 12
+            // A held melody note cannot be let go.
+            var cost = 0.02 * Double(abs(split - home)) + stretch(left.dropFirst(bass ? 1 : 0))
+                + stretch(right[...]) * (holding ? 2 : 1)
+            if left.last != nil, lowestRight != nil {
+                // Notes that either hand could take go with the bass: the top is the melody.
+                cost += 0.1 * Double(right.count - (holding ? 2 : 1))
+                // A chord within reach is rather played by one hand.
+                if pitches.count > 2, pitches.last! - pitches.first! <= reach { cost += 2 }
             }
             return cost
         }

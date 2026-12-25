@@ -172,3 +172,9 @@ which needs a licence check and a Core ML conversion.
 - Upper staff of the first written bar: G5, F5, G5, F5, E flat 5 and the upbeat, plus one stray E flat 4; before, chord tops (G4) strayed up in every beat.
 - Minuet clean: wrong hands 1 + 4 to 1 + 1. Minuet mic: unchanged (0 + 2, extras 2).
 - Still wrong: a two-note chord an octave under a held melody note goes to the right hand; chords are sometimes written a sixteenth off the beat; C sharp 5 beside C5.
+
+**Third round, 2026-12-25.** Same recording.
+
+- Chords written on an odd sixteenth: 32 to 24 of 178 (weak sixteenths go to the eighth unless clearly played).
+- Upper staff, bars 2 to 9: notes below A flat 4 (chord notes, not melody) went from 24 to 10, after the left hand was allowed its bass note under a chord and the reward for wide gaps was removed.
+- Minuet takes unchanged (0 + 2 and 1 + 1 wrong hands).

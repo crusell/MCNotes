@@ -127,4 +127,21 @@ final class EngineTests: XCTestCase {
         // Without the written bar, the bar before the first note is the first one.
         XCTAssertEqual(Quantizer.quantize(notes, track: track, unitsPerBeat: 2).map(\.start).first, 0)
     }
+
+    /// A bass note with a chord far above it, under a melody: bass and chord are the left hand's.
+    func testTheLeftHandKeepsItsBassNote() {
+        let notes = [39, 51, 55, 58, 63, 75].map { QuantizedNote(start: 0, duration: 4, pitch: $0) }
+        XCTAssertEqual(notes.filter { $0.pitch >= Hands.splits(notes, home: 60)[0]! }.map(\.pitch), [75])
+    }
+
+    /// A sixteenth between two eighths is written only when the note is clearly there.
+    func testANoteHasToBeClearlyOffTheBeat() {
+        func starts(_ time: Double) -> [Int] {
+            let notes = [0, time, 2].map { Note(start: $0, end: $0 + 0.2, pitch: 60, amplitude: 0.5) }
+            return Quantizer.quantize(notes, bpm: 60).map(\.start)
+        }
+        XCTAssertEqual(starts(0.75), [0, 3, 8])
+        XCTAssertEqual(starts(0.65), [0, 2, 8])  // nearer the third sixteenth, but not clearly on it
+        XCTAssertEqual(starts(0.85), [0, 4, 8])
+    }
 }

@@ -35,6 +35,8 @@ The thresholds were set on one phone recording (Chopin, Nocturne op. 9 no. 2) an
 
 - **Struck together, written together** (`Quantizer.together`). Notes within 0.4 grid steps of the first of them are one chord and get the step nearest their middle; the hands of a chord are seldom exactly together.
 - **Which measured bar starts a bar** (`Quantizer.quantize(track:)`). The beat tracker can measure shorter bars than the time signature (a 12/8 as bars of three eighths). When the measured bar divides the written one, the measured bar line nearest the first note below the split pitch starts a bar; notes before it are an upbeat in a bar of their own. That note is put on the bar line when it was played less than a beat early.
+- **Weak sixteenths.** With a sixteenth as the shortest note, an odd step is written only when the notes are within 0.3 of it; otherwise they go to the eighth on that side.
+- **Bass and chord** (`Hands.splits`). A left-hand note an octave or more under the rest of its hand does not count in the stretch: it is struck first and held by the pedal. There is no reward for a wide gap any more; notes that either hand could take cost the right hand 0.1 each, so they go with the bass.
 - **A held melody note** (`Hands.splits`). The top note counts as held by the right hand until a quarter after it ends, or until a new top note above it or at most a fifth under it. A chord far below it then costs the right hand its stretch twice over, so it goes to the left. Splitting a chord of three or more notes within reach costs 2.
 
 ## Document model

@@ -21,7 +21,7 @@ public enum Quantizer {
         guard let first = notes.map(\.start).min() else { return [] }
         let step = 60 / bpm / 4 * Double(grid)
         var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
-        let starts = together(notes.map { ($0.start - first) / step })
+        let starts = together(notes.map { ($0.start - first) / step }, weak: grid == 1)
         for (note, start) in zip(notes, starts) {
             let start = start * grid
             let duration = max(1, Int(((note.end - note.start) / step).rounded())) * grid
@@ -65,7 +65,7 @@ public enum Quantizer {
         }
         var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
         let positions = notes.map { units($0.start) }
-        for (index, start) in together(positions).enumerated() {
+        for (index, start) in together(positions, weak: grid == 1).enumerated() {
             let note = notes[index]
             let start = max(0, start) * grid
             let duration = max(1, Int((units(note.end) - positions[index]).rounded())) * grid
@@ -76,11 +76,14 @@ public enum Quantizer {
 
     /// The grid step of every position. Notes struck within four tenths of a step of each other are one
     /// chord, played a little apart, and get one step: the one their middle is nearest to.
-    private static func together(_ positions: [Double]) -> [Int] {
+    private static func together(_ positions: [Double], weak: Bool) -> [Int] {
         var steps = [Int](repeating: 0, count: positions.count)
         var chord: [Int] = []
         func place() {
-            let step = Int((chord.map { positions[$0] }.reduce(0, +) / Double(chord.count)).rounded())
+            let middle = chord.map { positions[$0] }.reduce(0, +) / Double(chord.count)
+            var step = Int(middle.rounded())
+            // Between the steps of twice the length a note has to be clearly off them: playing is not that exact.
+            if weak, step % 2 != 0, abs(middle - Double(step)) > 0.3 { step += middle > Double(step) ? 1 : -1 }
             for index in chord { steps[index] = step }
             chord = []
         }
