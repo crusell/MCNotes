@@ -1,6 +1,7 @@
 import AVFoundation
 import MCNotesCore
 import Observation
+import UIKit
 
 /// Plays a piece on the piano and its recording, together, from one audio engine:
 /// the recording through a player, the piece through a sampler, both into the mixer.
@@ -10,7 +11,10 @@ import Observation
 @MainActor
 @Observable
 final class PlaybackEngine {
-    private(set) var isPlaying = false
+    /// Playing keeps the screen awake: the score is read, not touched.
+    private(set) var isPlaying = false {
+        didSet { UIApplication.shared.isIdleTimerDisabled = isPlaying }
+    }
     /// The piano samples are loaded. Before that `play()` waits for them and `sound(pitch:)` is silent.
     private(set) var isReady = false
     /// Set when the piano samples could not be loaded: the piano stays silent.
@@ -244,6 +248,8 @@ final class PlaybackEngine {
                 try AudioSetup.activate()
                 holdsSession = true
             }
+            // The sampler forgets its samples when the engine stops, and plays a plain tone instead.
+            try sampler.loadAudioFiles(at: Self.pianoFiles)
             try engine.start()
             return true
         } catch {

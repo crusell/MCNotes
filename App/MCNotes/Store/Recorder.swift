@@ -17,10 +17,7 @@ final class Recorder {
         }
     }
 
-    /// Recording keeps the screen awake: a locked device suspends the app and cuts the take off.
-    private(set) var isRecording = false {
-        didSet { UIApplication.shared.isIdleTimerDisabled = isRecording }
-    }
+    private(set) var isRecording = false
     /// Seconds recorded. Stays after `stop()`.
     private(set) var elapsed: TimeInterval = 0
     /// When the current recording started, for a clock that runs between level samples.

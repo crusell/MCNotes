@@ -80,6 +80,10 @@ struct RecordingView: View {
         }
         .onChange(of: bpm) { beatOrigin = Date() }
         .onDisappear(perform: discard)
+        // The screen stays awake while this one is open, also before the first note:
+        // a locked device suspends the app and cuts the take off.
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .sensoryFeedback(.start, trigger: starts)
         .sensoryFeedback(trigger: recorder.isRecording) { _, isRecording in isRecording ? nil : .stop }
         .confirmationDialog("Discard this recording?", isPresented: $confirmsDiscard, titleVisibility: .visible) {

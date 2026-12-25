@@ -16,6 +16,7 @@ The app works standing and lying on its side, on iPhone and iPad.
 - The dots are a silent metronome. Set its tempo with minus and plus or **Tap tempo**, and choose the time. Playing to it makes the rhythm easier to write down. Start on beat 1.
 - With headphones connected, **Headphone click** lets you hear the metronome without it ending up in the recording.
 - **Input** shows how loud the piano is. Aim for *Good*.
+- The screen stays on while the recording screen is open and while a piece plays.
 
 ## Transcribe
 
