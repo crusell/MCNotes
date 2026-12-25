@@ -164,3 +164,11 @@ Not solved: from bar 2 on, the hands are still mixed where a bass note and a cho
 melody notes held longer than they sound get a rest; overtone notes an octave above a bass note; wrong
 inner chord notes. The next step up is a model trained on piano only (it gives onsets, releases and pedal),
 which needs a licence check and a Core ML conversion.
+
+**Second round, 2026-12-25.** Same recording, writing only (the notes heard are the same 297).
+
+- Bars started three eighths late: the tracker measures bars of three eighths, and the bar before the upbeat was taken as bar 1. Now the first bass note starts a bar; bar 1 holds the upbeat alone.
+- Bass and melody of the first downbeat were a sixteenth apart (the bass was played 0.2 s early). Now one chord.
+- Upper staff of the first written bar: G5, F5, G5, F5, E flat 5 and the upbeat, plus one stray E flat 4; before, chord tops (G4) strayed up in every beat.
+- Minuet clean: wrong hands 1 + 4 to 1 + 1. Minuet mic: unchanged (0 + 2, extras 2).
+- Still wrong: a two-note chord an octave under a held melody note goes to the right hand; chords are sometimes written a sixteenth off the beat; C sharp 5 beside C5.

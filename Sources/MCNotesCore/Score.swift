@@ -21,8 +21,9 @@ public enum Quantizer {
         guard let first = notes.map(\.start).min() else { return [] }
         let step = 60 / bpm / 4 * Double(grid)
         var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
-        for note in notes {
-            let start = Int(((note.start - first) / step).rounded()) * grid
+        let starts = together(notes.map { ($0.start - first) / step })
+        for (note, start) in zip(notes, starts) {
+            let start = start * grid
             let duration = max(1, Int(((note.end - note.start) / step).rounded())) * grid
             longest[[start, note.pitch]] = max(longest[[start, note.pitch]] ?? 0, duration)
         }
@@ -33,20 +34,62 @@ public enum Quantizer {
     /// that speeds up and slows down. One beat is `unitsPerBeat` sixteenths. The piece starts at the bar line
     /// before the first note when the bars are known, otherwise at the beat the first note belongs to.
     /// `track` needs two beats.
-    public static func quantize(_ notes: [Note], track: BeatTrack, unitsPerBeat: Int, grid: Int = 1) -> [QuantizedNote] {
+    ///
+    /// The measured bars can be shorter than the bars to write (`unitsPerBar` sixteenths): a 12/8 measured
+    /// as bars of three eighths. Then the first note below `bass` says which of them starts a bar, since a
+    /// piece that begins with an upbeat begins it in the melody; the upbeat gets a bar of its own.
+    public static func quantize(
+        _ notes: [Note], track: BeatTrack, unitsPerBeat: Int, grid: Int = 1, unitsPerBar: Int? = nil, bass: Int = 60
+    ) -> [QuantizedNote] {
         guard let first = notes.map(\.start).min() else { return [] }
         // A note played a little before its beat still belongs to that beat.
         let firstBeat = track.position(of: first) + 0.25
         let bar = track.bars.last { track.position(of: $0) <= firstBeat }
-        let origin = bar.map { track.position(of: $0).rounded() } ?? firstBeat.rounded(.down)
-        func units(_ time: Double) -> Double { (track.position(of: time) - origin) * Double(unitsPerBeat) / Double(grid) }
+        var origin = bar.map { track.position(of: $0).rounded() } ?? firstBeat.rounded(.down)
+        var downbeat: (from: Double, position: Double)?
+        if let unitsPerBar, track.bars.count > 1, let low = notes.filter({ $0.pitch < bass }).map(\.start).min() {
+            let measured = ((track.position(of: track.bars.last!) - track.position(of: track.bars[0]))
+                / Double(track.bars.count - 1)).rounded()
+            let written = Double(unitsPerBar) / Double(unitsPerBeat)
+            if measured >= 1, measured < written, written.truncatingRemainder(dividingBy: measured) == 0 {
+                origin = track.position(of: track.bars.min { abs($0 - low) < abs($1 - low) }!).rounded()
+                // That note is the first beat of its bar, also when it was played early.
+                if origin - track.position(of: low) < 1 { downbeat = (low, origin) }
+                while origin > firstBeat { origin -= written }
+            }
+        }
+        func units(_ time: Double) -> Double {
+            var position = track.position(of: time)
+            if let downbeat, time >= downbeat.from { position = max(position, downbeat.position) }
+            return (position - origin) * Double(unitsPerBeat) / Double(grid)
+        }
         var longest: [[Int]: Int] = [:]  // [start, pitch] -> duration
-        for note in notes {
-            let start = max(0, Int(units(note.start).rounded())) * grid
-            let duration = max(1, Int((units(note.end) - units(note.start)).rounded())) * grid
+        let positions = notes.map { units($0.start) }
+        for (index, start) in together(positions).enumerated() {
+            let note = notes[index]
+            let start = max(0, start) * grid
+            let duration = max(1, Int((units(note.end) - positions[index]).rounded())) * grid
             longest[[start, note.pitch]] = max(longest[[start, note.pitch]] ?? 0, duration)
         }
         return written(longest)
+    }
+
+    /// The grid step of every position. Notes struck within four tenths of a step of each other are one
+    /// chord, played a little apart, and get one step: the one their middle is nearest to.
+    private static func together(_ positions: [Double]) -> [Int] {
+        var steps = [Int](repeating: 0, count: positions.count)
+        var chord: [Int] = []
+        func place() {
+            let step = Int((chord.map { positions[$0] }.reduce(0, +) / Double(chord.count)).rounded())
+            for index in chord { steps[index] = step }
+            chord = []
+        }
+        for index in positions.indices.sorted(by: { positions[$0] < positions[$1] }) {
+            if let first = chord.first, positions[index] - positions[first] > 0.4 { place() }
+            chord.append(index)
+        }
+        if !chord.isEmpty { place() }
+        return steps
     }
 
     private static func written(_ longest: [[Int]: Int]) -> [QuantizedNote] {

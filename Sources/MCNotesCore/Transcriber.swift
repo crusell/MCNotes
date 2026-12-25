@@ -49,7 +49,9 @@ public enum Transcriber {
     public static func piece(from notes: [Note], settings: TranscriptionSettings, title: String) -> Piece {
         let beats = settings.beatsToFollow
         let quantized = beats.map {
-            Quantizer.quantize(notes, track: $0.track, unitsPerBeat: $0.unitsPerBeat, grid: settings.shortestNote)
+            Quantizer.quantize(
+                notes, track: $0.track, unitsPerBeat: $0.unitsPerBeat, grid: settings.shortestNote,
+                unitsPerBar: settings.time.unitsPerBar, bass: settings.splitPitch)
         } ?? Quantizer.quantize(notes, bpm: settings.bpm, grid: settings.shortestNote)
         let splits = Hands.splits(quantized, home: settings.splitPitch)
         var pieceNotes = quantized.map {

@@ -98,4 +98,33 @@ final class EngineTests: XCTestCase {
         let notes = [48, 60, 62, 55, 64].enumerated().map { QuantizedNote(start: $0 * 4, duration: 4, pitch: $1) }
         XCTAssertEqual(Set(Hands.splits(notes, home: 60).values), [60])
     }
+
+    /// A two-note chord under a melody note that is still held goes to the left hand: on its own it could
+    /// be either hand's.
+    func testAHeldMelodyNoteKeepsTheRightHandUp() {
+        var notes = [QuantizedNote(start: 0, duration: 2, pitch: 39), QuantizedNote(start: 0, duration: 10, pitch: 79)]
+        for start in [2, 4, 6] { notes += [60, 64].map { QuantizedNote(start: start, duration: 2, pitch: $0) } }
+        let splits = Hands.splits(notes, home: 60)
+        XCTAssertEqual(Set(notes.filter { $0.pitch >= splits[$0.start]! }.map(\.pitch)), [79])
+    }
+
+    /// The hands of a chord are seldom exactly together. The notes are still one chord on one step.
+    func testNotesStruckTogetherAreWrittenTogether() {
+        let times = [(0.0, 48), (0.0, 72), (0.56, 48), (0.65, 72), (1.0, 48), (1.0, 72)]
+        let notes = times.map { Note(start: $0.0, end: $0.0 + 0.3, pitch: $0.1, amplitude: 0.5) }
+        // Sixteenths of 0.25 s: 0.56 s and 0.65 s round to different steps on their own.
+        XCTAssertEqual(Quantizer.quantize(notes, bpm: 60).map(\.start), [0, 0, 2, 2, 4, 4])
+    }
+
+    /// Beats measured in bars of three eighths, written in 12/8: the first bass note starts a bar, and the
+    /// melody note before it is an upbeat in a bar of its own. Played a little early, it is still the first beat.
+    func testTheFirstBassNoteStartsABar() {
+        let track = BeatTrack(beats: (0..<30).map { Double($0) * 0.5 }, bars: stride(from: 0.0, to: 15, by: 1.5).map { $0 })
+        let notes = [(0.1, 70), (1.3, 39), (1.5, 79), (2.0, 63), (4.5, 39)]
+            .map { Note(start: $0.0, end: $0.0 + 0.4, pitch: $0.1, amplitude: 0.5) }
+        let written = Quantizer.quantize(notes, track: track, unitsPerBeat: 2, unitsPerBar: 24)
+        XCTAssertEqual(written.map(\.start), [18, 24, 24, 26, 36])
+        // Without the written bar, the bar before the first note is the first one.
+        XCTAssertEqual(Quantizer.quantize(notes, track: track, unitsPerBeat: 2).map(\.start).first, 0)
+    }
 }

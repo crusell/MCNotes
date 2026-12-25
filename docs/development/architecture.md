@@ -31,6 +31,12 @@ Steps 5 and 6 are the command-line tool's path. The app goes from step 4 to the 
 
 The thresholds were set on one phone recording (Chopin, Nocturne op. 9 no. 2) and checked on the Minuet takes; see `plan.md`.
 
+**Writing it down, 2026-12-25.** Three rules between the notes and the score:
+
+- **Struck together, written together** (`Quantizer.together`). Notes within 0.4 grid steps of the first of them are one chord and get the step nearest their middle; the hands of a chord are seldom exactly together.
+- **Which measured bar starts a bar** (`Quantizer.quantize(track:)`). The beat tracker can measure shorter bars than the time signature (a 12/8 as bars of three eighths). When the measured bar divides the written one, the measured bar line nearest the first note below the split pitch starts a bar; notes before it are an upbeat in a bar of their own. That note is put on the bar line when it was played less than a beat early.
+- **A held melody note** (`Hands.splits`). The top note counts as held by the right hand until a quarter after it ends, or until a new top note above it or at most a fifth under it. A chord far below it then costs the right hand its stretch twice over, so it goes to the left. Splitting a chord of three or more notes within reach costs 2.
+
 ## Document model
 
 `Sources/MCNotesCore/Document`. A `Piece` is the score the app shows and edits: title, tempo, `TimeSignature`, key (`fifths`) and `PieceNote`s. A note has a MIDI pitch, a start and a duration in grid units (1 unit = a sixteenth), a `Hand` and an optional spelling for black keys.
