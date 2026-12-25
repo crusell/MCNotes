@@ -16,16 +16,10 @@ Drag a note to change its pitch, adjust its length or add a note the microphone 
 
 Transcription runs on your device. Your playing stays there unless you choose to share it.
 
-Recording, transcription, editing and playback are free. A single in-app purchase unlocks export. Print a PDF, continue editing in another notation app with MusicXML, or share MIDI or the original recording. No subscription.
+MCNotes is free: recording, transcription, editing, playback and export. Print a PDF, continue editing in another notation app with MusicXML, or share MIDI or the original recording. No purchases, no subscription.
 
 Keywords
 transcription,notation,recorder,midi,musicxml,compose,practice,keyboard,melody,staff,chords,pdf
-
-Purchase display name
-Unlock Export
-
-Purchase description
-Export PDF, MusicXML, MIDI and audio with one purchase.
 
 Microphone permission
 MCNotes uses the microphone to record your piano playing and turn it into sheet music on this device.

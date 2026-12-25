@@ -16,16 +16,10 @@ Dra en not för att ändra tonhöjd, justera notvärdet eller lägg till en ton 
 
 Musiken omvandlas till noter direkt på din enhet. Inspelningen stannar där tills du själv väljer att dela den.
 
-Du kan spela in, få noter, redigera och lyssna gratis. Ett engångsköp låser upp export. Skriv ut noter som PDF, arbeta vidare med MusicXML eller dela en MIDI-fil eller själva inspelningen. Ingen prenumeration.
+MCNotes är gratis: spela in, få noter, redigera, lyssna och exportera. Skriv ut noter som PDF, arbeta vidare med MusicXML eller dela en MIDI-fil eller själva inspelningen. Inga köp, ingen prenumeration.
 
 Nyckelord
 piano,musik,transkribering,inspelning,midi,musicxml,komponera,öva,melodi,ackord,notblad,pdf
-
-Köp i appen
-Lås upp export
-
-Beskrivning av köp
-Exportera PDF, MusicXML, MIDI och ljud med ett engångsköp.
 
 Mikrofon
 MCNotes använder mikrofonen för att spela in ditt pianospel och omvandla det till noter på enheten.

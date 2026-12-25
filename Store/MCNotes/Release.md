@@ -13,14 +13,14 @@ Use the numbered files in order. Each locale has five 1320 × 2868 iPhone images
 - Suggested primary category Music. Use the existing bundle ID, developer team, version and SKU. Confirm name availability, copyright owner and release year. Marketing URL https://martincrusell.com/mcnotes/
 - Publish support and privacy pages using the accompanying drafts after verification. Enter the live URLs, link the policy in the app and add private reviewer contact details.
 - Check recording storage, deletion, backups, logs, purchases, analytics and every SDK before answering App Privacy. On-device transcription alone does not establish that no data is collected. Complete the age rating, content rights, export compliance, accessibility and territory questions from the actual build.
-- Confirm the free tier. Configure export as a non-consumable with the identifier used in code. The site suggests approximately SEK 50. Confirm the price and territories. Test purchase, cancellation and restore. Attach a real screenshot of the purchase screen for review and submit the first purchase with the app.
+- The app is free for now, export included (decided 2026-12-25). No in-app purchase to configure.
 - Archive and validate in Xcode. Test on iPhone and iPad through TestFlight, including microphone denial, offline transcription, playback and all four exports. Update screenshots and copy for any differences.
 
 ## Proposed reviewer notes
 
-Allow microphone access and record a few bars of solo piano. Stop recording and wait for the score. Play it back, compare it with the original recording and edit a note. Open Share to test the one-time export unlock and export a PDF. Transcription runs on the device.
+Allow microphone access and record a few bars of solo piano. Stop recording and wait for the score. Play it back, compare it with the original recording and edit a note. Open Share and export a PDF. Transcription runs on the device.
 
-Before sending, add the exact restore path, any sign-in details and a way to test without a piano if available.
+Before sending, add any sign-in details and a way to test without a piano if available.
 
 ## Apple references
 
