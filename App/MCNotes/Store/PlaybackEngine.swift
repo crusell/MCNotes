@@ -42,7 +42,9 @@ final class PlaybackEngine {
     @ObservationIgnored private let player = AVAudioPlayerNode()
     @ObservationIgnored private let timePitch = AVAudioUnitTimePitch()
     @ObservationIgnored private let recordingMixer = AVAudioMixerNode()
-    @ObservationIgnored private var sequencer: AVAudioSequencer?
+    /// One for the life of the engine: when a sequencer goes away, the next one made for the same
+    /// engine no longer reaches the sampler.
+    @ObservationIgnored private lazy var sequencer = AVAudioSequencer(audioEngine: engine)
     @ObservationIgnored private var file: AVAudioFile?
     /// The recording that was asked for, also when it could not be opened.
     @ObservationIgnored private var recordingURL: URL?
@@ -115,10 +117,9 @@ final class PlaybackEngine {
         pieceUnits = Double(piece.barCount * piece.unitsPerBar)
         updateLength()
 
-        let sequencer = AVAudioSequencer(audioEngine: engine)
+        // Loading replaces what the sequencer held.
         try? sequencer.load(from: piece.midi(), options: [])
         for track in sequencer.tracks { track.destinationAudioUnit = sampler }
-        self.sequencer = sequencer
     }
 
     private func updateLength() {
@@ -133,7 +134,7 @@ final class PlaybackEngine {
             playsWhenReady = failure == nil
             return
         }
-        guard !isPlaying, sequencer != nil, lengthUnits > 0, startEngine() else { return }
+        guard !isPlaying, lengthUnits > 0, startEngine() else { return }
         let range = playRange
         if positionUnits >= range.upperBound - 0.01 || positionUnits < range.lowerBound {
             positionUnits = range.lowerBound
@@ -259,12 +260,10 @@ final class PlaybackEngine {
 
     /// Starts the piece and the recording at `positionUnits`.
     private func startSources() {
-        if let sequencer {
-            sequencer.currentPositionInBeats = positionUnits / 4
-            sequencer.rate = Float(speed)
-            sequencer.prepareToPlay()
-            try? sequencer.start()
-        }
+        sequencer.currentPositionInBeats = positionUnits / 4
+        sequencer.rate = Float(speed)
+        sequencer.prepareToPlay()
+        try? sequencer.start()
         if let file {
             let frame = AVAudioFramePosition(
                 (positionUnits / unitsPerSecond + recordingOffset) * file.processingFormat.sampleRate)
@@ -277,7 +276,7 @@ final class PlaybackEngine {
     }
 
     private func stopSources() {
-        sequencer?.stop()
+        sequencer.stop()
         player.stop()
         // The sequencer leaves the notes it has started sounding.
         for key in Piece.pitchRange { sampler.stopNote(UInt8(key), onChannel: 0) }
@@ -299,7 +298,7 @@ final class PlaybackEngine {
 
     private func applyRate() {
         timePitch.rate = Float(speed)
-        sequencer?.rate = Float(speed)
+        sequencer.rate = Float(speed)
     }
 
     /// The rate, within what sounds like a piano.

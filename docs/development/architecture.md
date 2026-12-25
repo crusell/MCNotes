@@ -81,7 +81,7 @@ All three are `@MainActor @Observable` and passed through the environment.
 
 - **`Library`**: the pieces on disk, newest first. Each entry is a folder in Documents named by its id: `recording.m4a`, `meta.json`, `piece.json` once transcribed, and the cache of what was heard (`heard.json`, `activations.plist`). File errors land in `errorMessage`, which the root shows.
 - **`Recorder`**: records to a file and publishes elapsed time, input levels and whether headphones are connected. The audio session uses `.measurement` mode so iOS does not apply voice processing or automatic gain to the piano.
-- **`PlaybackEngine`**: one for the whole app, made by the root. `AVAudioUnitSampler` forgets its samples when the engine stops and then plays a plain tone, so the samples are loaded again before each engine start. The idle timer is off while it plays; `RecordingView` turns it off while it is open.
+- **`PlaybackEngine`**: one for the whole app, made by the root. `AVAudioUnitSampler` forgets its samples when the engine stops and then plays a plain tone, so the samples are loaded again before each engine start. It keeps one `AVAudioSequencer` and loads each piece into it: a second sequencer on the same engine stops reaching the sampler once the first is released. The idle timer is off while it plays; `RecordingView` turns it off while it is open.
 
 ### Playback
 
