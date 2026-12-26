@@ -63,7 +63,7 @@ Status (2026-12-24): app record created on team Cristoffer Crusell (W6GD3S4634).
 
 - [x] App icon, `ITSAppUsesNonExemptEncryption = NO`, privacy policy page, version 1.0 (`MARKETING_VERSION` in `App/project.yml`), build number 1.
 - [x] Privacy manifest `App/MCNotes/Resources/PrivacyInfo.xcprivacy`: no tracking, no collected data; reasons for UserDefaults (CA92.1), file timestamps (C617.1) and system boot time (35F9.1). Add a reason when the app starts using another required-reason API.
-- [ ] Screenshots from the real app (see Screenshots below).
+- [x] Screenshots from the real app (see Screenshots below).
 
 ## 6. Upload and review
 
@@ -93,9 +93,10 @@ The pages promise things the app must keep true:
 
 Set in App Store Connect, both languages: Privacy Policy URL https://martincrusell.com/mcnotes/privacy/ and Support URL https://martincrusell.com/mcnotes/support/.
 
-## Screenshots (uploaded 2026-12-24)
+## Screenshots (real captures, 2026-12-26)
 
-Uploaded per language (en-US, sv): 5 iPhone in the required 6.3" slot and 3 iPad in the 13" slot.
-- iPhone files are 1206×2622 copies in `Store/MCNotes/<locale>/iPhone-6.3/`, resized from the 1320×2868 originals (the required slot rejects 1320×2868; Apple scales the 6.3" set to other iPhone sizes).
-- These are marketing composites. Replace with real captures from the release build before submitting (guideline 2.3.3); Swedish captions currently surround English UI.
+Captured in the simulator with `xcrun simctl io <device> screenshot`, status bar set with `simctl status_bar override --time 9:41`, Swedish with launch arguments `-AppleLanguages "(sv)" -AppleLocale sv_SE`. No captions or frames.
+- iPhone: 5 per language, 1206×2622 (iPhone 18 Pro), in `Store/MCNotes/<locale>/iPhone-6.3/`. Apple scales this set to other iPhone sizes.
+- iPad: 3 per language, 2064×2752 portrait (iPad Pro 13-inch), in `Store/MCNotes/<locale>/iPad/`.
+- Screens: score, recording, compare, editor, export. The editor is shown without a selected note.
 - App icon is not uploaded here: App Store Connect takes it from the build (`AppIcon` in the asset catalog).
