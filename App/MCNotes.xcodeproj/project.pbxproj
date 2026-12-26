@@ -42,6 +42,7 @@
 		30DBB8BCA2CB93833D1C8AD3 /* EditorScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101320CE5185F272B13A5252 /* EditorScore.swift */; };
 		31ECD7CF0CB48E6F00C75002 /* piano-G5.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6694AA559AD023371DA85ECE /* piano-G5.m4a */; };
 		32839FBF87426F19A7D94276 /* piano-G4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6E82793B3021A0939705C6BB /* piano-G4.m4a */; };
+		352A32B0E4695AA75DD2A41B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F85BFEBEC52BD8B308DDC2F6 /* PrivacyInfo.xcprivacy */; };
 		357E43293CF5CC456437C85F /* piano-F#6.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0964D8B3990BADFB5C99DD8E /* piano-F#6.m4a */; };
 		4101D66BFDBF4D6641013019 /* piano-A#0.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EFF2D8D999F72DEC28448E74 /* piano-A#0.m4a */; };
 		42D3CCAADCBEFBA3EA22B2E8 /* piano-F#4.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA620E777DB4A94A01DE7C02 /* piano-F#4.m4a */; };
@@ -278,6 +279,7 @@
 		EFC57CF3A2655D81A02128A2 /* piano-E6.m4a */ = {isa = PBXFileReference; path = "piano-E6.m4a"; sourceTree = "<group>"; };
 		EFF2D8D999F72DEC28448E74 /* piano-A#0.m4a */ = {isa = PBXFileReference; path = "piano-A#0.m4a"; sourceTree = "<group>"; };
 		F53BD630CD23604D869C8FB5 /* piano-B1.m4a */ = {isa = PBXFileReference; path = "piano-B1.m4a"; sourceTree = "<group>"; };
+		F85BFEBEC52BD8B308DDC2F6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F8BDA0D47FA86E0DD4113AD9 /* SettingsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsControls.swift; sourceTree = "<group>"; };
 		FA620E777DB4A94A01DE7C02 /* piano-F#4.m4a */ = {isa = PBXFileReference; path = "piano-F#4.m4a"; sourceTree = "<group>"; };
 		FB8E77F727E169ECF9B7519A /* piano-C#4.m4a */ = {isa = PBXFileReference; path = "piano-C#4.m4a"; sourceTree = "<group>"; };
@@ -461,6 +463,7 @@
 			children = (
 				3919BE4F32D766675BB48F0D /* InfoPlist.xcstrings */,
 				0E276407695D06588A09E4F2 /* Localizable.xcstrings */,
+				F85BFEBEC52BD8B308DDC2F6 /* PrivacyInfo.xcprivacy */,
 				B4BFF6C801837B9997377C86 /* Fonts */,
 				019FC3F52791F09DB9DD1B63 /* Piano */,
 			);
@@ -636,6 +639,7 @@
 				6EC58AEA452ED42BD4861CD9 /* InfoPlist.xcstrings in Resources */,
 				F3DB4E173C8D3B95E6B2A8D8 /* Localizable.xcstrings in Resources */,
 				888F9BD77A359253870ACA6D /* OFL.txt in Resources */,
+				352A32B0E4695AA75DD2A41B /* PrivacyInfo.xcprivacy in Resources */,
 				8DB22B52B49708EDA9542480 /* bravura_metadata.json in Resources */,
 				4101D66BFDBF4D6641013019 /* piano-A#0.m4a in Resources */,
 				918D45962D19D1A656544684 /* piano-A#1.m4a in Resources */,
@@ -799,7 +803,7 @@
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -889,7 +893,7 @@
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.crusell.MCNotes;
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;

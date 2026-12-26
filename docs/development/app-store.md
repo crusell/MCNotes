@@ -59,22 +59,28 @@ Status (2026-12-24): app record created on team Cristoffer Crusell (W6GD3S4634).
 - **Content rights**: third-party content is used with licences: Bravura font (SIL OFL), Salamander piano samples (CC BY 3.0), Basic Pitch model (Apache 2.0). Credits are in the app's Help screen.
 - **Review notes**: "No login. To test: tap Record, allow the microphone, play any piano audio near the device for ten seconds, tap Stop. Transcription runs on the device."
 
-## 5. What the app still needs before a first upload
+## 5. What the app has for a first upload
 
-- [ ] Signing team set in `App/project.yml` (`DEVELOPMENT_TEAM`).
-- [ ] App icon, 1024 pt. None exists yet.
-- [ ] `ITSAppUsesNonExemptEncryption` key and a privacy manifest (`PrivacyInfo.xcprivacy`) for file timestamp and UserDefaults use.
-- [ ] Privacy policy page on the website.
-- [ ] Screenshots from the real app: iPhone 6.9 inch and iPad 13 inch, at least three each.
-- [ ] Version 1.0, build number scheme.
+- [x] App icon, `ITSAppUsesNonExemptEncryption = NO`, privacy policy page, version 1.0 (`MARKETING_VERSION` in `App/project.yml`), build number 1.
+- [x] Privacy manifest `App/MCNotes/Resources/PrivacyInfo.xcprivacy`: no tracking, no collected data; reasons for UserDefaults (CA92.1), file timestamps (C617.1) and system boot time (35F9.1). Add a reason when the app starts using another required-reason API.
+- [ ] Screenshots from the real app (see Screenshots below).
 
-## 6. Order
+## 6. Upload and review
 
-1. Membership.
-2. Create the app record in App Store Connect.
-3. Finish the items in section 5.
-4. Upload a build, test with TestFlight (internal testers need no review).
-5. Fill in listing and questionnaires, submit the app.
+The signing team is passed on the command line, not stored in the project.
+
+```sh
+cd App
+xcodebuild -project MCNotes.xcodeproj -scheme MCNotes -configuration Release \
+  -destination "generic/platform=iOS" -archivePath <dir>/MCNotes.xcarchive \
+  DEVELOPMENT_TEAM=<team id> -allowProvisioningUpdates archive
+xcodebuild -exportArchive -archivePath <dir>/MCNotes.xcarchive \
+  -exportOptionsPlist ExportOptions.plist -exportPath <dir>/export -allowProvisioningUpdates
+```
+
+`ExportOptions.plist`: `method` `app-store-connect`, `destination` `upload`, `teamID`, `signingStyle` `automatic`. The upload needs an Apple Account with App Store Connect access signed in under Xcode > Settings > Accounts; without it the export stops with "Failed to Use Accounts". Raise `CURRENT_PROJECT_VERSION` for each new upload of the same version.
+
+In App Store Connect, on the version page: select the build, set **Version Release** to "Manually release this version" (the app waits as Pending Developer Release after approval), fill in the review contact, then add for review.
 
 ## Website pages (deployed 2026-12-24)
 
