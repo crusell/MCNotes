@@ -64,6 +64,9 @@ section.wrap{padding-top:96px}
 .steps{display:grid;grid-template-columns:1fr;gap:64px 32px;list-style:none}
 .steps li{max-width:320px;margin:0 auto;width:100%}
 .steps img{width:100%;max-width:280px;margin:0 auto 24px}
+/* Real screen captures: the device outline is drawn here. */
+.steps img,.hero-art .phone{border-radius:14%/6.5%;box-shadow:0 0 0 1px var(--mist),0 12px 32px rgba(22,27,32,.08)}
+.hero-art .pad,.pads img{border-radius:3%/4%;box-shadow:0 0 0 1px var(--mist),0 16px 40px rgba(22,27,32,.08)}
 .steps h3{margin:8px 0}
 
 /* iPad */
@@ -124,8 +127,8 @@ footer .credits{flex-basis:100%;padding-top:16px;margin-top:8px;border-top:1px s
       <span class="status">Coming to the App Store</span>
     </div>
     <div class="hero-art">
-      <img class="pad" src="img/ipad-score.png" width="2400" height="1680" alt="MCNotes on iPad: the library on the left, each recording shown by its opening bars, and the score of “First Snow” on the right with a playback cursor in bar 3.">
-      <img class="phone" src="img/library.png" width="826" height="1744" alt="MCNotes on iPhone: the library of recordings, each shown by its opening bars, with a red record button at the bottom.">
+      <img class="pad" src="img/ipad-score.png" width="2400" height="1800" alt="MCNotes on iPad: the library on the left, each recording shown by its opening bars, and the score of “Minuet” on the right with a playback cursor in bar 3.">
+      <img class="phone" src="img/library.png" width="826" height="1796" alt="MCNotes on iPhone: the library of recordings, each shown by its opening bars, with a red record button at the bottom.">
     </div>
   </div>
 
@@ -137,37 +140,37 @@ footer .credits{flex-basis:100%;padding-top:16px;margin-top:8px;border-top:1px s
     </div>
     <ol class="steps">
       <li>
-        <img src="img/recording.png" width="826" height="1744" loading="lazy" decoding="async" alt="Recording screen: a large elapsed-time counter, a live waveform, tempo and a red stop button.">
+        <img src="img/recording.png" width="826" height="1796" loading="lazy" decoding="async" alt="Recording screen: a large time counter, the tempo setting and a red record button.">
         <p class="eyebrow">01</p>
         <h3>Play</h3>
         <p>Put the phone on the piano, tap record and play. Or connect a digital piano with a USB cable, and the notes come straight from its keys and pedals.</p>
       </li>
       <li>
-        <img src="img/transcribing.png" width="826" height="1744" loading="lazy" decoding="async" alt="Transcribing screen: the waveform fills in while the first bars of the score appear on a grand staff.">
+        <img src="img/transcribing.png" width="826" height="1796" loading="lazy" decoding="async" alt="Transcribing screen: the waveform fills in while the first bars of the score appear on a grand staff.">
         <p class="eyebrow">02</p>
         <h3>It writes the score</h3>
         <p>Bars appear as it works through the recording, on a proper grand staff. Hum, hiss and birdsong in the room are filtered out first. A sound file or a video you already have can be written down too.</p>
       </li>
       <li>
-        <img src="img/score.png" width="826" height="1744" loading="lazy" decoding="async" alt="Score screen: eight bars of “First Snow” in G major with a playback cursor and transport controls.">
+        <img src="img/score.png" width="826" height="1796" loading="lazy" decoding="async" alt="Score screen: seven bars of “Minuet” in G major on a grand staff, with transport controls below.">
         <p class="eyebrow">03</p>
         <h3>Play it back</h3>
         <p>Hear what was written, at any tempo, with a cursor that follows the music. Turn the phone on its side for wider lines.</p>
       </li>
       <li>
-        <img src="img/editor.png" width="826" height="1744" loading="lazy" decoding="async" alt="Editor: one note selected on the staff, with note lengths, accidentals and a piano keyboard below.">
+        <img src="img/editor.png" width="826" height="1796" loading="lazy" decoding="async" alt="Editor: the score with note lengths, accidentals and a piano keyboard below.">
         <p class="eyebrow">04</p>
         <h3>Edit</h3>
         <p>Tap a note and drag it to the right pitch. Change its length, add what is missing, remove what is not.</p>
       </li>
       <li>
-        <img src="img/compare.png" width="826" height="1744" loading="lazy" decoding="async" alt="Compare screen: the recorded waveform above a piano roll of the transcription, sharing one playhead.">
+        <img src="img/compare.png" width="826" height="1796" loading="lazy" decoding="async" alt="Compare screen: the recorded waveform above a piano roll of the transcription, sharing one playhead.">
         <p class="eyebrow">05</p>
         <h3>Compare</h3>
         <p>See what it heard under what it wrote, and listen to both at once. It shows the notes it was unsure of.</p>
       </li>
       <li>
-        <img src="img/export.png" width="826" height="1744" loading="lazy" decoding="async" alt="Export sheet: a preview of the printed page and a choice of PDF, MusicXML, MIDI or audio.">
+        <img src="img/export.png" width="826" height="1796" loading="lazy" decoding="async" alt="Export sheet: a preview of the printed page and a choice of PDF, MusicXML, MIDI or audio.">
         <p class="eyebrow">06</p>
         <h3>Export</h3>
         <p>PDF to print, MusicXML for your notation app, MIDI, or the audio itself.</p>
@@ -183,11 +186,11 @@ footer .credits{flex-basis:100%;padding-top:16px;margin-top:8px;border-top:1px s
     </div>
     <div class="pads">
       <figure>
-        <img src="img/ipad-editor.png" width="2400" height="1680" loading="lazy" decoding="async" alt="iPad editor: two systems of the score, a note inspector on the right and a five-octave keyboard along the bottom.">
+        <img src="img/ipad-editor.png" width="2400" height="1800" loading="lazy" decoding="async" alt="iPad editor: two systems of the score, a note inspector on the right and a five-octave keyboard along the bottom.">
         <figcaption><b>Editor.</b> Two systems, the inspector at the side, Apple Pencil for picking and moving notes.</figcaption>
       </figure>
       <figure>
-        <img src="img/ipad-compare.png" width="2400" height="1680" loading="lazy" decoding="async" alt="iPad compare view: four bars of recorded waveform above the transcription as a piano roll.">
+        <img src="img/ipad-compare.png" width="2400" height="1800" loading="lazy" decoding="async" alt="iPad compare view: four bars of recorded waveform above the transcription as a piano roll.">
         <figcaption><b>Compare.</b> Four bars across, recording above, transcription below.</figcaption>
       </figure>
     </div>
