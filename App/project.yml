@@ -21,7 +21,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: 2
+        CURRENT_PROJECT_VERSION: 3
         SWIFT_VERSION: "5.0"
         # Texts are in MCNotes/Resources/Localizable.xcstrings (English and Swedish).
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
