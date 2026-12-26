@@ -178,6 +178,9 @@ struct LibraryView: View {
                     .textStyle(isSidebar ? .scoreTitle : .display)
                     // 30/40 in the sidebar: the Display line height on the Score title size.
                     .padding(.vertical, isSidebar ? 2 : 0)
+                    // One line: "Inspelningar" is too wide for the sidebar at full size.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .foregroundStyle(.ink)
                     .accessibilityAddTraits(.isHeader)
                 if !isSidebar, !library.entries.isEmpty {
